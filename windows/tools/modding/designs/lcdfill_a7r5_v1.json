@@ -1,0 +1,210 @@
+{
+ "build": "a7r5_400",
+ "camera": "ILCE-7RM5 (A7R V), firmware 4.00",
+ "kind": "ram_words",
+ "artifact": "cpapp-b.bin 4.00 (ILCE-7RM5), its loaded image in coprocessor RAM: the words are in the file, the change is made in RAM only",
+ "artifact_sha256": "3269bf62426339791fcfbe8529698cd4accbe6c3d2ea61cd7c368a90ab7ee7c8",
+ "generated_by": "build/build_lcd_a7r5.py",
+ "design": "lcdfill_a7r5_v1",
+ "title": "Rear screen (LCD) at 3:2 in movie mode with the focus frames: VDF fills the 3:2 panel with the 16:9 live view, and the frame widgets expect the live view there (A7R V 4.00 port)",
+ "ported_from": {
+  "design": "lcdfill_v2",
+  "build": "a7iv_602",
+  "status": "works on an A7 IV (F791, F969); the same old and new words and the same guard bytes, in the same order"
+ },
+ "table": "VDF fit-mode table 0x1e4bc8 and the frame widgets' rectangle tables 0xd7b560, 0xd7b5d8, 0xd7b650 (entry: rear panel, 16:9) [A7 IV addresses; A7R V: fit function 0x1f0e54, fit table 0x1f0ea4, frame tables 0xe89794, 0xe8980c, 0xe89884]",
+ "summary": {
+  "sites": 7,
+  "bytes": 28,
+  "guards": 11,
+  "panel": "rear LCD, 3:2 (panel code 1 from type byte 3 at RAM 0x19e5ba8, expected)",
+  "picture": "16:9 live view (picture code 2)",
+  "fit_stock": "letterbox (3)",
+  "fit_new": "fill (0)",
+  "frame_rectangle_stock": [
+   0,
+   38,
+   640,
+   404
+  ],
+  "frame_rectangle_new": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "viewfinder": "unchanged: a 4:3 panel (panel code 0) keeps the 16:9 letterbox and shows the squeezed frame, as on the A7 IV (lcdfill_a7r5_v2 adds it)",
+  "goes_with": [
+   "the A7R V open-gate state (a 16:9 live view holding the whole 3:2 sensor area, squeezed 32/27)"
+  ]
+ },
+ "while_applied": "every 16:9 picture on the rear screen is stretched over the 3:2 panel (other movie formats and 16:9 playback look wrong there until the step is put back); the viewfinder and HDMI are unchanged",
+ "checked_in_the_image": {
+  "layout_vs_a7iv": {
+   "calls": 14,
+   "slots": 9,
+   "movw_movt": 0,
+   "instructions": 197
+  },
+  "panel_fn_vs_a7iv": {
+   "calls": 2,
+   "slots": 5,
+   "movw_movt": 2,
+   "instructions": 65
+  },
+  "panel_code_by_type": {
+   "1": 2,
+   "2": 0,
+   "3": 1
+  },
+  "table_loads": [
+   "0x128558",
+   "0x128e28",
+   "0x12994a"
+  ],
+  "appfw_names": {
+   "setting_de_squeeze_disp": 23,
+   "sequence_set_anamo_desqueeze_scale": 3,
+   "de_squeeze_ratio": 0
+  }
+ },
+ "sites": [
+  {
+   "ram_address": "0x1f0ea8",
+   "old": "03000000",
+   "new": "00000000",
+   "note": "VDF fit mode for a 16:9 picture on a 3:2 panel (table for picture code 2, entry for panel code 1): 3 letterbox to 0 fill. The rear screen then shows the squeezed 16:9 live view over the whole 3:2 panel, i.e. stretched x32/27 vertically [A7 IV 0x1e4bcc]"
+  },
+  {
+   "ram_address": "0xe897d4",
+   "old": "00002600",
+   "new": "00000000",
+   "note": "cpActAfWindow (focus area frames), check 0x128438: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), x, y: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b5a0]"
+  },
+  {
+   "ram_address": "0xe897d8",
+   "old": "80029401",
+   "new": "8002e001",
+   "note": "cpActAfWindow (focus area frames), check 0x128438: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), w, h: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b5a4]"
+  },
+  {
+   "ram_address": "0xe8984c",
+   "old": "00002600",
+   "new": "00000000",
+   "note": "cpActAfWindowRemoteSend (the same frames for a remote viewer), check 0x128d60: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), x, y: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b618]"
+  },
+  {
+   "ram_address": "0xe89850",
+   "old": "80029401",
+   "new": "8002e001",
+   "note": "cpActAfWindowRemoteSend (the same frames for a remote viewer), check 0x128d60: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), w, h: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b61c]"
+  },
+  {
+   "ram_address": "0xe898c4",
+   "old": "00002600",
+   "new": "00000000",
+   "note": "cpActTrackingFrame (tracking and face frames), check 0x1297e8: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), x, y: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b690]"
+  },
+  {
+   "ram_address": "0xe898c8",
+   "old": "80029401",
+   "new": "8002e001",
+   "note": "cpActTrackingFrame (tracking and face frames), check 0x1297e8: expected live-view rectangle for a 16:9 picture on the rear panel (row 1), w, h: stock letterbox (0, 38, 640, 404) to the whole panel (0, 0, 640, 480) [A7 IV 0xd7b694]"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1f0e54",
+   "bytes": "02468a4201d1002070470020052918d8",
+   "note": "first 16 bytes of the fit-mode function, as in the file [A7 IV 0x1e4b78]"
+  },
+  {
+   "ram_address": "0x1f0e94",
+   "bytes": "022070470020032a38bf0320704700bf",
+   "note": "last 16 bytes of the fit-mode function before its tables, as in the file [A7 IV 0x1e4bb8]"
+  },
+  {
+   "ram_address": "0x1f0ea4",
+   "bytes": "03000000",
+   "note": "picture code 2 (16:9), panel code 0 (4:3): 3 letterbox (the viewfinder's entry, left alone) [A7 IV 0x1e4bc8]"
+  },
+  {
+   "ram_address": "0x1f0eac",
+   "bytes": "00000000000000000000000002000000",
+   "note": "picture code 2, panel codes 2 to 5: 0, 0, 0, 2 [A7 IV 0x1e4bd0]"
+  },
+  {
+   "ram_address": "0x1f0ebc",
+   "bytes": "03000000000000000200000000000000",
+   "note": "the table for picture code 1 (3:2), panel codes 0 to 3: 3, 0, 2, 0 [A7 IV 0x1e4be0]"
+  },
+  {
+   "ram_address": "0xe897cc",
+   "bytes": "6b000000aa01e001",
+   "note": "the entry before (1:1 on the rear panel: 107, 0, 426, 480), as in the file [A7 IV 0xd7b598]"
+  },
+  {
+   "ram_address": "0xe897dc",
+   "bytes": "0000320080027c01",
+   "note": "the entry after (fifth aspect on the rear panel: 0, 50, 640, 380), as in the file [A7 IV 0xd7b5a8]"
+  },
+  {
+   "ram_address": "0xe89844",
+   "bytes": "6b000000aa01e001",
+   "note": "the entry before (1:1 on the rear panel: 107, 0, 426, 480), as in the file [A7 IV 0xd7b610]"
+  },
+  {
+   "ram_address": "0xe89854",
+   "bytes": "0000320080027c01",
+   "note": "the entry after (fifth aspect on the rear panel: 0, 50, 640, 380), as in the file [A7 IV 0xd7b620]"
+  },
+  {
+   "ram_address": "0xe898bc",
+   "bytes": "6b000000aa01e001",
+   "note": "the entry before (1:1 on the rear panel: 107, 0, 426, 480), as in the file [A7 IV 0xd7b688]"
+  },
+  {
+   "ram_address": "0xe898cc",
+   "bytes": "0000320080027c01",
+   "note": "the entry after (fifth aspect on the rear panel: 0, 50, 640, 380), as in the file [A7 IV 0xd7b698]"
+  }
+ ],
+ "word_regions": {
+  "FIT": [
+   "0x1f0ea4",
+   "0x1f0ebc"
+  ],
+  "FRAMES": [
+   [
+    "0xe89794",
+    "0xe8980c"
+   ],
+   [
+    "0xe8980c",
+    "0xe89884"
+   ],
+   [
+    "0xe89884",
+    "0xe898fc"
+   ]
+  ],
+  "guard_only": [
+   [
+    "0x1f0e54",
+    "0x1f0ee8"
+   ]
+  ],
+  "note": "for a helper header in the gen_*_write.py WORD_REGIONS form (helper_a1m2 reads these keys): sites only inside FIT and FRAMES, guards also in the fit function"
+ },
+ "checked_against": [
+  "cpapp-b.bin 4.00: every site and guard byte; fit function and tables byte-identical to the A7 IV's (0x1e4b78 -> 0x1f0e54), frame tables byte-identical (0xd7b560 -> 0xe89794), table loads ['0x128558', '0x128e28', '0x12994a'], column map 0xc8b7e0 = 2,1,0,3,0,3,0,4",
+  "lcdfill_v2.json (a7iv_602): the same old and new words and the same guard bytes, in the same order",
+  "emulated: build/emu_lcd_a7r5.py (the A7R V's own panel-code function, fit function, picture-ratio function and the three frame checks)"
+ ],
+ "not_checked": [
+  "on a camera: nothing of this design has run on an A7R V",
+  "rear LCD type byte RAM 0x19e5ba8 (expected 3 = 3:2: 2,095,104 dots = 1024 x 682 x 3), viewfinder type byte 0x19e5cd8 (expected 2 = 4:3: 9,437,184 dots = 2048 x 1536 x 3): RAM the camera fills at start-up, NOT in the files and not read on a camera. If the rear byte reads 2 (4:3) the fit word is not read and the screen stays letterboxed, as on the A7S III with lcdfill_s3_v1",
+  "that the frame widgets use row 1 for the rear panel (the checks ask a model word, [.. + 0x244]; row 1 is the only row that takes the stock 16:9 view of a 3:2 panel: emulated, and it is the A7 IV's row)",
+  "that the open-gate live view of the A7R V port is a 16:9 frame (picture code 2) holding the whole 3:2 area, as on the A7 IV: if the sensor-side design gives a native 3:2 live view instead, this step is not needed (3:2 on a 3:2 panel fills already)"
+ ]
+}

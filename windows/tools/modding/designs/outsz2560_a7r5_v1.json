@@ -1,0 +1,212 @@
+{
+ "design": "outsz2560_a7r5_v1",
+ "build": "a7r5_400",
+ "camera": "ILCE-7RM5 (A7R V), firmware 4.00",
+ "title": "Output size of the stock 4K size class: 3840x2160 to 3840x2560, in the coprocessor's movie size table (RAM) (A7R V 4.00 port)",
+ "kind": "ram_words",
+ "artifact": "cpapp-b.bin, RAM only: these bytes are not in the file",
+ "emulated_image_sha256": "3269bf62426339791fcfbe8529698cd4accbe6c3d2ea61cd7c368a90ab7ee7c8",
+ "generated_by": "build/build_ram_words_a7r5.py",
+ "ported_from": {
+  "design": "outsz2560_v1",
+  "build": "a7iv_602",
+  "also_as": "outsz2560_fx30_v1 (fx30_601, the same set-up function relinked and the same reader form), outsz2560_a1_v1 (a1_400)"
+ },
+ "status": "addresses from emulating and reading the A7R V's own code; never read or written on an A7R V. The same word change (outsz2560_v1) works on the A7 IV (requests 26 to 29, F688, F698, F700) and, as outsz2560_fx30_v1, records on the FX30 (the A7R V's set-up and reader are those bodies' functions relinked)",
+ "table": "movie size table 0x1915b80 (base 0x1915b30 + 0x50; 0x499534 fills it; the reader 0x4b5830, tbh 0x4b58f6 case 3, loads base + 0x88 = 0x1915bb8)",
+ "summary": {
+  "sites": 1,
+  "bytes": 4,
+  "output_size": [
+   3840,
+   2560
+  ],
+  "picture_bytes_at_format_code_2": 12288000,
+  "stock_output_unit_bytes": 13271040,
+  "goes_with": [
+   "the A7R V sensor-side design (first stage 4764 x 3188, squeezed into the stock 4336 x 2438 front end, or the real-rows variant)",
+   "the A7R V encoder-side design (3840 x 2560)",
+   "no raw-write-buffer change: the stock id 0x43e unit holds the 3188-row stage at one byte per stage pixel"
+  ]
+ },
+ "emulated": {
+  "function": "0x499534",
+  "bytes": 894,
+  "base": "0x1915b30",
+  "table": "0x1915b80",
+  "stores_into_block": 99,
+  "stores_span": [
+   "0x1915b30",
+   "0x1915c64"
+  ],
+  "entries_equal_a7iv_602_and_fx30_601": true,
+  "entries": [
+   [
+    1920,
+    1080,
+    "0x296"
+   ],
+   [
+    1440,
+    540,
+    "0x296"
+   ],
+   [
+    7680,
+    4320,
+    "0x49e"
+   ],
+   [
+    7680,
+    4320,
+    "0x43f"
+   ],
+   [
+    4096,
+    2160,
+    "0x43e"
+   ],
+   [
+    4096,
+    2160,
+    "0x2d9"
+   ],
+   [
+    3840,
+    2160,
+    "0x43e"
+   ],
+   [
+    3840,
+    2160,
+    "0x2d9"
+   ],
+   [
+    2048,
+    1080,
+    "0x43e"
+   ],
+   [
+    2048,
+    1080,
+    "0x295"
+   ],
+   [
+    1920,
+    1080,
+    "0x43e"
+   ],
+   [
+    1920,
+    1080,
+    "0x295"
+   ],
+   [
+    1920,
+    1080,
+    "0x43e"
+   ],
+   [
+    1920,
+    1080,
+    "0x4fa"
+   ],
+   [
+    1920,
+    1080,
+    "0x43e"
+   ],
+   [
+    1440,
+    1080,
+    "0x295"
+   ]
+  ],
+  "reader": {
+   "function": "0x4b5830",
+   "caller": "0x4ba8ae",
+   "switch": "0x4b58f6",
+   "size_class_at": "[r6 + 0x7c]",
+   "case_3_code": "0x4b5938",
+   "case_3_loads": "0x1915bb8",
+   "cases_that_load_an_entry": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "their_entry_offsets": [
+    "0x18",
+    "0x28",
+    "0x38",
+    "0x48",
+    "0x58",
+    "0x78",
+    "0x88",
+    "0xa8",
+    "0x98",
+    "0xb8",
+    "0xc8"
+   ],
+   "fx30_601_switch": "0x480a36",
+   "fx30_601_case_3_loads": "0x155d444",
+   "a7iv_602_switch": "0x44566a",
+   "a7iv_602_case_3_loads": "0x143c7bc",
+   "every_load_of_base_plus_0x88": [
+    "0x4b5940"
+   ]
+  },
+  "output_buffer_id_0x2d9_units": [
+   13271040,
+   13271040,
+   13271040,
+   13271040,
+   13271040,
+   13271040,
+   13271040,
+   13271040,
+   13271040
+  ]
+ },
+ "sites": [
+  {
+   "ram_address": "0x1915bb8",
+   "old": "000f7008",
+   "new": "000f000a",
+   "note": "size class 3, second entry: output width and height [A7 IV 0x143c7bc, FX30 0x155d444, A1 0x14b774c]"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1915bb0",
+   "bytes": "000f70083e040000",
+   "note": "the entry before: 3840, 2160, memory id 0x43e [A7 IV 0x143c7b4, FX30 0x155d43c, A1 0x14b7744]"
+  },
+  {
+   "ram_address": "0x1915bbc",
+   "bytes": "d9020000",
+   "note": "this entry's memory id, 0x2d9 [A7 IV 0x143c7c0, FX30 0x155d448, A1 0x14b7750]"
+  }
+ ],
+ "precondition": "a movie mode has run its size set-up (on the A7S III the table is zero before, and the guards then refuse); write it with the camera in stills, as on the A7 IV",
+ "restore": "write the old word back, or cold boot (the set-up fills the table again)",
+ "checked_against": [
+  "build/emu_size_table.py a7r5_400 (the A7R V's set-up run alone; entries equal the A7 IV's and the FX30's)",
+  "the tbh switches of the A7R V (0x4b58f6), FX30 (0x480a36) and A7 IV (0x44566a) readers, decoded from the files: every case that loads an entry picks the same one",
+  "the A7R V's DmmCfg.bin: id 0x2d9 = 9 x 13,271,040 bytes",
+  "build/emu_rcinput_a7r5.py (the reader run alone: output 3840x2560 with this word; first-scaler size always the records' 4336x2438)"
+ ],
+ "not_shown": [
+  "anything on an A7R V",
+  "the A7R V's format code in 4K (2 on the A7 IV camera, request 25; at code 3 a 3840x2560 picture would need 14,745,600 bytes, more than the 13,271,040-byte unit)",
+  "what the table holds on a camera: the emulation runs the set-up with zeroed state (on the A7S III camera class 0 held 2048x1364, the stills live view, and classes 1 to 7 were as emulated)",
+  "that the 4K movie request has +0x1c = 0 on the A7R V: for other values the reader limits the output to the first-scaler size (3840x2438 with the squeeze design; build/emu_rcinput_a7r5.py). The A7 IV and FX30, same code, record 3840x2560 over a 2,438-row first-scaler picture"
+ ]
+}

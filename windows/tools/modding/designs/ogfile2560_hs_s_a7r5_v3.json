@@ -1,0 +1,2221 @@
+{
+ "design": "ogfile2560_hs_s_a7r5_v3",
+ "title": "A 3840 by 2560 file on XAVC HS 4K and on XAVC S 4K at 23.98p, 25p and 29.97p: the union of ogfile2560_hs_v1 and ogfile2560_s_v1; the MP4 headers (tkhd, stsd, Sony's PROF) say 3840x2560",
+ "generated_by": "build/build_ogfile.py --meta",
+ "family": "hs_s",
+ "format": "XAVC HS 4K (HEVC) and XAVC S 4K (AVC)",
+ "raster": [
+  3840,
+  2560
+ ],
+ "rates": [
+  "23.98p",
+  "25p",
+  "29.97p"
+ ],
+ "build": "a7r5_400",
+ "goes_with": "dmmwb4688_v1 + ogsq_v3 (the baseline) and outsz2560_v1 (the output size), all in coprocessor RAM",
+ "artifact_sha256": {
+  "libmpr.so": "ba1aa289a142c2d0b41d0864a57a0d72a2c796de89c5caf215ebaf124143e9af",
+  "av-cam.bin": "640740f3bbd7e20cf49be3288f496415b1d045020c5b9a46ea77fb187699ab04"
+ },
+ "summary": {
+  "libmpr.so": {
+   "sites": 6,
+   "bytes": 16,
+   "code_sites": 2
+  },
+  "av-cam.bin": {
+   "sites": 149,
+   "bytes": 408,
+   "code_sites": 0
+  }
+ },
+ "sites_by_kind": {
+  "L1-comb": 4,
+  "A0-unit": 1,
+  "A1-desc": 43,
+  "A2-profile": 104,
+  "A3-clip": 1,
+  "L4-mp4size": 2
+ },
+ "level": "the stock level bytes are kept (HEVC 150/153, AVC 51/52 as the rows have them)",
+ "while_applied": [
+  "the format's other frame rates find no descriptor: their recordings are refused at encoder open (the request says 2,560 rows, their descriptors still say 2,160)",
+  "other formats are not touched",
+  "the MP4 headers (tkhd, stsd, Sony's PROF) say 3840 by 2560 (3:2); Sony's XML in the file still says 3840x2160, 16:9"
+ ],
+ "descriptors": [
+  {
+   "descriptor": 401,
+   "format": "4:2:0 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 101900,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 406,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 101702,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 407,
+   "format": "4:2:0 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 101901,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 408,
+   "format": "4:2:0 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 102000,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 427,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 24,
+   "f0c": 0,
+   "profile_key": 101608,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 428,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 24,
+   "f0c": 0,
+   "profile_key": 101609,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 479,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 36,
+   "f0c": 0,
+   "profile_key": 101606,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 480,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 36,
+   "f0c": 0,
+   "profile_key": 101607,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 481,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 36,
+   "f0c": 0,
+   "profile_key": 101703,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 510,
+   "format": "4:2:0 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 41,
+   "f0c": 0,
+   "profile_key": 101906,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 511,
+   "format": "4:2:0 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 41,
+   "f0c": 0,
+   "profile_key": 101907,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 512,
+   "format": "4:2:0 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 41,
+   "f0c": 0,
+   "profile_key": 102003,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 519,
+   "format": "4:2:0 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 101904,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 520,
+   "format": "4:2:0 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 101905,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 521,
+   "format": "4:2:0 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102002,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 537,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 101705,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 562,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 32,
+   "f0c": 0,
+   "profile_key": 101610,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 563,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 32,
+   "f0c": 0,
+   "profile_key": 101611,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 150
+  },
+  {
+   "descriptor": 4,
+   "format": "4:2:0 8-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 2,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 5,
+   "format": "4:2:0 8-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 3,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 6,
+   "format": "4:2:0 8-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 4,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 7,
+   "format": "4:2:0 8-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 33,
+   "f0c": 0,
+   "profile_key": 5,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 8,
+   "format": "4:2:0 8-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 33,
+   "f0c": 0,
+   "profile_key": 6,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 9,
+   "format": "4:2:0 8-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 33,
+   "f0c": 0,
+   "profile_key": 7,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 26,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 24,
+   "f0c": 0,
+   "profile_key": 102500,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 40,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 24,
+   "f0c": 0,
+   "profile_key": 102501,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 41,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 24,
+   "f0c": 0,
+   "profile_key": 102600,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 42,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102502,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 43,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102503,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 44,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102601,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 57,
+   "format": "4:2:0 8-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102908,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 58,
+   "format": "4:2:0 8-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 102909,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 59,
+   "format": "4:2:0 8-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 34,
+   "f0c": 0,
+   "profile_key": 103004,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 60,
+   "format": "4:2:0 8-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 4,
+   "f0c": 0,
+   "profile_key": 102910,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 61,
+   "format": "4:2:0 8-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 4,
+   "f0c": 0,
+   "profile_key": 102911,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 62,
+   "format": "4:2:0 8-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 4,
+   "f0c": 0,
+   "profile_key": 103005,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 74,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 21,
+   "f0c": 0,
+   "profile_key": 102408,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 75,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 21,
+   "f0c": 0,
+   "profile_key": 102409,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 76,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 21,
+   "f0c": 0,
+   "profile_key": 102410,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 77,
+   "format": "4:2:2 10-bit",
+   "rate": "29.97p",
+   "coding_rate_code": 2,
+   "input_rate": 0,
+   "quality_class": 39,
+   "f0c": 0,
+   "profile_key": 102602,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 78,
+   "format": "4:2:2 10-bit",
+   "rate": "25p",
+   "coding_rate_code": 3,
+   "input_rate": 0,
+   "quality_class": 39,
+   "f0c": 0,
+   "profile_key": 102603,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 79,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 39,
+   "f0c": 0,
+   "profile_key": 102604,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  },
+  {
+   "descriptor": 141,
+   "format": "4:2:2 10-bit",
+   "rate": "23.98p",
+   "coding_rate_code": 5,
+   "input_rate": 0,
+   "quality_class": 26,
+   "f0c": 0,
+   "profile_key": 102607,
+   "pred_mode": 3,
+   "use_core": 0,
+   "level_byte": 51
+  }
+ ],
+ "patches": [
+  {
+   "binary": "libmpr.so",
+   "kind": "L1-comb",
+   "file_off": "0x2d16d6",
+   "va": "0x2d16d6",
+   "old": "7008",
+   "new": "000a",
+   "note": "g_videoParamComb row 5 (HEVC 4:2:0 10-bit): height 2160 -> 2560 (the encoder request's height)",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L1-comb",
+   "file_off": "0x2d1706",
+   "va": "0x2d1706",
+   "old": "7008",
+   "new": "000a",
+   "note": "g_videoParamComb row 7 (HEVC 4:2:2 10-bit): height 2160 -> 2560 (the encoder request's height)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A0-unit",
+   "file_off": "0x38cee4",
+   "va": "0xffffffc00138cee4",
+   "old": "00000000730400007604000079040000",
+   "new": "8604000074040000770400007a040000",
+   "note": "unit-type table row 3 (above 8,847,360 pixels; the A7R V's 8K class: CD id 0, LD 0x473, multi buffer 0x476, ES 0x479, which DO have memory on the A7R V but give no CD frame buffer, and whose ES block is the alternative of the 4K LD / multi blocks in one 304.7 MB block, so a single-core 4K channel cannot take them) := row 2 (the 4K class: frame buffer CD 0x486, LD 0x474, multi buffer 0x477, ES buffer 0x47a). While applied, 8K recordings get the 4K blocks too: do not record 8K",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39b164",
+   "va": "0xffffffc00139b164",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #401 (4:2:0 10-bit, 29.97p, input rate 0, quality class 26, key 101900): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3be4ea",
+   "va": "0xffffffc0013be4ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101900: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3be51c",
+   "va": "0xffffffc0013be51c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101900: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3be570",
+   "va": "0xffffffc0013be570",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101900: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39b434",
+   "va": "0xffffffc00139b434",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #406 (4:2:2 10-bit, 23.98p, input rate 0, quality class 26, key 101702): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3be9ea",
+   "va": "0xffffffc0013be9ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101702: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bea1c",
+   "va": "0xffffffc0013bea1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101702: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bea70",
+   "va": "0xffffffc0013bea70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101702: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39b4c4",
+   "va": "0xffffffc00139b4c4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #407 (4:2:0 10-bit, 25p, input rate 0, quality class 26, key 101901): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3beaea",
+   "va": "0xffffffc0013beaea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101901: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3beb1c",
+   "va": "0xffffffc0013beb1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101901: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3beb70",
+   "va": "0xffffffc0013beb70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101901: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39b554",
+   "va": "0xffffffc00139b554",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #408 (4:2:0 10-bit, 23.98p, input rate 0, quality class 26, key 102000): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bebea",
+   "va": "0xffffffc0013bebea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102000: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bec1c",
+   "va": "0xffffffc0013bec1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102000: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bec70",
+   "va": "0xffffffc0013bec70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102000: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39c004",
+   "va": "0xffffffc00139c004",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #427 (4:2:2 10-bit, 29.97p, input rate 0, quality class 24, key 101608): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bfeea",
+   "va": "0xffffffc0013bfeea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101608: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bff1c",
+   "va": "0xffffffc0013bff1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101608: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bff70",
+   "va": "0xffffffc0013bff70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101608: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39c094",
+   "va": "0xffffffc00139c094",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #428 (4:2:2 10-bit, 25p, input rate 0, quality class 24, key 101609): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3bffea",
+   "va": "0xffffffc0013bffea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101609: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c001c",
+   "va": "0xffffffc0013c001c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101609: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c0070",
+   "va": "0xffffffc0013c0070",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101609: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39dd44",
+   "va": "0xffffffc00139dd44",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #479 (4:2:2 10-bit, 29.97p, input rate 0, quality class 36, key 101606): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c32ea",
+   "va": "0xffffffc0013c32ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101606: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c331c",
+   "va": "0xffffffc0013c331c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101606: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c3370",
+   "va": "0xffffffc0013c3370",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101606: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39ddd4",
+   "va": "0xffffffc00139ddd4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #480 (4:2:2 10-bit, 25p, input rate 0, quality class 36, key 101607): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c33ea",
+   "va": "0xffffffc0013c33ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101607: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c341c",
+   "va": "0xffffffc0013c341c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101607: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c3470",
+   "va": "0xffffffc0013c3470",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101607: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39de64",
+   "va": "0xffffffc00139de64",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #481 (4:2:2 10-bit, 23.98p, input rate 0, quality class 36, key 101703): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c34ea",
+   "va": "0xffffffc0013c34ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101703: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c351c",
+   "va": "0xffffffc0013c351c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101703: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c3570",
+   "va": "0xffffffc0013c3570",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101703: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39eeb4",
+   "va": "0xffffffc00139eeb4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #510 (4:2:0 10-bit, 29.97p, input rate 0, quality class 41, key 101906): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c51ea",
+   "va": "0xffffffc0013c51ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101906: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c521c",
+   "va": "0xffffffc0013c521c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101906: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5270",
+   "va": "0xffffffc0013c5270",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101906: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39ef44",
+   "va": "0xffffffc00139ef44",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #511 (4:2:0 10-bit, 25p, input rate 0, quality class 41, key 101907): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c52ea",
+   "va": "0xffffffc0013c52ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101907: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c531c",
+   "va": "0xffffffc0013c531c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101907: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5370",
+   "va": "0xffffffc0013c5370",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101907: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39efd4",
+   "va": "0xffffffc00139efd4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #512 (4:2:0 10-bit, 23.98p, input rate 0, quality class 41, key 102003): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c53ea",
+   "va": "0xffffffc0013c53ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102003: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c541c",
+   "va": "0xffffffc0013c541c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102003: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5470",
+   "va": "0xffffffc0013c5470",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102003: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39f3c4",
+   "va": "0xffffffc00139f3c4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #519 (4:2:0 10-bit, 29.97p, input rate 0, quality class 34, key 101904): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5aea",
+   "va": "0xffffffc0013c5aea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101904: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5b1c",
+   "va": "0xffffffc0013c5b1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101904: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5b70",
+   "va": "0xffffffc0013c5b70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101904: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39f454",
+   "va": "0xffffffc00139f454",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #520 (4:2:0 10-bit, 25p, input rate 0, quality class 34, key 101905): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5bea",
+   "va": "0xffffffc0013c5bea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101905: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5c1c",
+   "va": "0xffffffc0013c5c1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101905: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5c70",
+   "va": "0xffffffc0013c5c70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101905: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39f4e4",
+   "va": "0xffffffc00139f4e4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #521 (4:2:0 10-bit, 23.98p, input rate 0, quality class 34, key 102002): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5cea",
+   "va": "0xffffffc0013c5cea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102002: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5d1c",
+   "va": "0xffffffc0013c5d1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102002: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c5d70",
+   "va": "0xffffffc0013c5d70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102002: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x39fde4",
+   "va": "0xffffffc00139fde4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #537 (4:2:2 10-bit, 23.98p, input rate 0, quality class 34, key 101705): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c6cea",
+   "va": "0xffffffc0013c6cea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101705: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c6d1c",
+   "va": "0xffffffc0013c6d1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101705: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c6d70",
+   "va": "0xffffffc0013c6d70",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101705: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x3a0bf4",
+   "va": "0xffffffc0013a0bf4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #562 (4:2:2 10-bit, 29.97p, input rate 0, quality class 32, key 101610): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c85ea",
+   "va": "0xffffffc0013c85ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101610: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c861c",
+   "va": "0xffffffc0013c861c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101610: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c8670",
+   "va": "0xffffffc0013c8670",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101610: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x3a0c84",
+   "va": "0xffffffc0013a0c84",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #563 (4:2:2 10-bit, 25p, input rate 0, quality class 32, key 101611): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c86ea",
+   "va": "0xffffffc0013c86ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101611: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c871c",
+   "va": "0xffffffc0013c871c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 101611: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3c8770",
+   "va": "0xffffffc0013c8770",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 101611: raster height +0x8c -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A3-clip",
+   "file_off": "0x38adec",
+   "va": "0xffffffc00138adec",
+   "old": "00200000e010000003000000",
+   "new": "000f0000000a000017000000",
+   "note": "clip-format row 1 (8192x4320, code 3; unused on this camera) -> 3840x2560, code 23, the code row 5 gives a 3840x2160 recording. Row 5 is left as it is",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L1-comb",
+   "file_off": "0x2d165e",
+   "va": "0x2d165e",
+   "old": "7008",
+   "new": "000a",
+   "note": "g_videoParamComb row 0 (AVC 4:2:0 8-bit): height 2160 -> 2560 (the encoder request's height)",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L1-comb",
+   "file_off": "0x2d168e",
+   "va": "0x2d168e",
+   "old": "7008",
+   "new": "000a",
+   "note": "g_videoParamComb row 2 (AVC 4:2:2 10-bit): height 2160 -> 2560 (the encoder request's height)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d214",
+   "va": "0xffffffc00138d214",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #4 (4:2:0 8-bit, 29.97p, input rate 0, quality class 26, key 2): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a55ea",
+   "va": "0xffffffc0013a55ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 2: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a561c",
+   "va": "0xffffffc0013a561c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 2: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d2a4",
+   "va": "0xffffffc00138d2a4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #5 (4:2:0 8-bit, 25p, input rate 0, quality class 26, key 3): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a56ea",
+   "va": "0xffffffc0013a56ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 3: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a571c",
+   "va": "0xffffffc0013a571c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 3: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d334",
+   "va": "0xffffffc00138d334",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #6 (4:2:0 8-bit, 23.98p, input rate 0, quality class 26, key 4): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a57ea",
+   "va": "0xffffffc0013a57ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 4: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a581c",
+   "va": "0xffffffc0013a581c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 4: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d3c4",
+   "va": "0xffffffc00138d3c4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #7 (4:2:0 8-bit, 29.97p, input rate 0, quality class 33, key 5): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a58ea",
+   "va": "0xffffffc0013a58ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 5: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a591c",
+   "va": "0xffffffc0013a591c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 5: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d454",
+   "va": "0xffffffc00138d454",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #8 (4:2:0 8-bit, 25p, input rate 0, quality class 33, key 6): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a59ea",
+   "va": "0xffffffc0013a59ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 6: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a5a1c",
+   "va": "0xffffffc0013a5a1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 6: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38d4e4",
+   "va": "0xffffffc00138d4e4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #9 (4:2:0 8-bit, 23.98p, input rate 0, quality class 33, key 7): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a5aea",
+   "va": "0xffffffc0013a5aea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 7: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a5b1c",
+   "va": "0xffffffc0013a5b1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 7: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38de74",
+   "va": "0xffffffc00138de74",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #26 (4:2:2 10-bit, 29.97p, input rate 0, quality class 24, key 102500): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a6bea",
+   "va": "0xffffffc0013a6bea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102500: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a6c1c",
+   "va": "0xffffffc0013a6c1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102500: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38e654",
+   "va": "0xffffffc00138e654",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #40 (4:2:2 10-bit, 25p, input rate 0, quality class 24, key 102501): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a79ea",
+   "va": "0xffffffc0013a79ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102501: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7a1c",
+   "va": "0xffffffc0013a7a1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102501: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38e6e4",
+   "va": "0xffffffc00138e6e4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #41 (4:2:2 10-bit, 23.98p, input rate 0, quality class 24, key 102600): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7aea",
+   "va": "0xffffffc0013a7aea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102600: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7b1c",
+   "va": "0xffffffc0013a7b1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102600: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38e774",
+   "va": "0xffffffc00138e774",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #42 (4:2:2 10-bit, 29.97p, input rate 0, quality class 34, key 102502): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7bea",
+   "va": "0xffffffc0013a7bea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102502: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7c1c",
+   "va": "0xffffffc0013a7c1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102502: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38e804",
+   "va": "0xffffffc00138e804",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #43 (4:2:2 10-bit, 25p, input rate 0, quality class 34, key 102503): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7cea",
+   "va": "0xffffffc0013a7cea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102503: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7d1c",
+   "va": "0xffffffc0013a7d1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102503: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38e894",
+   "va": "0xffffffc00138e894",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #44 (4:2:2 10-bit, 23.98p, input rate 0, quality class 34, key 102601): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7dea",
+   "va": "0xffffffc0013a7dea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102601: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a7e1c",
+   "va": "0xffffffc0013a7e1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102601: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38efe4",
+   "va": "0xffffffc00138efe4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #57 (4:2:0 8-bit, 29.97p, input rate 0, quality class 34, key 102908): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8aea",
+   "va": "0xffffffc0013a8aea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102908: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8b1c",
+   "va": "0xffffffc0013a8b1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102908: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f074",
+   "va": "0xffffffc00138f074",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #58 (4:2:0 8-bit, 25p, input rate 0, quality class 34, key 102909): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8bea",
+   "va": "0xffffffc0013a8bea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102909: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8c1c",
+   "va": "0xffffffc0013a8c1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102909: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f104",
+   "va": "0xffffffc00138f104",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #59 (4:2:0 8-bit, 23.98p, input rate 0, quality class 34, key 103004): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8cea",
+   "va": "0xffffffc0013a8cea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 103004: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8d1c",
+   "va": "0xffffffc0013a8d1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 103004: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f194",
+   "va": "0xffffffc00138f194",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #60 (4:2:0 8-bit, 29.97p, input rate 0, quality class 4, key 102910): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8dea",
+   "va": "0xffffffc0013a8dea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102910: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8e1c",
+   "va": "0xffffffc0013a8e1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102910: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f224",
+   "va": "0xffffffc00138f224",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #61 (4:2:0 8-bit, 25p, input rate 0, quality class 4, key 102911): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8eea",
+   "va": "0xffffffc0013a8eea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102911: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8f1c",
+   "va": "0xffffffc0013a8f1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102911: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f2b4",
+   "va": "0xffffffc00138f2b4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #62 (4:2:0 8-bit, 23.98p, input rate 0, quality class 4, key 103005): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a8fea",
+   "va": "0xffffffc0013a8fea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 103005: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a901c",
+   "va": "0xffffffc0013a901c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 103005: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38f974",
+   "va": "0xffffffc00138f974",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #74 (4:2:2 10-bit, 29.97p, input rate 0, quality class 21, key 102408): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9bea",
+   "va": "0xffffffc0013a9bea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102408: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9c1c",
+   "va": "0xffffffc0013a9c1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102408: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38fa04",
+   "va": "0xffffffc00138fa04",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #75 (4:2:2 10-bit, 25p, input rate 0, quality class 21, key 102409): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9cea",
+   "va": "0xffffffc0013a9cea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102409: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9d1c",
+   "va": "0xffffffc0013a9d1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102409: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38fa94",
+   "va": "0xffffffc00138fa94",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #76 (4:2:2 10-bit, 23.98p, input rate 0, quality class 21, key 102410): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9dea",
+   "va": "0xffffffc0013a9dea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102410: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9e1c",
+   "va": "0xffffffc0013a9e1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102410: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38fb24",
+   "va": "0xffffffc00138fb24",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #77 (4:2:2 10-bit, 29.97p, input rate 0, quality class 39, key 102602): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9eea",
+   "va": "0xffffffc0013a9eea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102602: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9f1c",
+   "va": "0xffffffc0013a9f1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102602: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38fbb4",
+   "va": "0xffffffc00138fbb4",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #78 (4:2:2 10-bit, 25p, input rate 0, quality class 39, key 102603): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3a9fea",
+   "va": "0xffffffc0013a9fea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102603: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3aa01c",
+   "va": "0xffffffc0013aa01c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102603: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x38fc44",
+   "va": "0xffffffc00138fc44",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #79 (4:2:2 10-bit, 23.98p, input rate 0, quality class 39, key 102604): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3aa0ea",
+   "va": "0xffffffc0013aa0ea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102604: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3aa11c",
+   "va": "0xffffffc0013aa11c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102604: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A1-desc",
+   "file_off": "0x391f24",
+   "va": "0xffffffc001391f24",
+   "old": "7008",
+   "new": "000a",
+   "note": "descriptor #141 (4:2:2 10-bit, 23.98p, input rate 0, quality class 26, key 102607): height -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3adeea",
+   "va": "0xffffffc0013adeea",
+   "old": "7008",
+   "new": "000a",
+   "note": "profile key 102607: raster height +0x06 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "A2-profile",
+   "file_off": "0x3adf1c",
+   "va": "0xffffffc0013adf1c",
+   "old": "70080000",
+   "new": "000a0000",
+   "note": "profile key 102607: raster height +0x38 -> 2560",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L4-mp4size",
+   "file_off": "0x222a34",
+   "va": "0x222a34",
+   "old": "060e8152",
+   "new": "06408152",
+   "note": "MP4 track height, XAVC S 4K (AVC, combs 0, 2): 2160 -> 2560 (`mov w6, #0x870` -> `mov`)",
+   "code": true
+  },
+  {
+   "binary": "libmpr.so",
+   "kind": "L4-mp4size",
+   "file_off": "0x222a80",
+   "va": "0x222a80",
+   "old": "060e8152",
+   "new": "06408152",
+   "note": "MP4 track height, XAVC HS 4K (HEVC, combs 5, 7): 2160 -> 2560 (`mov w6, #0x870` -> `mov`)",
+   "code": true
+  }
+ ],
+ "optional_sites": [],
+ "libmpr_code_guards": [
+  {
+   "site": "0x222a34",
+   "guards": [
+    {
+     "file_off": "0x222a2c",
+     "bytes": "44018052"
+    },
+    {
+     "file_off": "0x222a30",
+     "bytes": "45008052"
+    },
+    {
+     "file_off": "0x222a38",
+     "bytes": "07e08152"
+    },
+    {
+     "file_off": "0x222a3c",
+     "bytes": "f7ffff17"
+    },
+    {
+     "file_off": "0x222a78",
+     "bytes": "e503022a"
+    },
+    {
+     "file_off": "0x222a7c",
+     "bytes": "44018052"
+    },
+    {
+     "file_off": "0x222a84",
+     "bytes": "07e08152"
+    },
+    {
+     "file_off": "0x222a88",
+     "bytes": "28668c52"
+    }
+   ]
+  },
+  {
+   "site": "0x222a80",
+   "guards": []
+  }
+ ],
+ "mp4_meta": {
+  "what": "the track config 0x2229bc builds (tkhd, stsd and Sony's PROF video entry) says 3840x2560; Sony's XML (NonRealTimeMeta) is unchanged: its size keys the videoCodec name lookup",
+  "sites": [
+   {
+    "file_off": "0x222a34",
+    "stock": "mov w6, #0x870",
+    "note": "MP4 track height, XAVC S 4K (AVC, combs 0, 2): 2160 -> 2560"
+   },
+   {
+    "file_off": "0x222a80",
+    "stock": "mov w6, #0x870",
+    "note": "MP4 track height, XAVC HS 4K (HEVC, combs 5, 7): 2160 -> 2560"
+   }
+  ],
+  "checked": "build/emu_mp4_meta.py --build a7r5_400 -> evidence/a7r5/encoder/mp4_meta_emu_a7r5.json"
+ }
+}

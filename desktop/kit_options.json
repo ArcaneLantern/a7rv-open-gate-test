@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "kit": "A7R V",
+ "title": "A7R V open gate (kit 0.1)",
+ "version": "0.1",
+ "subtitle": "Firmware 4.00 · UNTESTED on an A7R V · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
+ "apply": "windows/tools/camera_tests/CT6_memory_read_check/a7r5_apply.py",
+ "sessions": "windows/camera_private",
+ "python": {
+  "windows": "windows/.venv/Scripts/python.exe",
+  "macos": "macos/.venv/bin/python",
+  "linux": "linux/.venv/bin/python"
+ },
+ "systems": [
+  "windows",
+  "macos",
+  "linux"
+ ],
+ "choices": [],
+ "boxes": [
+  {
+   "name": "Replug between steps",
+   "args": [
+    "--replug"
+   ],
+   "default": false,
+   "text": "The old way: each step in its own USB connection, with an unplug and replug of the cable in between (the newest saved read-only check must say READY first). Off: the read-only check and every step in ONE connection."
+  },
+  {
+   "name": "Movie check after apply",
+   "args": [
+    "--movie-check"
+   ],
+   "default": false,
+   "text": "After apply or screen: one more read-only session in Movie (unplug, set Movie, plug in again). It reads the logs that show whether the camera restarted by itself (a restart can be quick and easy to miss). The tests always end with it."
+  }
+ ],
+ "extra": [
+  "--no-screen",
+  "--no-si",
+  "--no-meta",
+  "--real-rows",
+  "--rate30"
+ ],
+ "modes": [
+  {
+   "name": "Self-test",
+   "args": [
+    "--selftest"
+   ]
+  },
+  {
+   "name": "Dry run",
+   "args": [
+    "--dry-run"
+   ]
+  }
+ ],
+ "before": [
+  "Nothing of this kit has run on an A7R V. Cold boot the camera (battery out for 10 seconds), then switch it on in stills (the Still/Movie/S&Q dial on Still; P, A, S or M).",
+  "SteadyShot OFF. USB Connection Mode: Mass Storage (MSC). Keep the camera switched on from the first step to the last.",
+  "Run test0 first, then test5, then the open gate. Afterwards unplug the cable and set Movie; watch for a restart (a black screen for a few seconds)."
+ ],
+ "actions": [
+  {
+   "name": "Test0 sensor band",
+   "args": [
+    "test0",
+    "--movie-check"
+   ],
+   "text": "TEST 0 (run this FIRST, from a cold boot, SteadyShot OFF): only the sensor's window registers at full height, everything else stock. EXPECTED in Movie: a normal 16:9 picture framed about 9% HIGHER than stock (more above, less below). The same framing as stock: the sensor keeps its 16:9 band. Then one read-only session."
+  },
+  {
+   "name": "Test0 putback",
+   "args": [
+    "putback-test0"
+   ],
+   "text": "put back test0 (B6). After any other test use its own put back, open_gate_putback or a cold boot."
+  },
+  {
+   "name": "Test5 bottom band",
+   "args": [
+    "test5",
+    "--movie-check"
+   ],
+   "text": "TEST 5 (after test0; cold boot, SteadyShot OFF): the full-height sensor step with the stock-size picture taken from the BOTTOM of the frame. In MOVIE compare with stock (tripod) at the BOTTOM edge: A) a normal 16:9 picture framed about 9% LOWER, no band, no restart, or B) a purple/black band at the bottom and/or a restart? Then one read-only session."
+  },
+  {
+   "name": "Test5 putback",
+   "args": [
+    "putback-test5"
+   ],
+   "text": "put back test5 (T6). After any other test use its own put back, open_gate_putback or a cold boot."
+  },
+  {
+   "name": "Test1 sensor only",
+   "args": [
+    "test1",
+    "--movie-check"
+   ],
+   "text": "TEST 1 (optional; cold boot, SteadyShot OFF): only the sensor step L5 (full-height window, squeezed). In Movie: the whole sensor squeezed into the 16:9 view, no purple/black band, no restart? Then one read-only session. Put back with open_gate_putback."
+  },
+  {
+   "name": "Test2 real rows only",
+   "args": [
+    "test2",
+    "--movie-check"
+   ],
+   "text": "TEST 2 (optional; cold boot, SteadyShot OFF): only the real-rows sensor step R5. In Movie: a 16:9 picture, no purple/black band, no restart? Then one read-only session. Put back with open_gate_putback_real_rows."
+  },
+  {
+   "name": "Open gate apply",
+   "args": [
+    "apply"
+   ],
+   "text": "THE OPEN GATE (after test0 and test5; cold boot, SteadyShot OFF): the read-only check, then L5, L16, L19, I19, S16, all in ONE USB session. True 3840x2560 XAVC HS / S / S-I 4K at 23.98p (25p PAL), the rear screen at 3:2. 29.97p is NOT set up (see open_gate_apply_rate30). 8K cannot record while it is applied."
+  },
+  {
+   "name": "Open gate apply rate30",
+   "args": [
+    "apply",
+    "--rate30"
+   ],
+   "text": "the open gate with 29.97p as well as 23.98p and 25p: the read-only check, then L5, L16, M19, J19, S16, all in ONE USB session."
+  },
+  {
+   "name": "Open gate apply no screen",
+   "args": [
+    "apply",
+    "--no-screen"
+   ],
+   "text": "the open gate without the screen step: the read-only check, then L5, L16, L19, I19, all in ONE USB session (use this if the check says the rear panel is not type 3)."
+  },
+  {
+   "name": "Open gate apply real rows",
+   "args": [
+    "apply",
+    "--real-rows"
+   ],
+   "text": "the open gate with the real-rows sensor step (the first scaler makes 4336x2560): the read-only check, then R5, L16, L19, I19, S16, all in ONE USB session. Only after the default apply has worked."
+  },
+  {
+   "name": "Open gate apply no meta",
+   "args": [
+    "apply",
+    "--no-meta"
+   ],
+   "text": "the open gate with the MP4 headers left at 3840x2160 (N19 for L19)."
+  },
+  {
+   "name": "Open gate putback",
+   "args": [
+    "putback"
+   ],
+   "text": "put every step back to stock: S17, J20, M20, L17, L6 (steps that find stock say NOTHING TO DO; J20 and M20 put back whichever encoder steps were applied)."
+  },
+  {
+   "name": "Open gate putback real rows",
+   "args": [
+    "putback",
+    "--real-rows"
+   ],
+   "text": "put every step back to stock after open_gate_apply_real_rows or test2 (R6 for L6)."
+  },
+  {
+   "name": "Screen apply",
+   "args": [
+    "screen"
+   ],
+   "text": "only the screen step S16 (the 3:2 rear screen filled, the focus frames moved), on top of an applied open gate. Sent only if the read-only check reads rear panel type 3."
+  },
+  {
+   "name": "Screen putback",
+   "args": [
+    "screen-putback"
+   ],
+   "text": "put back only the screen step (S17)."
+  }
+ ]
+}

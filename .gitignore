@@ -1,0 +1,16 @@
+# Written by the publish script. Everything here is local and never published.
+windows/.venv/
+macos/.venv/
+linux/.venv/
+windows/camera_private/
+desktop/dist/
+desktop/build/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

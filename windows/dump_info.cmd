@@ -1,0 +1,18 @@
+@echo off
+set "VERSION=0.1"
+title A7R V open gate dump info - kit %VERSION%
+rem A7R V (firmware 4.00): read-only dump of facts for the port (the logs that show a restart, tables, memory map).
+rem READ-ONLY: nothing in the camera's memory or settings is changed. Extra options are passed on, e.g.  --dry-run  --selftest
+cd /d "%~dp0"
+echo ==== A7R V open gate dump info, kit %VERSION%: a7r5_run.py dump; dump c72d8d93 ====
+if not exist ".venv\Scripts\python.exe" (
+  echo Python environment missing: run setup.cmd first.
+  pause
+  exit /b 1
+)
+set /p FWV=Firmware version shown in the camera's menu (Setup, Version), e.g. 4.00:
+".venv\Scripts\python.exe" -I -B "tools\camera_tests\CT6_memory_read_check\a7r5_run.py" dump --go --firmware-shown %FWV% %*
+echo.
+echo The results are in windows\camera_private (newest folder). Zip that folder and send it back.
+echo (A7R V open gate dump info, kit %VERSION%, finished)
+pause

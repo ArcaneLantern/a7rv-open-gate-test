@@ -1,0 +1,278 @@
+{
+ "label": "a7r5read_v1",
+ "cp_lo": 786432,
+ "cp_hi": 40894464,
+ "avcam_phys": 17196646400,
+ "avcam_reserve": "@0x401000000",
+ "id_files": {
+  "/libmpr.so": "ba1aa289a142c2d0b41d0864a57a0d72a2c796de89c5caf215ebaf124143e9af",
+  "/libsencore.so": "70f668a75241dc98269b21574e379280c45364f9d74cd6aee9c63563c0a04c8a",
+  "/libJiritsu.so": "ea2d9ba9dbeb56fc11ad88be7b5c30b6b237f8ccc55ce9f24c02546eb0ba07b1"
+ },
+ "id_pages": {
+  "0x128000": "a352289f475be234e788870509bce6bf86c54b76535e201d71c4f1ea4c1e13a2",
+  "0x266000": "19187b9ef7b914c9be1bfc6913bddc4bcd74f823e53314d0f54c85ecd96ffccf",
+  "0x384000": "201490824ee1d0cbd50e93cfbc7e2bfc0cb4823a0253cef37beadcc8c08117d1",
+  "0x95e000": "8a128a7881f29ca326a76a400457859459d9946a5e21f0432b998b51a040ec89"
+ },
+ "cp_sites": [
+  {
+   "name": "record_left",
+   "address": "0xd15650",
+   "length": 3000,
+   "soft": 0
+  },
+  {
+   "name": "record_right",
+   "address": "0xd16208",
+   "length": 3000,
+   "soft": 0
+  },
+  {
+   "name": "geometry",
+   "address": "0xd58490",
+   "length": 24,
+   "soft": 0
+  },
+  {
+   "name": "crop",
+   "address": "0xdb393c",
+   "length": 40,
+   "soft": 0
+  },
+  {
+   "name": "window",
+   "address": "0xea4a30",
+   "length": 76,
+   "soft": 0
+  },
+  {
+   "name": "pdaf",
+   "address": "0xea4fae",
+   "length": 76,
+   "soft": 0
+  },
+  {
+   "name": "lc",
+   "address": "0xea5304",
+   "length": 28,
+   "soft": 0
+  },
+  {
+   "name": "readout",
+   "address": "0xea5566",
+   "length": 36,
+   "soft": 0
+  },
+  {
+   "name": "matrix_flags",
+   "address": "0x11024f3",
+   "length": 1,
+   "soft": 0
+  },
+  {
+   "name": "matrix_start",
+   "address": "0x110256b",
+   "length": 1,
+   "soft": 0
+  },
+  {
+   "name": "matrix_half",
+   "address": "0x1102583",
+   "length": 1,
+   "soft": 0
+  },
+  {
+   "name": "stored_record_0x880",
+   "address": "0x24d700c",
+   "length": 352,
+   "soft": 1
+  },
+  {
+   "name": "stored_record_0x8c0",
+   "address": "0x24d716c",
+   "length": 352,
+   "soft": 1
+  },
+  {
+   "name": "outsize",
+   "address": "0x1915bb8",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "outsize_guard0",
+   "address": "0x1915bb0",
+   "length": 8,
+   "soft": 1
+  },
+  {
+   "name": "outsize_guard1",
+   "address": "0x1915bbc",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen0",
+   "address": "0x1f0ea8",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen1",
+   "address": "0xe897d4",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen2",
+   "address": "0xe897d8",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen3",
+   "address": "0xe8984c",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen4",
+   "address": "0xe89850",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen5",
+   "address": "0xe898c4",
+   "length": 4,
+   "soft": 1
+  },
+  {
+   "name": "screen6",
+   "address": "0xe898c8",
+   "length": 4,
+   "soft": 1
+  }
+ ],
+ "lm_sites": 6,
+ "av_sites": 101,
+ "av_guards": [
+  "unit_rows_0_2",
+  "clip_rows_2_7",
+  "descriptors_0_3"
+ ],
+ "dump_ranges": [
+  [
+   "shadow",
+   "0x1184000",
+   1
+  ],
+  [
+   "matrix",
+   "0x1102000",
+   1
+  ],
+  [
+   "sizetable",
+   "0x1915000",
+   1
+  ],
+  [
+   "records",
+   "0x24d5000",
+   4
+  ],
+  [
+   "kprint",
+   "0xe0000",
+   32
+  ],
+  [
+   "bootlog",
+   "0xc0000",
+   8
+  ],
+  [
+   "dmmglobals",
+   "0x194c000",
+   1
+  ],
+  [
+   "dmmrecs",
+   "0x247c000",
+   1
+  ],
+  [
+   "sensorobject",
+   "0x1774000",
+   1
+  ],
+  [
+   "view",
+   "0x1650000",
+   1
+  ],
+  [
+   "resizeobject",
+   "0x165d000",
+   1
+  ],
+  [
+   "resizestate",
+   "0x192a000",
+   1
+  ],
+  [
+   "paneltype",
+   "0x19e5000",
+   1
+  ],
+  [
+   "ratio",
+   "0x1f1000",
+   1
+  ],
+  [
+   "display0",
+   "0x1f0000",
+   1
+  ],
+  [
+   "display1",
+   "0xe89000",
+   1
+  ]
+ ],
+ "kemco_sha256": "b17b52771a07d0575f560f1160bddf9a4b0d1b9e3db4fd37d9a099a5d8992c9d",
+ "logs": {
+  "klog": [
+   "0x400040000",
+   262144
+  ],
+  "ulog_reserve": "memrsv=0x01000000@0x405000000",
+  "ulog_subsystem": [
+   "0x40510ffc4",
+   747320
+  ],
+  "camlogs": [
+   [
+    "camlog_last",
+    "0x405150054",
+    8228
+   ],
+   [
+    "camlog_first",
+    "0x40517209c",
+    41028
+   ]
+  ]
+ },
+ "designs": {
+  "ogsq_a7r5_v1": "d5fc6717afe6223f7fc3578bf0a05c6f418a63b619241edcbd148536007ea0b8",
+  "outsz2560_a7r5_v1": "ad45cbb2cefae7fbddc2658347ceb9e2471360be1205be295e8f627878a97ef4",
+  "ogfile2560_hs_s_a7r5_v2": "871a3335ae91df5185c7c79dfcffea8a1c3a54a9786650cc6ce386283e0e937e",
+  "lcdfill_a7r5_v1": "e6b2174a07aa37bc4a388d203fbeac6d6c924fe5d9e5a14110872fbe4c21b5b9",
+  "ogh2560_a7r5_v1": "da53058607413c1707eaab8995b07d5bec9b6d5af5fa29b0d9346e3572e0aa5c"
+ }
+}
