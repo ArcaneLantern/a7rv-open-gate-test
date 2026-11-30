@@ -45,6 +45,8 @@ happened. After a restart the camera is stock again; nothing needs putting back.
 | Linux | `linux/setup.sh` | `linux/*.sh` (live runs ask for your password: the card's USB driver has to be taken over) |
 | Android | install `android/A7RV-OpenGate.apk`, connect the camera with a USB-C cable (phone as host) | buttons in the app |
 
+**App 0.2 (2026-11-29): USB fix.** The app now sends every USB write to the camera in pieces of 16 KB, as a PC does. Before, a phone often failed to send the larger programs (about 50 KB) in one go: the run stopped with "The write got no answer" and the camera dropped off USB (seen on an A7S III tester's phone). The camera receives exactly the same data, and the kit's files are unchanged. Not run on a phone yet.
+
 Every launcher accepts `--dry-run` (shows what would be sent; sends nothing) and `--selftest`.
 
 **Windows driver (once):** install the libusb-win32 driver for the camera with [Zadig](https://zadig.akeo.ie): Options, List All
