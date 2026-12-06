@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V (ILCE-7RM5) firmware 4.00: run one of the two READ-ONLY helper libraries, or one write step, and save what it reports.
 
   python a7r5_run.py check --dry-run | --selftest
@@ -5,6 +7,7 @@
   python a7r5_run.py check --go --firmware-shown 4.00
   python a7r5_run.py dump  --go --firmware-shown 4.00 [--clear-result SHA256]
   python a7r5_run.py <write step> --go --writes-memory --firmware-shown 4.00      (a7r5_apply.py runs these)
+  python a7r5_run.py G36 --go --firmware-shown 4.00                                (the Big 6 step's own read-only check)
 
   check   identity of the camera's software and what every site of the open-gate designs holds now: READY / NOT READY
           (the screen step's words and the two panel-type bytes are reported as well, not counted)
@@ -88,9 +91,27 @@ WRITE_STEPS = {
     # (panel type 3, which both read-only libraries print): a7r5_apply.py does not send it to any other.
     "S16": ("libJit_a7r5_S16.so", "7feb50ce4d1eacad856b8e388106934a8bb00ff4105db09b942d76255f007656", "apply the screen words lcdfill_a7r5_v1 (the 3:2 rear screen filled with the whole picture, and the focus-frame rectangles: 7 words)"),
     "S17": ("libJit_a7r5_S17.so", "447c7cb9fc954a476be9549fe9dbfba79a095d4960116ef24ddd8e8b98bd1639", "put back the screen words lcdfill_a7r5_v1"),
+    # Big 6 Home Screen (kit 0.3, 2026-12-06): the A7 IV kit's big6_v1 (confirmed in full on an A7 IV) ported as big6_a7r5_v1. Sony's HOME
+    # custom-key function on the A7R V's movie custom keys: three key-type bytes of the custom-key table in appFw.so (column 16, item
+    # 0x3efee78; 2 neighbour items and the group header are guards), so a movie key set to HOME opens Sony's Big 6 Home Screen. The A7R V's
+    # Home opener is the A7 IV's code byte for byte. helper/readcheck.c levels 36 (check, read-only) / 37 (apply) / 38 (put back) built with
+    # -DPB_H="expected_pb_big6_a7r5_v1.h"; each library prints the design's build id after its first lines (DESIGN_BUILD). Built and
+    # emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V. Main-processor memory only; independent of every other step.
+    "G36": ("libJit_a7r5_G36.so", "fb48c6fc3db7ace972b2ee358c48e48e815aa61f778cc87e80e92ad02f76ae89",
+            "check (read-only) the Big 6 Home Screen key big6_a7r5_v1: the 3 key-type bytes and their guards in appFw.so; nothing is written"),
+    "G37": ("libJit_a7r5_G37.so", "147e44be0fe982f205d0c9f3468b53e93e054f3a89c28927dbfba8e41a94d4a8",
+            "apply the Big 6 Home Screen key big6_a7r5_v1 (Sony's HOME function on the movie custom keys: 3 key-type bytes of appFw.so)"),
+    "G38": ("libJit_a7r5_G38.so", "a2d9445b5e87e22b94111fbc779f3f02c9a2349b50feb738f8fe7cbdfd03d036",
+            "put back the Big 6 Home Screen key big6_a7r5_v1 (HOME leaves the movie custom-key lists)"),
 }
+# The build id each level 36/37/38 library prints after its first lines. A library that ran and printed another id, or none, is not the one
+# this kit pins: its result counts as not done (ct6_level1_run.DESIGN_BUILD has the same id under the design's name).
+DESIGN_BUILD = {"G36": "85df5c95d7bd6633f4fa3a799930af76", "G37": "85df5c95d7bd6633f4fa3a799930af76", "G38": "85df5c95d7bd6633f4fa3a799930af76"}
+READ_ONLY_STEPS = ("G36",)                      # in WRITE_STEPS for the pins and the session flow, but it writes nothing
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+# G (Big 6) runs as 1236/1237/1238: the A7 IV runner has level-specific code for 36-38, this runner reads the result itself
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
+                     "G": 1200}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")
@@ -107,11 +128,21 @@ def write_result(data):
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems = [ln for ln in lines if ln.startswith("!!")]
     variant = pick("the stored records are the ")
+    verdict = pick("== level 36 verdict: ")
+    if WHICH in READ_ONLY_STEPS:                    # level 36: its verdict line is the outcome (READY: stock; APPLIED: the design's bytes)
+        outcome = verdict.split(": ")[1] if verdict else "UNKNOWN"
+    want_build = DESIGN_BUILD.get(WHICH)
+    if want_build:                                   # a level 36/37/38 library prints its design's build id after its first lines
+        got = next((ln[6:] for ln in lines if ln.startswith("build ") and len(ln) == 38), None)
+        if got != want_build:
+            problems.append("!! the library reports build %s, not %s: it is not the library this kit pins" % (got or "(none)", want_build))
+            outcome = "NOT DONE (not this kit's library)"
+    good = ("READY", "APPLIED") if WHICH in READ_ONLY_STEPS else ("DONE", "NOTHING TO DO")
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
-            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
-                   "outcome_line": pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
+            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in good,
+                   "outcome_line": verdict or pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
                    "timing_variant": variant, "problem_lines": problems}}
 
 
@@ -482,6 +513,12 @@ CANNED_CHECK = ("a7r5read a7r5read_v1 %s for ILCE-7RM5 4.00; read-only\n== file 
 def run_helper(data):
     """What loading the uploaded bytes gives on a model A7R V: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a7r5/emu_a7r5_write.py; here only the session flow is simulated
+        if WHICH in DESIGN_BUILD:                   # the real libraries' first lines (the map's emu_pb.py runs their code)
+            head = "readcheck 1 level %s\neuid 0\n== level %s: %s the sites of big6_a7r5_v1 in appFw.so\nbuild %s\n" % (
+                WHICH[1:], WHICH[1:], {"G36": "check (read-only)", "G37": "apply", "G38": "put back"}[WHICH], DESIGN_BUILD[WHICH])
+            tail = ("== level 36 verdict: READY: every guard is as in the file and every site holds the stock bytes (canned)\n" if WHICH in READ_ONLY_STEPS
+                    else "DONE: every site holds the target bytes (%s) (canned)\n" % ("apply" if WHICH == "G37" else "put back"))
+            return (head + tail + "== done, bytes written before this line: 0\n").encode(), "canned"
         text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:])
         return text.encode(), "canned"
     try:
@@ -533,7 +570,13 @@ def selftest(lib):
     check(R.LIB_PATH.decode() not in sim.fs and sim.loads == 1, "normal run: the library was loaded once and is gone afterwards")
     f = r.get("result", {}).get("s3", {})
     if WHICH in WRITE_STEPS:
-        check(f.get("ok") and r["result"]["header_ok"], "normal run: the step's result is read as DONE")
+        check(f.get("ok") and r["result"]["header_ok"], "normal run: the step's result is read as %s" % ("READY" if WHICH in READ_ONLY_STEPS else "DONE"))
+        if WHICH in DESIGN_BUILD:                  # a library that prints another build id is not this kit's: its result is not done
+            canned = run_helper(lib)[0].decode()
+            other = write_result(canned.replace("build " + DESIGN_BUILD[WHICH], "build " + "0" * 32).encode())
+            none = write_result("\n".join(ln for ln in canned.split("\n") if not ln.startswith("build ")).encode())
+            check(not other["s3"]["ok"] and not none["s3"]["ok"] and other["problems"] == none["problems"] == 1,
+                  "a result with another build id, or none, is read as not done (the library is not the one this kit pins)")
     else:
         check(f.get("ready") and not f.get("identity_differs"), "normal run: the %s helper reports a stock 4.00 camera as READY" % sim.how)
         check(f.get("panel") == {"rear": 3, "evf": 2}, "normal run: the panel-type line is read (rear 3 = 3:2, viewfinder 2 = 4:3 on the model)")
@@ -753,7 +796,7 @@ def main():
     ap.add_argument("--firmware-shown")
     ap.add_argument("--writes-memory", action="store_true", help="needed for a write step (%s): it changes the running camera's memory" % ", ".join(WRITE_STEPS))
     a = ap.parse_args()
-    if a.which in WRITE_STEPS and a.go and not (a.dry_run or a.selftest) and not a.writes_memory:
+    if a.which in WRITE_STEPS and a.which not in READ_ONLY_STEPS and a.go and not (a.dry_run or a.selftest) and not a.writes_memory:
         raise SystemExit("%s is a write step: %s. It needs --writes-memory as well. Use a7r5_apply.py. Nothing was sent." % (a.which, WRITE_STEPS[a.which][2]))
     lib = use(a.which)
     if a.dry_run or a.selftest:
@@ -773,6 +816,7 @@ def main():
     body = R.body_remove_only if a.remove_only else R.body_run
     with c.Session("remove_only" if a.remove_only else "a7r5_%s" % a.which, test="CT6") as session:
         session.results.update(firmware_shown_on_camera=a.firmware_shown, model=MODEL, which=a.which, library_sha256=PINS[a.which][1],
+                               kit_version=c.KIT_VERSION, kit_build=c.KIT_BUILD,
                                pc={"platform": platform.platform(), "python": sys.version.split()[0]})
         inner = service.connect(session)
         try:
@@ -792,7 +836,7 @@ def main():
             print("Library sent: %s. On the camera now: %s." % (
                 "yes" if out.get("library_sent") else "no",
                 {False: "no (confirmed)", True: "YES", None: "not sent" if not out.get("library_sent") and not a.remove_only else "UNKNOWN"}[out.get("library_on_camera_after")]))
-            if a.which in WRITE_STEPS:
+            if a.which in WRITE_STEPS and a.which not in READ_ONLY_STEPS:
                 print("This was a WRITE step. A cold boot (battery out for 10 seconds) undoes everything written. Whether the power switch alone does is not known on the A7R V (on the A1 it did): keep the camera on between steps.")
             else:
                 print("Nothing on the camera was changed. Unplug and replug the USB cable before another run; a cold boot (battery out) clears the result file.")

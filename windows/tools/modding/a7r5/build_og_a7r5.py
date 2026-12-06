@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 (a7r5_400) open gate, sensor and first-stage side: designs ogsq_a7r5_v1 / ogh2560_a7r5_v1 / ogbb_a7r5_v1 (A7R V port, 2026-11-29).
 
   C:\\Python313\\python.exe -B build\\build_og_a7r5.py [--real-rows | --bottom-band] [--check]     (needs Unicorn and capstone)

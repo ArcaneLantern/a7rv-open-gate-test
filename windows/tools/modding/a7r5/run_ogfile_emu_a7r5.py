@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 (ILCE-7RM5): function-level emulation of the encoder-side designs of the A7R V kit, stock against changed, in the A7R V's own
 av-cam.bin and libmpr.so (2026-11-29, modding/A7R5_PORT_ENCODER.md). The changes are applied in emulated memory only. Nothing here is hardware.
 

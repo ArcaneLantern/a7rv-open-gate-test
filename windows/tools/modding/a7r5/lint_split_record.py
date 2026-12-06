@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Check a left/right pair of image-mode records (cpapp-b.bin, 3000 bytes each) against the rules that every stock pair obeys.
 
 Why. Every design that widened the first-stage scaler (Lrc) picture came from build/build_fhpost.py and failed on the camera (F793, F795, F799,

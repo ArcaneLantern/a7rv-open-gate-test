@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Run the built A7R V 4.00 write libraries (build_a7r5_write.sh) in Unicorn against a model camera. Offline; no camera. (A7R V port, 2026-11-29)
 
   work\\venv\\Scripts\\python.exe -I -B emu_a7r5_write.py

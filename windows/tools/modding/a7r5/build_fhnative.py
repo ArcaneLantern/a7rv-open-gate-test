@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Build a full-height design whose first-stage scaler (Lrc) gives a picture of any size W x H, with the column geometry the firmware's own
 split planner computes (cpapp-b.bin, A7 IV 6.02). Design only: nothing is written to a firmware file and nothing is sent to a camera.
 

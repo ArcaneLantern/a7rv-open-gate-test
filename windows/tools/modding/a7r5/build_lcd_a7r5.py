@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 (a7r5_400, ILCE-7RM5) rear screen at 3:2 in the open-gate movie state with the focus frames: design lcdfill_a7r5_v1
 (the step to ship), and lcdfill_a7r5_v2 (optional, not shipped: v1 plus the viewfinder). Notes: modding/A7R5_PORT_SCREEN.md.
 

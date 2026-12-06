@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 port (2026-11-29): build/emu_rc_fit.py's resize calculation run on the A7R V's own code.
 
   C:\\Python313\\python.exe -B build\\emu_rc_fit_a7r5.py [--trace]     -> evidence/a7r5/rc_fit_a7r5_emu.json

@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only. Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 # Build the A7R V 4.00 write libraries from the A7 IV helper's source (helper/readcheck.c), with this build's tables and constants
 # (A7R V port, 2026-11-29). Run gen_a7r5_write.py first.
 # usage: build_a7r5_write.sh        (writes libJit_a7r5_<step>.so into this folder and prints SHA-256, size, step)
@@ -8,6 +9,7 @@
 #            it at 0x95ec2e), stored record 0x160 bytes (0x95f9ec). The headers set MULTI_REC: two stored records (0x880, 0x8c0), each in
 #            an NTSC and a PAL variant.
 #   level 19/20  av-cam.bin at physical 0x401000000 (kemco.txt: memrsv=0x01000000@0x401000000:ex)
+#   level 36/37/38  appFw.so in the main process, through /proc/self/mem (no constants: the header carries the sites and guards)
 # Steps: L = open gate (5/6 sensor side ogsq_a7r5_v1, 16/17 output size, 19/20 encoder side with the MP4 header heights), R5/R6 = the
 # real-rows sensor step, B5/B6 = the band diagnostic (test0), T5/T6 = the bottom-band diagnostic (test5), N19 = the encoder side without
 # the header heights, I = XAVC S-I 4K (19/20), M = the encoder side with 29.97p as well (19/20, in L19's place), J = XAVC S-I 4K with
@@ -38,5 +40,10 @@ for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfilesi2560_a7r5_v2.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_J$L.so"
 done
 "${CC[@]}" -DLEVEL=19 '-DMP_H="expected_mp_ogfile2560_hs_s_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_N19.so"
+# G = the Big 6 Home Screen step (kit 0.3): big6_a7r5_v1, three key-type bytes of appFw.so's custom-key table. Levels 36 (check, read-only),
+# 37 (apply), 38 (put back) of readcheck.c with -DPB_H; the libraries print the design's build id (a7r5_run.py DESIGN_BUILD).
+for L in 36 37 38; do
+  "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_big6_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_G$L.so"
+done
 cd "$H"
-for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 L19 L20 N19 I19 I20 M19 M20 J19 J20; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
+for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 L19 L20 N19 I19 I20 M19 M20 J19 J20 G36 G37 G38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done

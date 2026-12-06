@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Run the built A7R V read-only helper in Unicorn against a model camera. Offline; no camera. (A7R V port, 2026-11-29)
 
   work/venv/Scripts/python.exe -I -B emu_a7r5.py [--show]

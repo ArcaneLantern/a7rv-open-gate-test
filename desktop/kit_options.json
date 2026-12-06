@@ -1,8 +1,11 @@
 {
  "format": 1,
  "kit": "A7R V",
- "title": "A7R V open gate (kit 0.1)",
- "version": "0.1",
+ "title": "A7R V open gate (kit 0.3)",
+ "version": "0.3",
+ "kit_name": "A7R V open gate test kit",
+ "kit_build": "66325139acca2235db994f40a9a5ba96",
+ "contributors": "Maximapple (device serial kept out of the session log), leogenot (macOS launchers and USB takeover, from the A7 IV kit), gsaintmartin (Linux launchers, NixOS shell and USB takeover, from the A7C II kit)",
  "subtitle": "Firmware 4.00 · UNTESTED on an A7R V · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
  "apply": "windows/tools/camera_tests/CT6_memory_read_check/a7r5_apply.py",
  "sessions": "windows/camera_private",
@@ -33,6 +36,14 @@
    ],
    "default": false,
    "text": "After apply or screen: one more read-only session in Movie (unplug, set Movie, plug in again). It reads the logs that show whether the camera restarted by itself (a restart can be quick and easy to miss). The tests always end with it."
+  },
+  {
+   "name": "Big 6 Home Screen",
+   "args": [
+    "--big6"
+   ],
+   "default": false,
+   "text": "With apply: one more step at the end, G37: Sony's HOME function on the movie custom keys (MENU > Setup > Custom Key, movie, any key > HOME; C3 is free on this kit). In movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. With putback: its put back first (G38). Three bytes of the custom-key table; not with screen or the tests. Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte."
   }
  ],
  "extra": [
@@ -40,7 +51,8 @@
   "--no-si",
   "--no-meta",
   "--real-rows",
-  "--rate30"
+  "--rate30",
+  "--big6"
  ],
  "modes": [
   {
@@ -175,6 +187,27 @@
     "screen-putback"
    ],
    "text": "put back only the screen step (S17)."
+  },
+  {
+   "name": "Big 6 Home Screen only",
+   "args": [
+    "--big6-only"
+   ],
+   "text": "Standalone RAM-only step G37 (big6_a7r5_v1): Sony's HOME function on the movie custom keys. Then MENU > Setup > Custom Key (movie), any key (C3 as well: this kit has no C-key routine) > HOME: in movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. Works alone or on top of an open-gate state (no open-gate check first: the library checks its own sites and guards). Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte."
+  },
+  {
+   "name": "Put back Big 6",
+   "args": [
+    "--big6-putback"
+   ],
+   "text": "Put back the Big 6 step (G38, big6_a7r5_v1): HOME leaves the movie custom-key lists. Set the key back to another function first. A cold boot does the same."
+  },
+  {
+   "name": "Big 6 check",
+   "args": [
+    "big6-check"
+   ],
+   "text": "Read-only (G36, big6_a7r5_v1): what the three Big 6 sites and their guards hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
   }
  ]
 }

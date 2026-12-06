@@ -1,0 +1,95 @@
+{
+ "design": "big6_a7r5_v1",
+ "build": "a7r5_400",
+ "camera": "Sony A7R V (ILCE-7RM5) 4.00",
+ "generated_by": "build/build_big6_bodies.py",
+ "ported_from": "big6_v1",
+ "library": "appFw.so",
+ "build_id": "85df5c95d7bd6633f4fa3a799930af76",
+ "artifact_sha256": {
+  "appFw.so": "41bd8f4cda1f44c7038912837737e1ce6a650065f2108061ada30e5c7f9ce7c7"
+ },
+ "menu_class_column": 16,
+ "columns": 20,
+ "item_bytes": 284,
+ "custom_key": {
+  "item": "0x3efee78",
+  "data_index": 1418,
+  "guards": [
+   "0x3efed5c",
+   "0x3efef94",
+   "0x3efe6a8"
+  ],
+  "group_header": "0x3efe6a8",
+  "movie_shooting_item": "0x3efea08"
+ },
+ "leaf": {
+  "number": 1418,
+  "descriptor": "0x583de00",
+  "events": [
+   "0x2160028",
+   "0x2160029"
+  ]
+ },
+ "handler": {
+  "function": "0x1b84e70",
+  "slot": "0x58219e8",
+  "screen": 6,
+  "model_id": "0x362e",
+  "note": "the A7 IV's code byte for byte (shape match 1.0)"
+ },
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey-col",
+   "file_off": "0x3efef62",
+   "va": "0x3efef62",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "HOME (custom-key item 0x3efee78, data index 1418), product column 16, key type 0xe (movie)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey-col",
+   "file_off": "0x3efef63",
+   "va": "0x3efef63",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "HOME (custom-key item 0x3efee78, data index 1418), product column 16, key type 0xf (movie)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey-col",
+   "file_off": "0x3efef67",
+   "va": "0x3efef67",
+   "old": "00",
+   "new": "01",
+   "code": false,
+   "note": "HOME (custom-key item 0x3efee78, data index 1418), product column 16, key type 0x13 (movie)"
+  }
+ ],
+ "sites": [
+  {
+   "file_off": "0x3efef62",
+   "old": "00",
+   "new": "01"
+  },
+  {
+   "file_off": "0x3efef63",
+   "old": "00",
+   "new": "01"
+  },
+  {
+   "file_off": "0x3efef67",
+   "old": "00",
+   "new": "01"
+  }
+ ],
+ "pointers": [],
+ "trees": [],
+ "block": null,
+ "summary": "Sony's HOME custom-key function on the A7R V's movie custom keys (three key-type bytes of column 16); a key set to HOME opens Sony's Big 6 Home Screen (screen 6). Movie only; Sony's own rules keep it off on stills and in Direct Rec. Port of the A7 IV's big6_v1.",
+ "status": "built and emulated (levels: helper/emu_pb.py); NOT run on a camera; the handler path of the HOME event is inferred (opener: the A7 IV's code byte for byte (shape match 1.0))"
+}

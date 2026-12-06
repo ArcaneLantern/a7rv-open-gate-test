@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """All the steps of a run in ONE service session (2026-11-29): each pinned library in turn, each through the runner's own
 checks (ct6_level1_run.py, pointed at this camera by a7r5_run.py), each result saved and removed before the next; it
 stops at the first step that is not done. An apply starts with this kit's read-only check in the same session: nothing

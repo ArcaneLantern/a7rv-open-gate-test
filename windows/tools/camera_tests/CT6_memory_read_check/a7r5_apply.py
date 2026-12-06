@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V (ILCE-7RM5) firmware 4.00: apply, or put back, the open-gate state in the camera's MEMORY.
 
   python a7r5_apply.py test0 | test5 | test1 | test2  [--dry-run]                 (the diagnostics: run test0 first, then test5)
@@ -5,6 +7,9 @@
   python a7r5_apply.py apply    [--no-screen] [--no-meta] [--no-si] [--real-rows] [--rate30] [--dry-run]
   python a7r5_apply.py putback  [--no-screen] [--no-si] [--real-rows] [--dry-run]
   python a7r5_apply.py screen | screen-putback  [--dry-run]
+  python a7r5_apply.py --big6-only | --big6-putback  [--dry-run]                  (the Big 6 Home Screen step alone: G37 / G38)
+  python a7r5_apply.py big6-check  [--dry-run]                                    (G36: the Big 6 step's own read-only check)
+  apply and putback also take --big6 (the Big 6 step last in the apply, first in the put back)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
 NOTHING OF THIS KIT HAS RUN ON AN A7R V. Every step was built from the 4.00 firmware files and checked in emulation only.
@@ -55,6 +60,16 @@ shown at 3:2 on the rear screen. How it is built (modding/A7R5_PORT.md and its p
   putback  the reverse: S17, J20, M20, L17, L6 (R6 with --real-rows; steps that find stock say NOTHING TO DO). J20 and M20 put back
            whichever encoder steps were applied (I19 or J19; L19, N19 or M19). A cold boot (battery out for 10 seconds) also undoes everything.
   screen / screen-putback   only the screen step or its put back.
+  --big6   (kit 0.3) one more step at the end of apply: G37, Sony's HOME function on the movie custom keys (big6_a7r5_v1, the A7 IV
+           kit's big6_v1 on the A7R V's tables). Then MENU > Setup > Custom Key (movie), any key > HOME: in movie that key opens Sony's
+           Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look). Three bytes of the custom-key table
+           in main-processor memory; independent of every other step. With putback it puts the step back first (G38).
+  --big6-only / --big6-putback   the Big 6 step alone (standalone, or on top of an open-gate state), or its put back. They do not
+           start with the open-gate read-only check (which says NOT READY while an open-gate state is applied): the library checks its
+           own sites and guards and refuses, writing nothing, unless every guard holds the firmware file's bytes. big6-check runs G36,
+           the same check without writing.
+           Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV
+           (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte.
 
 The closing session (--movie-check: apply, screen and the tests): the script asks for Movie and an unplug and replug and runs the read-only
 dump itself, which reads whether the camera restarted (kernel log, coprocessor log), what the two stored records program (the window), the
@@ -86,10 +101,24 @@ import ct1_common as c  # noqa: E402
 import a7r5_run  # noqa: E402
 
 FIRMWARE = a7r5_run.FIRMWARE
-KIT_VERSION = "0.1"                           # shown by every launcher and by this script's first line (publish/publish_a7rv.py checks it is its own)
+KIT_NAME, KIT_VERSION, KIT_BUILD = c.KIT_NAME, c.KIT_VERSION, c.KIT_BUILD   # "0.3": shown by every launcher and by this script's first lines
+CREDIT = ["%s %s (build %s) - Copyright (C) 2026 Arcane Lantern, https://github.com/ArcaneLantern" % (KIT_NAME, KIT_VERSION, KIT_BUILD),
+          "GPL-3.0-only with additional terms (see NOTICE). No warranty: patching a camera is at your own risk."]
 STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", "L6"), "screen": ("S16",), "screen-putback": ("S17",),
          # the diagnostics (README.md): the sensor window alone, the bottom band, the squeezed sensor step alone, the real-rows sensor step alone
-         "test0": ("B5",), "putback-test0": ("B6",), "test5": ("T5",), "putback-test5": ("T6",), "test1": ("L5",), "test2": ("R5",)}
+         "test0": ("B5",), "putback-test0": ("B6",), "test5": ("T5",), "putback-test5": ("T6",), "test1": ("L5",), "test2": ("R5",),
+         # the Big 6 Home Screen step (kit 0.3): --big6-only, --big6-putback, and its read-only check
+         "big6": ("G37",), "big6-putback": ("G38",), "big6-check": ("G36",)}
+BIG6 = ("big6", "big6-putback", "big6-check")
+BIG6_STATUS = ("Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV "
+               "(confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte.")
+BIG6_NOTES = ["MENU > Setup > Custom Key (movie): set a key to HOME. Any movie custom key will do, C3 as well: this kit has no C-key",
+              "  routine (on the A7 IV the kit's de-squeeze cycle keeps C3, so its users take another key).",
+              "In movie, that key opens Sony's Big 6 Home Screen (the FX2's): frame rate, shutter, ISO, white balance, iris and the picture look.",
+              "The same key, or the dial on stills, leaves it. Sony shows a caution where it is not allowed (stills, Direct Rec).",
+              "Three bytes of the camera's custom-key table in main-processor memory; independent of every other step of this kit.",
+              "Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV",
+              "  (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte."]
 WHOLE = ("apply", "putback")
 APPLYING = ("apply", "screen", "test0", "test1", "test2", "test5")
 RUNNER = HERE / "a7r5_run.py"
@@ -262,6 +291,8 @@ def plan(a):
         steps = tuple({"L5": "R5", "L6": "R6"}.get(k, k) for k in steps)
     if a.what in WHOLE and not a.no_screen:
         steps = steps + STEPS["screen"] if a.what == "apply" else STEPS["screen-putback"] + steps
+    if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
+        steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
     return steps
 
 
@@ -357,7 +388,7 @@ def one_session_apply(what, plan, shown, applying):
     say("done. Before it, the whole plan runs on the simulated camera, and each library passes its own refusals and self-test.")
     import platform
     res = osn.run_live(plan, libs, ad, shown, first_clear=last_result_sha(),
-                       record={"which": "one_session", "model": a7r5_run.MODEL, "what": what, "kit_version": KIT_VERSION,
+                       record={"which": "one_session", "model": a7r5_run.MODEL, "what": what, "kit_version": KIT_VERSION, "kit_build": KIT_BUILD,
                                "pc": {"platform": platform.platform(), "python": sys.version.split()[0]}})
     rec = res.get("one_session") or {}
     for n, e in enumerate(rec.get("steps", []), 1):
@@ -374,11 +405,13 @@ def one_session_apply(what, plan, shown, applying):
         say("If it says NOT READY: start from a cold boot (battery out for 10 seconds) in %s, and run this again." % STILL)
         say("(If a state or test of this kit is applied in this power-on, the check says NOT READY: put it back, or pull the battery, first.)")
         say("If it says the rear panel is not type 3: run the same launcher's no-screen form (--no-screen), and report the panel line.")
+    elif what == "big6-check":
+        say("The Big 6 check (G36) did not say READY or APPLIED, or did not finish. It only reads: nothing was written. Its lines are above.")
     elif written == 0:
-        say("No step of this run was %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying else "put back"))
+        say("No step of this run was %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying or what == "big6" else "put back"))
     else:
         say("Steps before it are %s, the rest are not. To be sure of the camera's state: cold boot it (battery out for 10 seconds)."
-            % ("applied" if applying else "put back"))
+            % ("applied" if applying or what == "big6" else "put back"))
         say("If the camera does not take a second library in one session, run this again after a cold boot with --replug.")
     ct6 = (rec.get("steps") or [{}])[-1].get("ct6") or {}
     if ct6.get("library_sent") and ct6.get("library_on_camera_after") is not False:
@@ -390,7 +423,7 @@ def one_session_apply(what, plan, shown, applying):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=sorted(STEPS))
+    ap.add_argument("what", nargs="?", choices=sorted(STEPS), help="what to run (--big6-only / --big6-putback stand for big6 / big6-putback)")
     ap.add_argument("--dry-run", action="store_true", help="show the steps and what each would send; nothing is sent")
     ap.add_argument("--no-screen", action="store_true", help="with apply or putback: without the screen step (S16 / S17)")
     ap.add_argument("--selftest", action="store_true", help="each step's self-test on the simulated camera, and the whole run as ONE simulated session; nothing is sent")
@@ -402,8 +435,26 @@ def main():
     ap.add_argument("--no-si", action="store_true", help="with apply or putback: without the XAVC S-I 4K step (I19 or J19 / J20)")
     ap.add_argument("--real-rows", action="store_true", help="with apply or putback: the real-rows sensor step (R5 / R6) instead of L5 / L6")
     ap.add_argument("--rate30", action="store_true", help="with apply: the encoder steps with 29.97p as well (M19 for L19, J19 for I19); the put back is the same either way")
+    ap.add_argument("--big6", action="store_true", help="with apply: one more step at the end, Sony's HOME function on the movie custom keys (MENU > Setup > "
+                                                        "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
+    ap.add_argument("--big6-only", action="store_true", help="apply only the Big 6 step (G37; standalone or on top of an open-gate state)")
+    ap.add_argument("--big6-putback", action="store_true", help="put back only the Big 6 step (G38)")
     a = ap.parse_args()
     say("A7R V open gate kit %s (firmware %s): a7r5_apply.py %s" % (KIT_VERSION, FIRMWARE, " ".join(sys.argv[1:])))
+    for line in CREDIT:                                 # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
+        say(line)
+    if a.big6_only and a.big6_putback:
+        raise SystemExit("--big6-only and --big6-putback do not go together. Nothing was sent.")
+    if a.big6_only or a.big6_putback:
+        alone = "big6" if a.big6_only else "big6-putback"
+        if a.what not in (None, alone):
+            raise SystemExit("--%s runs the Big 6 step alone: it does not go with %s (use --big6 with apply or putback). Nothing was sent."
+                             % ("big6-only" if a.big6_only else "big6-putback", a.what))
+        a.what = alone
+    if a.what is None:
+        ap.error("say what to run: one of %s, or --big6-only / --big6-putback" % ", ".join(sorted(STEPS)))
+    if a.big6 and a.what not in WHOLE + ("big6", "big6-putback"):       # (with the Big 6 step alone the box changes nothing)
+        raise SystemExit("--big6 goes with apply or putback (the Big 6 step alone: --big6-only or --big6-putback). Nothing was sent.")
     if a.movie_check and a.no_movie_session:
         raise SystemExit("--movie-check and --no-movie-session say opposite things. Nothing was sent.")
     whole = a.what in WHOLE
@@ -431,6 +482,9 @@ def main():
                                                  + (" and reads rear panel type 3 (3:2: the screen step)" if "S16" in steps else ""), a7r5_run.PINS["check"][1][:16]))
     for n, k in enumerate(steps, 1):
         say("  %d. %s  %s  (library %s...)" % (n, k, a7r5_run.WRITE_STEPS[k][2], a7r5_run.WRITE_STEPS[k][1][:16]))
+    if a.what == "big6" or (a.big6 and a.what == "apply"):
+        for line in BIG6_NOTES:
+            say("     " + line)
     if movie:
         say("  then one read-only session (dump) in Movie: it records the state for the report. Nothing is written in it.")
     elif a.movie_check:
@@ -461,7 +515,16 @@ def main():
             if not pok:
                 raise SystemExit("The newest saved read-only check (%s): %s. Nothing was sent." % (chk[0], ptext))
     say()
-    say("This WRITES into the running camera's memory (not its firmware, not its settings).")
+    if a.what == "big6-check":
+        say("This only READS: G36 reports what the three Big 6 sites and their guards in appFw.so hold now. Nothing is written.")
+    else:
+        say("This WRITES into the running camera's memory (not its firmware, not its settings).")
+    if a.what in ("big6", "big6-putback"):
+        say("The Big 6 step alone (%s): no open-gate read-only check first; the library checks its own sites and guards and refuses,"
+            % ("G37" if a.what == "big6" else "G38"))
+        say("  writing nothing, unless every guard holds the firmware file's bytes. " + BIG6_STATUS)
+        if a.what == "big6-putback":
+            say("  Before putting it back, set the key back to another function: a key left on HOME does nothing afterwards.")
     if applying:
         say("NOTHING OF THIS KIT HAS RUN ON AN A7R V YET. The same method works on the A7 IV, A7S III and FX3; on the A7R V every step was")
         say("  checked against the A7R V's own firmware code and tables in emulation only. Possible outcomes are listed in README.md.")
@@ -473,7 +536,7 @@ def main():
             say("  --real-rows: the first scaler makes a 4336x2560 picture. Try it only after the default (squeezed) apply has worked on your camera.")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Untested like everything else here.")
-    else:
+    elif a.what not in BIG6:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
     say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does is not known on the A7R V:")
     say("so KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
@@ -487,7 +550,7 @@ def main():
         say("Before you go on: a charged battery, and %s." % STILL)
     if input("Firmware version in the camera's menu: ").strip() != FIRMWARE:
         raise SystemExit("Not %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to write to the camera's memory: ").strip() != "YES":
+    if input("Type YES to %s: " % ("run the read-only check" if a.what == "big6-check" else "write to the camera's memory")).strip() != "YES":
         raise SystemExit("Not confirmed. Nothing was sent.")
     if not a.replug:
         one_session_apply(a.what, oplan, FIRMWARE, applying)
@@ -550,6 +613,16 @@ def main():
         say("  back, or restart the camera from a cold boot, for 8K.")
         say("In-camera playback of the 3840x2560 clips is EXPECTED to work (the A7R V's playback code is the A7 IV's, which plays them), but")
         say("  it was never shown on an A7R V: try ONE clip, and if the camera says it cannot display it, do not retry; check clips on a computer.")
+    if "G37" in steps:
+        say("The Big 6 step: MENU > Setup > Custom Key (movie), set a key (any; C3 is free on this kit) to HOME. In movie that key opens")
+        say("  Sony's Big 6 Home Screen; the same key, or the dial on stills, leaves it. It has NOT RUN ON AN A7R V yet: please report whether")
+        say("  the key list offers HOME, whether the screen opens, and whether each of its six tiles works.")
+        say("  To put it back: big6_putback (set the key to another function first), or a cold boot (battery out for 10 seconds).")
+    if "G38" in steps:
+        say("The Big 6 step is put back: HOME has left the movie custom-key lists.")
+    if a.what == "big6-check":
+        f = step_outcome()[1] or {}
+        say("The Big 6 sites: %s." % (f.get("outcome_line") or "see the lines above"))
     if a.what in ("apply", "screen") and "S16" in steps:
         say("The screen step: in Movie the rear screen should now show the whole picture over the 3:2 panel, with the focus frames in the")
         say("  right places. A circle should look round. The viewfinder is NOT changed: it shows the picture squeezed into 16:9.")

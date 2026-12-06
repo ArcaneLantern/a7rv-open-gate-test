@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 (a7r5_400) coprocessor RAM words of the open-gate kit's memory/size side (A7R V port, 2026-11-29).
 
   C:/Python313/python.exe -B build/build_ram_words_a7r5.py

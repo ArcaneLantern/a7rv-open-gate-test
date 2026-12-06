@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Run a build's movie size-table set-up function alone and print the table it leaves.
 
   C:/Python313/python.exe -B build/emu_size_table.py <build>

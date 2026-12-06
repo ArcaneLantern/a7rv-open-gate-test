@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Write a7r5_expected.h for a7r5read.c from the A7R V 4.00 files and the port designs (A7R V port, 2026-11-29).
 
   work\\venv\\Scripts\\python.exe -I -B gen_a7r5.py

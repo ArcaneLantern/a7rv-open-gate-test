@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Build the encoder and container side of an open-gate file in XAVC S-I 4K (A7 IV 6.02): designs `ogfilesi2560_v1` (3840x2560) and
 `ogfilesi57_v1` (5760x3840). Design only: nothing is written to a firmware file and nothing is sent to a camera.
 

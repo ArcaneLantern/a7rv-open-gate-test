@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Run a build's imager drive-parameter calculator alone and return the stored record of each drive mode.
 
   C:\\Python313\\python.exe -B build\\emu_drvparam.py <build> [--mode ID] [--json OUT] [VA=u16 ...]

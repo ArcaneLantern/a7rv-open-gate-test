@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Emulate the A7R V 4.00 screen layout pieces, stock and with lcdfill_a7r5_v1 / lcdfill_a7r5_v2 applied, in Unicorn on the A7R V's own
 code. (A7R V port, 2026-11-29; made from build/emu_lcd_a6700.py and build/emu_lcd_a1m2.py.)
 

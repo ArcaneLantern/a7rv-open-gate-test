@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-only. Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern> */
 /*
  * a7r5read: READ-ONLY helper for the A7R V (ILCE-7RM5) firmware 4.00 port of the open-gate state (made from the A1 kit's a1read.c,
  * 2026-11-29; the same code, this camera's tables and addresses from the generated header).

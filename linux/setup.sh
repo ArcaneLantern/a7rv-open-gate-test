@@ -2,6 +2,11 @@
 # Creates linux/.venv with the two packages the launchers need (pyusb, pycryptodomex). Needs
 # Python 3.9 or later, and the distribution's own libusb (pyusb loads it; no wheel carries it on
 # Linux, as libusb-package does on macOS and Windows).
+VERSION="0.3"
+printf '\033]0;%s\007' "A7R V setup - kit $VERSION"
+echo "==== A7R V setup, kit $VERSION ===="
+echo "A7R V open gate test kit $VERSION (build 66325139acca2235db994f40a9a5ba96) - Copyright (C) 2026 Arcane Lantern, https://github.com/ArcaneLantern"
+echo "GPL-3.0-only with additional terms (see NOTICE). No warranty: patching a camera is at your own risk."
 cd "$(dirname "$0")" || exit 1
 close() { echo; read -r -p "Press Return to close. "; exit "$1"; }
 # NixOS and Nix: there is no ldconfig cache, so Python cannot find libusb on its own. Re-exec
@@ -26,4 +31,5 @@ if ! .venv/bin/python -c 'import ctypes.util, sys; sys.exit(not ctypes.util.find
 fi
 echo
 echo "Done. No driver is needed on Linux: the launchers ask for your password instead, see README.md."
+echo "(A7R V setup, kit $VERSION, finished)"
 close 0

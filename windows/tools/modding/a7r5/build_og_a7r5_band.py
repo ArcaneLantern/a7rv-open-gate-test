@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """A7R V 4.00 (a7r5_400): diagnostic sensor design fhband_a7r5_v1 (the A7 IV's fhband_v1 idea, as build_og_a1_band.py): the sensor reads
 its full height, nothing else changes.
 

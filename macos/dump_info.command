@@ -1,9 +1,12 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only. Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 # A7R V (firmware 4.00): read-only dump of facts for the port (the logs that show a restart, tables, memory map).
 # READ-ONLY: nothing in the camera's memory or settings is changed. Extra options are passed on, e.g.  --dry-run  --selftest
-VERSION="0.1"
+VERSION="0.3"
 printf '\033]0;%s\007' "A7R V open gate dump info - kit $VERSION"
 echo "==== A7R V open gate dump info, kit $VERSION: a7r5_run.py dump; dump c72d8d93 ===="
+echo "A7R V open gate test kit $VERSION (build 66325139acca2235db994f40a9a5ba96) - Copyright (C) 2026 Arcane Lantern, https://github.com/ArcaneLantern"
+echo "GPL-3.0-only with additional terms (see NOTICE). No warranty: patching a camera is at your own risk."
 cd "$(dirname "$0")" || exit 1
 case " $* " in
   *" --dry-run "*|*" --selftest "*) "$PWD/run.sh" run dump "$@"; rc=$?; echo "(A7R V open gate dump info, kit $VERSION, finished)"; exit $rc ;;

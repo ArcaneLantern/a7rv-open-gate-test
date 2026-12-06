@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 """Build the encoder and container side of a 3840 by 2560 file that rides on a stock 4K recording format (A7 IV 6.02):
 designs `ogfile2560_hs_v1` (XAVC HS 4K, HEVC) and `ogfile2560_s_v1` (XAVC S 4K, AVC). Design only: nothing is written
 to a firmware file and nothing is sent to a camera.
