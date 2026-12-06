@@ -44,6 +44,14 @@
    ],
    "default": false,
    "text": "With apply: one more step at the end, G37: Sony's HOME function on the movie custom keys (MENU > Setup > Custom Key, movie, any key > HOME; C3 is free on this kit). In movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. With putback: its put back first (G38). Three bytes of the custom-key table; not with screen or the tests. Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte."
+  },
+  {
+   "name": "Third-party battery % display",
+   "args": [
+    "--batt-pct"
+   ],
+   "default": false,
+   "text": "With apply: add P37 (battpct_a7r5_v1), showing battery percentage and skipping repeated caution #0x462 for non-InfoLITHIUM batteries (16 sites in appFw.so). With putback: put back P38 first. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   }
  ],
  "extra": [
@@ -52,7 +60,8 @@
   "--no-meta",
   "--real-rows",
   "--rate30",
-  "--big6"
+  "--big6",
+  "--batt-pct"
  ],
  "modes": [
   {
@@ -208,6 +217,27 @@
     "big6-check"
    ],
    "text": "Read-only (G36, big6_a7r5_v1): what the three Big 6 sites and their guards hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
+  },
+  {
+   "name": "Third-party battery % (offline-emulated)",
+   "args": [
+    "battpct"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Standalone RAM-only step P37 (battpct_a7r5_v1): unlocks percentage display and skips repeated caution #0x462 for non-InfoLITHIUM batteries (16 sites + 8 guards in appFw.so). Cold boot (battery out 10s) restores stock."
+  },
+  {
+   "name": "Put back third-party battery %",
+   "args": [
+    "battpct-putback"
+   ],
+   "text": "Put back battpct_a7r5_v1 (P38): restores stock battery % suppression and #0x462 caution reads in appFw.so."
+  },
+  {
+   "name": "Third-party battery % check",
+   "args": [
+    "battpct-check"
+   ],
+   "text": "Read-only (P36, battpct_a7r5_v1): report whether the 16 battpct sites and 8 guards in appFw.so hold stock or applied bytes."
   }
  ]
 }
