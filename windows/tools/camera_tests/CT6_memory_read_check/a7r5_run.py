@@ -111,16 +111,25 @@ WRITE_STEPS = {
             "apply battpct_a7r5_v1 (non-InfoLITHIUM battery % display + #0x462 caution bypass in appFw.so; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
     "P38": ("libJit_a7r5_P38.so", "9816691426bec577be56e316a58f35d42565717db8eda0adde7e5391e0339a38",
             "put back battpct_a7r5_v1 (restores stock battery % suppression and #0x462 caution reads in appFw.so)"),
+    # Unlock Focus Magnifier during Bright Monitoring (brightmag_a7r5_v1; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE):
+    # Clears A7R V (model_idx=2) table entry 0x37273a0 (1 -> 0) in appFw.so PT_LOAD[0] (6 guards).
+    "F36": ("libJit_a7r5_F36.so", "0d55ff6645e088306de38739fd7e33461c924234779474b44b77879a6fd28857",
+            "check (read-only) brightmag_a7r5_v1: table entry 0x37273a0 + 6 guards in appFw.so; nothing is written"),
+    "F37": ("libJit_a7r5_F37.so", "646d8e3f316af151859a999f022f98a274d48bb07d4291a1743ed0041b08861e",
+            "apply brightmag_a7r5_v1 (unlock Focus Magnifier during Bright Monitoring in appFw.so; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "F38": ("libJit_a7r5_F38.so", "7599e25ea668c950d5668ba17373208eb5690406e3ed038fa65b50c20e50446c",
+            "put back brightmag_a7r5_v1 (restores stock Bright Monitoring focus-magnifier exclusion at 0x37273a0 in appFw.so)"),
 }
 # The build id each level 36/37/38 library prints after its first lines. A library that ran and printed another id, or none, is not the one
 # this kit pins: its result counts as not done (ct6_level1_run.DESIGN_BUILD has the same id under the design's name).
 DESIGN_BUILD = {"G36": "85df5c95d7bd6633f4fa3a799930af76", "G37": "85df5c95d7bd6633f4fa3a799930af76", "G38": "85df5c95d7bd6633f4fa3a799930af76",
-                "P36": "b488550eff49511b1d89a0bb167e0881", "P37": "b488550eff49511b1d89a0bb167e0881", "P38": "b488550eff49511b1d89a0bb167e0881"}
-READ_ONLY_STEPS = ("G36", "P36")                # in WRITE_STEPS for the pins and the session flow, but they write nothing
+                "P36": "b488550eff49511b1d89a0bb167e0881", "P37": "b488550eff49511b1d89a0bb167e0881", "P38": "b488550eff49511b1d89a0bb167e0881",
+                "F36": "53cea62f3931b97173cc9544cfeeded2", "F37": "53cea62f3931b97173cc9544cfeeded2", "F38": "53cea62f3931b97173cc9544cfeeded2"}
+READ_ONLY_STEPS = ("G36", "P36", "F36")         # in WRITE_STEPS for the pins and the session flow, but they write nothing
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-# G (Big 6) runs as 1236/1237/1238, P (battpct) as 3936/3937/3938: the runner reads the result itself
+# G (Big 6) runs as 1236/1237/1238, P (battpct) as 3936/3937/3938, F (brightmag) as 4036/4037/4038: the runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "P": 3900}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "P": 3900, "F": 4000}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")
@@ -523,7 +532,7 @@ def run_helper(data):
     """What loading the uploaded bytes gives on a model A7R V: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a7r5/emu_a7r5_write.py; here only the session flow is simulated
         if WHICH in DESIGN_BUILD:                   # the real libraries' first lines (the map's emu_pb.py runs their code)
-            dname, dlib = {"G": ("big6_a7r5_v1", "appFw.so"), "P": ("battpct_a7r5_v1", "appFw.so")}[WHICH[0]]
+            dname, dlib = {"G": ("big6_a7r5_v1", "appFw.so"), "P": ("battpct_a7r5_v1", "appFw.so"), "F": ("brightmag_a7r5_v1", "appFw.so")}[WHICH[0]]
             verb = {"36": "check (read-only)", "37": "apply", "38": "put back"}[WHICH[1:]]
             head = "readcheck 1 level %s\neuid 0\n== level %s: %s the sites of %s in %s\nbuild %s\n" % (
                 WHICH[1:], WHICH[1:], verb, dname, dlib, DESIGN_BUILD[WHICH])
