@@ -126,6 +126,10 @@ WRITE_STEPS = {
             "apply the <=400 Mbps V30/V60 card-speed cap cardspeed400_a7r5_v1 in libmpr.so (<=400M allowed on V30/V60; >=500M stay blocked)"),
     "c38": ("libJit_a7r5_cs400_38.so", "44ddb8eb49e5f4f6556e6acf5103beb42e73c6dc720364d529af2972913fad51",
             "put back the <=400 Mbps V30/V60 card-speed cap cardspeed400_a7r5_v1 in libmpr.so"),
+    "V16": ("libJit_a7r5_ibis16.so", "39038eb7fedafea36e23e0297e067d67702097f739a979cd1733400664820f50",
+            "apply 4-Axis Anamorphic IBIS Roll Lock ibisroll_a7r5_v1 (5 words in cpapp-b.bin; disables Roll, preserves Pitch/Yaw/X/Y)"),
+    "V17": ("libJit_a7r5_ibis17.so", "1335e3b0613942f346b49174b82ab23b0a72c705dd7a84b33b4fb26ebd15a156",
+            "put back 4-Axis Anamorphic IBIS Roll Lock ibisroll_a7r5_v1 (restores Roll IBIS words in cpapp-b.bin)"),
 }
 # The build id each level 36/37/38 library prints after its first lines. A library that ran and printed another id, or none, is not the one
 # this kit pins: its result counts as not done (ct6_level1_run.DESIGN_BUILD has the same id under the design's name).
@@ -133,9 +137,9 @@ DESIGN_BUILD = {"G36": "85df5c95d7bd6633f4fa3a799930af76", "G37": "85df5c95d7bd6
                 "c36": "7934c5ec4245d4744aaf08e01e9a1f21", "c37": "7934c5ec4245d4744aaf08e01e9a1f21", "c38": "7934c5ec4245d4744aaf08e01e9a1f21"}
 READ_ONLY_STEPS = ("G36", "c36")                # in WRITE_STEPS for the pins and the session flow, but they write nothing
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-# G (Big 6) runs as 1236/1237/1238, c (cardspeed400) as 3836/3837/3838: the runner reads the result itself
+# G (Big 6) runs as 1236/1237/1238, V (IBIS Roll Lock) as 2416/2417, c (cardspeed400) as 3836/3837/3838: the runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "D": 2100, "E": 2200, "X": 2300, "c": 3800}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "D": 2100, "E": 2200, "X": 2300, "V": 2400, "c": 3800}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")
