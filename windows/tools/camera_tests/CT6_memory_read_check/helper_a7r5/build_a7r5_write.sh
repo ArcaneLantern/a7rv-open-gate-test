@@ -32,6 +32,8 @@ done
 for L in 16 17; do
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_outsz2560_a7r5_v1.h"' readcheck.c "$SEN" -o "$H/libJit_a7r5_L$L.so"
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_lcdfill_a7r5_v1.h"' readcheck.c "$SEN" -o "$H/libJit_a7r5_S$L.so"
+  # C = the full-height fine window vwin_a7r5_v2 (apply/putback --full-window; header: modding/a7r5/gen_vwin_a7r5.py)
+  "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_vwin_a7r5_v2.h"' readcheck.c "$SEN" -o "$H/libJit_a7r5_C$L.so"
 done
 for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfile2560_hs_s_a7r5_v2.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_L$L.so"
@@ -45,5 +47,11 @@ done
 for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_big6_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_G$L.so"
 done
+# A / O = the De-Squeeze Display step: dsqmenu_v7_a7r5_v3 (stock gate) and dsqmenu_v7_a7r5_v3og (open gate), levels 36/37/38 with -DPB_H
+# (headers: modding/a7r5/dsqmenu/gen_pb_v3_a7r5.py). Built with ziglang 0.13.0 (clang 18.1.6, as this kit's own pins).
+for L in 36 37 38; do
+  "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_dsqmenu_v7_a7r5_v3.h"' readcheck.c -o "$H/libJit_a7r5_A$L.so"
+  "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_dsqmenu_v7_a7r5_v3og.h"' readcheck.c -o "$H/libJit_a7r5_O$L.so"
+done
 cd "$H"
-for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 L19 L20 N19 I19 I20 M19 M20 J19 J20 G36 G37 G38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
+for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 G36 G37 G38 A36 A37 A38 O36 O37 O38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done

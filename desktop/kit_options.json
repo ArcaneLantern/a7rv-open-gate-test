@@ -5,7 +5,7 @@
  "version": "0.3",
  "kit_name": "A7R V open gate test kit",
  "kit_build": "66325139acca2235db994f40a9a5ba96",
- "contributors": "Maximapple (device serial kept out of the session log), leogenot (macOS launchers and USB takeover, from the A7 IV kit), gsaintmartin (Linux launchers, NixOS shell and USB takeover, from the A7C II kit)",
+ "contributors": "Maximapple (device serial kept out of the session log), leogenot (macOS launchers and USB takeover, from the A7 IV kit), gsaintmartin (Linux launchers, NixOS shell and USB takeover, from the A7C II kit), lynchseattle (De-Squeeze Display and the full-height sensor window, run on an A7R V)",
  "subtitle": "Firmware 4.00 · UNTESTED on an A7R V · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
  "apply": "windows/tools/camera_tests/CT6_memory_read_check/a7r5_apply.py",
  "sessions": "windows/camera_private",
@@ -52,7 +52,10 @@
   "--no-meta",
   "--real-rows",
   "--rate30",
-  "--big6"
+  "--big6",
+  "--full-window",
+  "--no-real-rows",
+  "--dsq"
  ],
  "modes": [
   {
@@ -175,6 +178,40 @@
    "text": "put every step back to stock after open_gate_apply_real_rows or test2 (R6 for L6)."
   },
   {
+   "name": "Open gate full apply",
+   "args": [
+    "apply",
+    "--full-window",
+    "--dsq"
+   ],
+   "text": "THE OPEN GATE WITH THE WHOLE SENSOR AND DE-SQUEEZE (cold boot, SteadyShot OFF): the read-only check, then R5, C16, L16, L19, I19, S16, O37, all in ONE USB session. C16 = the full-height fine sensor window (vwin_a7r5_v2); O37 = De-Squeeze Display for the open gate. Run on an A7R V 4.00: 3840x2560 XAVC HS 4K at 23.98p with the whole 3:2 sensor, no band. MENU > Setup > Display Option > De-Squeeze Display; cover the eye sensor once after picking a ratio: the rear screen then shows the picture unsqueezed (display only; the recording is unchanged)."
+  },
+  {
+   "name": "Open gate full putback",
+   "args": [
+    "putback",
+    "--full-window",
+    "--dsq"
+   ],
+   "text": "put back Open gate full apply: O38, S17, J20, M20, L17, C17, R6, all in ONE USB session."
+  },
+  {
+   "name": "Open gate apply full window",
+   "args": [
+    "apply",
+    "--full-window"
+   ],
+   "text": "the open gate with the full-height fine sensor window and real rows: the read-only check, then R5, C16, L16, L19, I19, S16 (no De-Squeeze)."
+  },
+  {
+   "name": "Open gate putback full window",
+   "args": [
+    "putback",
+    "--full-window"
+   ],
+   "text": "put back Open gate apply full window: S17, J20, M20, L17, C17, R6."
+  },
+  {
    "name": "Screen apply",
    "args": [
     "screen"
@@ -208,6 +245,41 @@
     "big6-check"
    ],
    "text": "Read-only (G36, big6_a7r5_v1): what the three Big 6 sites and their guards hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
+  },
+  {
+   "name": "De-Squeeze only",
+   "args": [
+    "dsq"
+   ],
+   "text": "Standalone RAM-only step A37 (dsqmenu_v7_a7r5_v3) on the stock 16:9 gate: MENU > Setup > Display Option > De-Squeeze Display, nine ratios; cover the eye sensor once after picking a ratio: the rear screen then shows the picture unsqueezed (display only; the recording is unchanged). No open-gate check first (the library checks its own sites and guards). Run on an A7R V 4.00. With the open gate use Open gate full apply (or De-Squeeze (open gate) only on top of it)."
+  },
+  {
+   "name": "Put back De-Squeeze",
+   "args": [
+    "dsq-putback"
+   ],
+   "text": "Put back the De-Squeeze step (A38). A cold boot does the same."
+  },
+  {
+   "name": "De-Squeeze check",
+   "args": [
+    "dsq-check"
+   ],
+   "text": "Read-only (A36, dsqmenu_v7_a7r5_v3): what the De-Squeeze sites, guards, pointers and menu-tree links hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
+  },
+  {
+   "name": "De-Squeeze (open gate) only",
+   "args": [
+    "dsq-og"
+   ],
+   "text": "Standalone step O37 (dsqmenu_v7_a7r5_v3og): De-Squeeze Display with the open-gate 3:2 preview rectangles, on top of an applied open gate. Never switch between the two De-Squeeze builds in one power-on: put one back, or cold boot, first."
+  },
+  {
+   "name": "Put back De-Squeeze (open gate)",
+   "args": [
+    "dsq-og-putback"
+   ],
+   "text": "Put back the open-gate De-Squeeze step (O38). A cold boot does the same."
   }
  ]
 }

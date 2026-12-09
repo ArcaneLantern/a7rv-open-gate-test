@@ -3,6 +3,9 @@
 **UNTESTED. Nothing in this kit has run on an A7R V.** Every step was built from the A7R V's own firmware 4.00 files and checked in
 emulation only. It is a test kit for people who accept that. This is kit 0.3; every launcher shows the kit version and build id when it starts.
 
+**Tested on an A7R V body:** the full-height window and De-Squeeze Display additions ([below](#full-height-window-and-de-squeeze-display-optional-tested-on-an-a7r-v-400-body))
+were run on a physical A7R V 4.00, together with the open-gate steps they ride on (check, R5, L16, L19, I19, S16).
+
 What it aims for: a true **3840 x 2560 (3:2) recording of the whole sensor** in XAVC HS 4K, XAVC S 4K and XAVC S-I 4K at 24p (23.98p), or
 25p on a PAL camera, with the rear screen showing the picture at 3:2. (The full-frame 4K mode reads the sensor 2x2-binned: 4752 x 3168
 for the whole 3:2 frame, of which the camera normally uses a 16:9 band of 4752 x 2672.)
@@ -150,6 +153,39 @@ Status: built and emulated (30/30 on the A7R V's own firmware); **not run on an 
 (confirmed in full), and the A7R V's Home opener is the A7 IV's code byte for byte. Please report whether the key list offers HOME,
 whether the screen opens, and whether each of its six tiles works.
 
+## Full-height window and De-Squeeze Display (optional; TESTED ON AN A7R V 4.00 BODY)
+
+Unlike the rest of this kit, these two additions were **tested on a physical A7R V (firmware 4.00)** by their contributor
+(2026-12-08/09): applied, used, recorded with, put back, and checked back to stock with the read-only check. Memory only, like
+everything else here:
+
+- **The full-height fine sensor window** (C16/C17, design `vwin_a7r5_v2`). The plain open gate scales the sensor's 16:9 band (and the
+  sensor's fine readout window, unused in this mode) into the taller picture; C16 switches that window on for the full-frame 4K mode
+  and places it where Sony's own rules put it for the open gate's tables (start 73, size 1595). The result: a 3840 x 2560 recording of
+  the **whole 3:2 sensor**, no band at the bottom, no fixed-row line pattern. It goes with real rows (R5: the first scaler makes
+  4336 x 2560), which `--full-window` turns on by itself (`--no-real-rows` goes back to L5).
+- **De-Squeeze Display** (A36-38 `dsqmenu_v7_a7r5_v3`, O36-38 `dsqmenu_v7_a7r5_v3og`): the A7 IV kit's `dsqmenu_v7`, ported.
+  **MENU > Setup > Display Option > De-Squeeze Display**, nine ratios. **After picking a ratio, cover the eye sensor (by the viewfinder)
+  for a moment:** the rear screen is set up again and then shows the picture unsqueezed. Display only: the recording is not changed
+  (desqueeze in post). The `og` build has the open-gate 3:2 preview rectangles. Like the Big 6 it runs on readcheck.c levels 36/37/38
+  and checks its own sites and guards, so it needs no open-gate check first.
+
+Launchers:
+
+- **`open_gate_full_apply`** (`apply --full-window --dsq`): the read-only check, then R5, C16, L16, L19, I19, S16, O37, all in ONE USB
+  connection. **`open_gate_full_putback`** (`putback --full-window --dsq`): O38, S17, J20, M20, L17, C17, R6. `--big6` rides with both.
+- **`desqueeze_apply`** / **`desqueeze_putback`** (`dsq` / `dsq-putback`): De-Squeeze alone on the stock 16:9 gate (A37 / A38).
+  `dsq-check` only reads. `dsq-og` / `dsq-og-putback` put the open-gate build on top of an open gate that is already applied.
+- `apply --full-window` / `putback --full-window` without `--dsq`, and `fullwin` / `fullwin-putback` (the window alone, on top of an
+  applied open gate), are there as well; the window's *Open gate full apply* and *De-Squeeze* actions run the same.
+
+Tested on the body: XAVC HS 4K (HEVC 4:2:2 10-bit) at 23.98p, full frame; De-Squeeze applied, used and put back in both builds, and
+every put back checked back to READY. **XAVC S 4K and XAVC S-I 4K with the full window are not tested yet.** Never switch between `dsq`
+and `dsq-og` in one power-on (put one back, or cold boot, first), and put back with the same `--no-real-rows` choice as the apply.
+Sony's XML metadata of these clips still says 3840x2160 / 16:9 (a fix is planned as a separate step). Sources:
+`windows/tools/modding/a7r5/dsqmenu/` (README there) and `windows/tools/modding/a7r5/gen_vwin_a7r5.py`; offline tests in `tests/`
+(`test_dsqmenu_a7rv.py`, `test_vwin_a7rv.py`; they run the real libraries in Unicorn when the firmware files are given).
+
 ## What to send back
 
 Zip `windows/camera_private` (every OS writes there; the Android app has an Export logs button) and say:
@@ -160,7 +196,7 @@ Zip `windows/camera_private` (every OS writes there; the Android app has an Expo
 
 ## What is inside
 
-`windows/tools` holds everything every OS runs: the session scripts, 26 pinned helper libraries with their C source and build scripts,
+`windows/tools` holds everything every OS runs: the session scripts, 34 pinned helper libraries with their C source and build scripts,
 the designs (JSON: every byte each step changes, with the stock bytes it must find first), the builders and emulations that produced
 them, and a pinned copy of Sony-PMCA-RE for the USB service login. `PORT_NOTES.md` has the technical summary.
 

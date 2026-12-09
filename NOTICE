@@ -73,6 +73,11 @@ additional terms above cover Arcane Lantern's material. Thank you to:
                           the sysfs device listing and usb-storage takeover
                           with its tests (test_linux_takeover.py), first
                           written for the A7C II kit
+  lynchseattle            De-Squeeze Display for the A7R V (the A7 IV kit's
+                          dsqmenu_v7 ported: dsqmenu_v7_a7r5_v3 / _v3og,
+                          modding/a7r5/dsqmenu/) and the full-height fine
+                          sensor window (vwin_a7r5_v2, C16/C17), both run
+                          on an A7R V 4.00
 
 Their work is credited in the git history and in the files they wrote.
 
