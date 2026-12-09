@@ -10,6 +10,8 @@
   python a7r5_apply.py --big6-only | --big6-putback  [--dry-run]                  (the Big 6 Home Screen step alone: G37 / G38)
   python a7r5_apply.py big6-check  [--dry-run]                                    (G36: the Big 6 step's own read-only check)
   apply and putback also take --big6 (the Big 6 step last in the apply, first in the put back)
+  apply and putback also take --dsq (the open-gate De-Squeeze Display step O37 after the screen step, O38 first in the put back):
+      apply --full-window --dsq is the whole package in ONE session (open_gate_full_apply)
   python a7r5_apply.py dsq | dsq-putback | dsq-check  [--dry-run]                  (De-Squeeze Display: A37 / A38 / A36)
   python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
@@ -313,6 +315,8 @@ def plan(a):
         steps = tuple(out)
     if a.what in WHOLE and not a.no_screen:
         steps = steps + STEPS["screen"] if a.what == "apply" else STEPS["screen-putback"] + steps
+    if getattr(a, "dsq", False) and a.what in WHOLE:    # O37 after S16; O38 first in the put back
+        steps = steps + STEPS["dsq-og"] if a.what == "apply" else STEPS["dsq-og-putback"] + steps
     if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
         steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
     return steps
@@ -460,6 +464,8 @@ def main():
                     help="with apply or putback: the full-height fine sensor window (C16 after the sensor step, C17 before its put back; "
                          "vwin_a7r5_v2). Implies --real-rows (R5 / R6) unless --no-real-rows")
     ap.add_argument("--no-real-rows", action="store_true", help="with --full-window: L5 / L6 instead of the default R5 / R6")
+    ap.add_argument("--dsq", action="store_true", help="with apply: one more step after the screen step, the open-gate De-Squeeze Display "
+                                                       "(O37, dsqmenu_v7_a7r5_v3og); with putback: its put back first (O38)")
     ap.add_argument("--rate30", action="store_true", help="with apply: the encoder steps with 29.97p as well (M19 for L19, J19 for I19); the put back is the same either way")
     ap.add_argument("--big6", action="store_true", help="with apply: one more step at the end, Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
@@ -490,6 +496,8 @@ def main():
         raise SystemExit("--real-rows goes with apply or putback (test2 is the real-rows test). Nothing was sent.")
     if a.full_window and not whole:
         raise SystemExit("--full-window goes with apply or putback (the window step alone: fullwin / fullwin-putback). Nothing was sent.")
+    if a.dsq and not whole:
+        raise SystemExit("--dsq goes with apply or putback (the De-Squeeze step alone: dsq-og / dsq-og-putback, or dsq on a stock gate). Nothing was sent.")
     if a.no_real_rows and (a.real_rows or not a.full_window):
         raise SystemExit("--no-real-rows goes with --full-window only (and not with --real-rows). Nothing was sent.")
     if a.full_window and not a.no_real_rows:        # R5 + C16 is the combination run on the body (the first scaler makes 4336x2560)
