@@ -61,5 +61,10 @@ for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_dsqmenu_v7_a7r5_v3.h"' readcheck.c -o "$H/libJit_a7r5_A$L.so"
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_dsqmenu_v7_a7r5_v3og.h"' readcheck.c -o "$H/libJit_a7r5_O$L.so"
 done
+# H = the HEVC 25p step: hevc25p_a7r5_v1, XAVC S 4K 4:2:2 10-bit records HEVC (two code words of appFw.so), levels 36/37/38 with -DPB_H
+# (header: modding/a7r5/hevc25p/gen_hevc25p_a7r5.py). Built with ziglang 0.13.0.
+for L in 36 37 38; do
+  "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_hevc25p_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_H$L.so"
+done
 cd "$H"
-for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 Q19 Q20 G36 G37 G38 A36 A37 A38 O36 O37 O38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
+for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 Q19 Q20 G36 G37 G38 A36 A37 A38 O36 O37 O38 H36 H37 H38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done

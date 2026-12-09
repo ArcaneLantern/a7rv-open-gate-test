@@ -234,6 +234,32 @@ MP4 header and the bitstream agree.
 - Source: `windows/tools/modding/a7r5/codeclevel/` (`gen_codeclevel_a7r5.py`, `emu_codeclevel_a7r5.py`); tests:
   `tests/test_codeclevel_a7rv.py`.
 
+## HEVC at 25p (optional, `--hevc25p`)
+
+On a camera set to PAL, Sony offers **XAVC HS 4K at 50p only**, so there is no HEVC at 25p (and no HEVC open gate on PAL: the
+open gate's full-sensor read does not fit a 50p frame). XAVC S 4K offers 25p. This step, **H37** (design `hevc25p_a7r5_v1`, the FX2
+kit's `s4khevc` ported to the A7R V), makes the **XAVC S 4K 4:2:2 10-bit** setting record **HEVC** (the XAVC HS 4K stream) instead of AVC.
+
+- What changes: two code words of the camera application (`appFw.so`), `mov w0,#2` -> `mov w0,#7`. That value is the VideoParamComb
+  the camera picks for the file format: 2 is AVC 3840x2160 4:2:2 10-bit, 7 is the same with HEVC (XAVC HS 4K 4:2:2). One word is
+  in the record path (0x358a880, the parameters every recording is opened with) and one in the status path (0x3584d50, what the
+  REC status and remaining-time code ask for). The FX2 needed both: with the record path alone REC took several presses to stop.
+- Frame rates and bit rates: the encoder needs an HEVC 4:2:2 3840x2160 descriptor at the menu's frame rate and bit-rate class. Sony's
+  XAVC S 4K 4:2:2 rates all have one: 25p 140M (descriptor 428), 23.98p 100M, 29.97p 140M, 50p / 59.94p 200M. On NTSC this also
+  gives HEVC at 29.97p, which XAVC HS 4K does not offer there.
+- With the open gate (`apply ... --hevc25p`, or H37 on top of an applied open gate), PAL 25p 140M records **3840x2560 HEVC**:
+  descriptor 428 is one of L19's, and L19 gives VideoParamComb 7 the same 2560 rows as 2. `--xmlmeta` and `--codeclevel` work on it
+  as on XAVC HS (HEVC level 5.0).
+- XAVC S 4K 4:2:0 8-bit and every other format are not changed. A cold boot (battery out for 10 seconds) undoes it.
+- **`hevc25p_apply`** (`a7r5_apply.py hevc25p`): the step alone, from stock or on top of an applied open gate; no open-gate check
+  first (the program checks its two words and nine guard runs around them and writes nothing unless they are as in the 4.00
+  firmware). **`hevc25p_putback`** (`hevc25p-putback`): XAVC S 4K records AVC again. `hevc25p-check` only reads. `--hevc25p` with
+  `apply` adds H37 after the other steps (before G37); with `putback` H38 goes first (after G38).
+- Status: emulated on the A7R V's own `appFw.so` (both switches, in every state the apply and the put back pass through),
+  `libmpr.so` (VideoParamComb 7 = 2 with HEVC for AVC) and `av-cam.bin` (the descriptor match), 23 checks. **Not run on an A7R V
+  yet.** The same change records HEVC on an FX2 set to PAL.
+- Source: `windows/tools/modding/a7r5/hevc25p/` (`gen_hevc25p_a7r5.py`, `emu_hevc25p_a7r5.py`); tests: `tests/test_hevc25p_a7rv.py`.
+
 ## What to send back
 
 Zip `windows/camera_private` (every OS writes there; the Android app has an Export logs button) and say:
@@ -244,7 +270,7 @@ Zip `windows/camera_private` (every OS writes there; the Android app has an Expo
 
 ## What is inside
 
-`windows/tools` holds everything every OS runs: the session scripts, 34 pinned helper libraries with their C source and build scripts,
+`windows/tools` holds everything every OS runs: the session scripts, 41 pinned helper libraries with their C source and build scripts,
 the designs (JSON: every byte each step changes, with the stock bytes it must find first), the builders and emulations that produced
 them, and a pinned copy of Sony-PMCA-RE for the USB service login. `PORT_NOTES.md` has the technical summary.
 

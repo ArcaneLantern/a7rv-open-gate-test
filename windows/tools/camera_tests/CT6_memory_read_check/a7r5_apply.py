@@ -20,6 +20,8 @@
   python a7r5_apply.py codeclevel | codeclevel-putback  [--dry-run]               (the MP4 level step alone, on top of an applied open gate)
   python a7r5_apply.py dsq | dsq-putback | dsq-check  [--dry-run]                  (De-Squeeze Display: A37 / A38 / A36)
   python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
+  python a7r5_apply.py hevc25p | hevc25p-putback | hevc25p-check  [--dry-run]      (HEVC 25p: XAVC S 4K 4:2:2 records HEVC: H37 / H38 / H36)
+  apply and putback also take --hevc25p (H37 after the other steps and before G37, H38 first in the put back, after G38)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
 RUN ON AN A7R V 4.00 (2026-12-08/09): open_gate_full (apply --full-window --dsq: R5, C16, L16, L19, I19, S16, O37) and its put back,
@@ -129,15 +131,27 @@ STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", 
          # the clip-XML step alone (on top of an applied open gate; it rides apply/putback as --xmlmeta)
          "xmlmeta": ("K19",), "xmlmeta-putback": ("K20",),
          # the MP4 codec-level step alone (on top of an applied open gate; it rides apply/putback as --codeclevel)
-         "codeclevel": ("Q19",), "codeclevel-putback": ("Q20",)}
+         "codeclevel": ("Q19",), "codeclevel-putback": ("Q20",),
+         # the HEVC 25p step (XAVC S 4K 4:2:2 10-bit records HEVC; standalone, or riding apply/putback as --hevc25p), and its read-only check
+         "hevc25p": ("H37",), "hevc25p-putback": ("H38",), "hevc25p-check": ("H36",)}
 BIG6 = ("big6", "big6-putback", "big6-check")
 DSQ = ("dsq", "dsq-putback", "dsq-check", "dsq-og", "dsq-og-putback", "dsq-og-check")
-PB_ALONE = BIG6 + DSQ                            # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
-PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check")
-PB_APPLY = ("big6", "dsq", "dsq-og")
+HEVC25P = ("hevc25p", "hevc25p-putback", "hevc25p-check")
+PB_ALONE = BIG6 + DSQ + HEVC25P                  # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
+PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check", "hevc25p-check")
+PB_APPLY = ("big6", "dsq", "dsq-og", "hevc25p")
 DSQ_STATUS = ("Run on an A7R V 4.00 (2026-12-09): applied, used (menu, all nine ratios, preview) and put back; dsq-og the same inside "
               "apply/putback --full-window --dsq.")
 BIG6_STATUS = ("Ran on an A7R V: works (as on an A7 IV).")
+HEVC25P_STATUS = ("Not run on an A7R V yet: checked in emulation on the A7R V's own appFw.so, libmpr.so and av-cam.bin; the same change "
+                  "records HEVC on an FX2 set to PAL.")
+HEVC25P_NOTES = ["File Format XAVC S 4K, 4:2:2 10-bit (the menu's 4:2:2 setting): the camera records an HEVC (XAVC HS) file instead of",
+                 "  AVC, at the same frame rate and bit rate. On a camera set to PAL that is HEVC at 25p (140M), which Sony's XAVC HS 4K",
+                 "  menu does not offer (50p only). XAVC S 4K 4:2:0 8-bit and every other format are not changed.",
+                 "With the open gate applied, 25p 140M records 3840x2560 HEVC.",
+                 "Two code words of the camera application in main-processor memory; a cold boot (battery out for 10 seconds) or",
+                 "  hevc25p-putback undoes them.",
+                 HEVC25P_STATUS]
 # Steps that have run on a physical A7R V 4.00 (README.md): the open_gate_full package and its put back (PR 6, 2026-12-08/09),
 # De-Squeeze on the stock gate, and the Big 6 key. Every other step was checked in emulation only.
 RAN_ON_BODY = frozenset(("R5", "C16", "L16", "L19", "I19", "S16", "O37",
@@ -341,6 +355,8 @@ def plan(a):
         steps = steps + STEPS["xmlmeta"] if a.what == "apply" else STEPS["xmlmeta-putback"] + steps
     if getattr(a, "codeclevel", False) and a.what in WHOLE:   # Q19 after K19 (its own sites, in libmpr.so); Q20 first in the put back
         steps = steps + STEPS["codeclevel"] if a.what == "apply" else STEPS["codeclevel-putback"] + steps
+    if getattr(a, "hevc25p", False) and a.what in WHOLE:   # H37 after the other steps (before G37); H38 first in the put back (after G38)
+        steps = steps + STEPS["hevc25p"] if a.what == "apply" else STEPS["hevc25p-putback"] + steps
     if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
         steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
     return steps
@@ -495,6 +511,8 @@ def main():
                                                            "with putback: its put back first (K20)")
     ap.add_argument("--codeclevel", action="store_true", help="with apply: one more step, the MP4 avcC / hvcC level of an open-gate recording is the "
                                                               "4K one (hvcC 5.0 instead of 4.1; Q19, codeclevel_a7r5_v1); with putback: its put back first (Q20)")
+    ap.add_argument("--hevc25p", action="store_true", help="with apply: one more step, XAVC S 4K 4:2:2 10-bit records HEVC (on PAL: HEVC at 25p; with the "
+                                                           "open gate 3840x2560 HEVC 25p) (H37, hevc25p_a7r5_v1); with putback: its put back first (H38)")
     ap.add_argument("--rate30", action="store_true", help="with apply: the encoder steps with 29.97p as well (M19 for L19, J19 for I19); the put back is the same either way")
     ap.add_argument("--big6", action="store_true", help="with apply: one more step at the end, Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
@@ -533,6 +551,8 @@ def main():
         raise SystemExit("--codeclevel goes with apply or putback (the MP4 level step alone: codeclevel / codeclevel-putback). Nothing was sent.")
     if a.codeclevel and a.no_meta:
         raise SystemExit("--codeclevel and --no-meta do not go together (--no-meta keeps the MP4 headers at 3840x2160). Nothing was sent.")
+    if a.hevc25p and not whole:
+        raise SystemExit("--hevc25p goes with apply or putback (the HEVC 25p step alone: hevc25p / hevc25p-putback). Nothing was sent.")
     if a.dsq and not whole:
         raise SystemExit("--dsq goes with apply or putback (the De-Squeeze step alone: dsq-og / dsq-og-putback, or dsq on a stock gate). Nothing was sent.")
     if a.no_real_rows and (a.real_rows or not a.full_window):
@@ -561,6 +581,9 @@ def main():
         say("  %d. %s  %s  (library %s...)" % (n, k, a7r5_run.WRITE_STEPS[k][2], a7r5_run.WRITE_STEPS[k][1][:16]))
     if a.what == "big6" or (a.big6 and a.what == "apply"):
         for line in BIG6_NOTES:
+            say("     " + line)
+    if a.what == "hevc25p" or (a.hevc25p and a.what == "apply"):
+        for line in HEVC25P_NOTES:
             say("     " + line)
     if movie:
         say("  then one read-only session (dump) in Movie: it records the state for the report. Nothing is written in it.")
@@ -594,6 +617,8 @@ def main():
     say()
     if a.what == "big6-check":
         say("This only READS: G36 reports what the three Big 6 sites and their guards in appFw.so hold now. Nothing is written.")
+    elif a.what == "hevc25p-check":
+        say("This only READS: H36 reports what the two HEVC 25p code words and their guards in appFw.so hold now. Nothing is written.")
     elif a.what in PB_CHECKS:
         say("This only READS: %s reports what the De-Squeeze sites, guards, pointers and menu-tree links in appFw.so hold now. Nothing is written." % steps[0])
     else:
@@ -604,6 +629,11 @@ def main():
         say("  writing nothing, unless every guard holds the firmware file's bytes. " + BIG6_STATUS)
         if a.what == "big6-putback":
             say("  A key already set to HOME keeps that setting and still opens the Big 6 screen; set it to another function to stop it.")
+    if a.what in ("hevc25p", "hevc25p-putback"):
+        say("The HEVC 25p step alone (%s): no open-gate read-only check first, so it also goes on top of an applied open gate; the library"
+            % steps[0])
+        say("  checks its 9 guards and both sites and refuses, writing nothing, unless each holds the firmware file's bytes (or, to put back,")
+        say("  the design's). " + HEVC25P_STATUS)
     if a.what in ("dsq", "dsq-putback", "dsq-og", "dsq-og-putback"):
         say("The De-Squeeze step alone (%s): no open-gate read-only check first, so dsq-og also goes on top of an applied open gate; the"
             % steps[0])
@@ -648,6 +678,9 @@ def main():
             say("  Not run on an A7R V yet (emulated on libmpr.so's own code).")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
+        if a.hevc25p:
+            say("  --hevc25p: XAVC S 4K 4:2:2 10-bit records HEVC (XAVC HS) instead of AVC: on a camera set to PAL, XAVC S 4K 25p 4:2:2 gives")
+            say("  3840x2560 HEVC 25p. Not run on an A7R V yet (emulated on its own appFw.so, libmpr.so and av-cam.bin).")
     elif a.what not in PB_ALONE:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
         if a.full_window:
@@ -735,6 +768,16 @@ def main():
         say("  and still opens the Big 6 screen; set it to another function to stop that.")
     if "G38" in steps:
         say("The Big 6 step is put back: HOME has left the movie custom-key lists.")
+    if "H37" in steps:
+        say("The HEVC 25p step: set File Format XAVC S 4K and its 4:2:2 10-bit setting (25p on a camera set to PAL), and record: the file")
+        say("  is HEVC (XAVC HS) at the menu's bit rate. Please report: whether REC starts and stops with one press, and send the clip's MP4")
+        say("  and XML (or ffprobe's codec line). If the camera refuses to record at some frame rate or bit rate, say which; put it back")
+        say("  (hevc25p-putback, or a cold boot) and that setting records AVC again.")
+    if "H38" in steps:
+        say("The HEVC 25p step is put back: XAVC S 4K records AVC again.")
+    if a.what == "hevc25p-check":
+        f = step_outcome()[1] or {}
+        say("The HEVC 25p sites: %s." % (f.get("outcome_line") or "see the lines above"))
     if a.what == "big6-check":
         f = step_outcome()[1] or {}
         say("The Big 6 sites: %s." % (f.get("outcome_line") or "see the lines above"))
