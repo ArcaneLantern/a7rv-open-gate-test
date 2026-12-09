@@ -48,6 +48,10 @@ done
 for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_xmlmeta_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_F$L.so"
 done
+# Y = codeclevel_a7r5_v1: the MP4 avcC / hvcC level of an open-gate recording is the 4K one (libmpr.so; header: modding/a7r5/codeclevel/)
+for L in 19 20; do
+  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_codeclevel_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_Y$L.so"
+done
 for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_big6_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_G$L.so"
 done
@@ -58,4 +62,4 @@ for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_dsqmenu_v7_a7r5_v3og.h"' readcheck.c -o "$H/libJit_a7r5_O$L.so"
 done
 cd "$H"
-for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 G36 G37 G38 A36 A37 A38 O36 O37 O38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
+for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 Q19 Q20 G36 G37 G38 A36 A37 A38 O36 O37 O38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done

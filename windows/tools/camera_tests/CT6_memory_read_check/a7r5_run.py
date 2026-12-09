@@ -89,6 +89,15 @@ WRITE_STEPS = {
             "apply xmlmeta_a7r5_v1: the clip XML of an open-gate recording says 3840 x 2560 and 3:2 (libmpr.so: 152-byte cave + 2 hooks; acts only while L19 is applied)"),
     "K20": ("libJit_a7r5_K20.so", "dceb181359f3d30841dda5811e734d4507b0d0969c09aa80334e64ac1f456305",
             "put back xmlmeta_a7r5_v1 (the two hooks first, then the cave)"),
+    # The MP4 codec level of an open-gate recording (apply/putback --codeclevel, 2026-12-09): codeclevel_a7r5_v1, libmpr.so (the MP engine,
+    # levels 19/20). CalcCodecLevel (0x2225b8) knows 1080 / 2160 / 4320 rows; 2560 got its fallback, hvcC 4.1 (avcC 4.0). One word in the
+    # AVC branch (0x2225f4 b.eq -> b.hs) and a one-word hook on the HEVC default return (0x222830 -> a 24-byte cave in .rela.dyn: height
+    # > 2160 and not 4320 -> the 2160 path) give a 3840x2560 clip the 2160 levels: hvcC 5.0/5.1/5.2 (the SPS's), avcC 5.1/5.2/6.0. Every
+    # stock size keeps its level. Source: modding/a7r5/codeclevel/ (emulated 24/24 on libmpr.so's own code). Not run on a camera yet.
+    "Q19": ("libJit_a7r5_Q19.so", "c4f22bd57e8c443cf5fbff11ecc9b2cb387a67040447f77232b02ce16dad237a",
+            "apply codeclevel_a7r5_v1: the MP4 avcC / hvcC level of a 3840 x 2560 clip is the 4K one (libmpr.so: 24-byte cave + AVC word + HEVC hook)"),
+    "Q20": ("libJit_a7r5_Q20.so", "acede564c7e81f685a980fd8fd831f12b96c1502472e04cfa16ad888067e2d77",
+            "put back codeclevel_a7r5_v1 (the hook first, then the AVC word, then the cave)"),
     # L19: the encoder side with the MP4 header heights (ogfile2560_hs_s_a7r5_v2: tkhd, stsd and Sony's PROF say 3840x2560), 23.98p and 25p.
     # N19 = the same without the heights (apply --no-meta). M19 = the same with 29.97p as well (apply --rate30), in L19's place: L19's
     # sites are M19's with the same bytes, and N19's are L19's. M20 therefore puts back any of the three, and it is the put back the kit
@@ -151,7 +160,7 @@ PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 # G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138: the A7 IV runner has level-specific code for 36-38,
 # this runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "A": 2900, "C": 3000, "O": 3100, "K": 3300}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "A": 2900, "C": 3000, "O": 3100, "K": 3300, "Q": 3400}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")

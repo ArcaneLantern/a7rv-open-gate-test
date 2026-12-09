@@ -52,6 +52,14 @@
    ],
    "default": false,
    "text": "With apply: one more step, K19 (xmlmeta_a7r5_v1, libmpr.so): the clip XML of a new open-gate recording (Cxxxx M01.XML and its copy in the MP4) says numOfVerticalLine 2560 and aspectRatio 3:2 instead of 2160 and 16:9. With putback: its put back first (K20). Not with --no-meta. A stock camera reads 3:2 as no aspect and plays the clip. The same design ran on an A7R V 4.00 (2026-12-08); this build of it (zig 0.13.0) has not yet."
+  },
+  {
+   "name": "MP4 codec level 4K",
+   "args": [
+    "--codeclevel"
+   ],
+   "default": false,
+   "text": "With apply: one more step, Q19 (codeclevel_a7r5_v1, libmpr.so): the codec level in the MP4 of a new open-gate recording (hvcC / avcC) is the 4K one, HEVC 5.0 (5.1 at 50/60p) instead of 4.1, as the bitstream itself says; AVC 5.1 instead of 4.0. With putback: its put back first (Q20). Not with --no-meta. A label only; every stock size keeps its level. Emulated on libmpr.so's own code; not yet run on an A7R V."
   }
  ],
  "extra": [
@@ -64,7 +72,8 @@
   "--full-window",
   "--no-real-rows",
   "--dsq",
-  "--xmlmeta"
+  "--xmlmeta",
+  "--codeclevel"
  ],
  "modes": [
   {

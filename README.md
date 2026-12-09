@@ -203,12 +203,36 @@ L19. With `putback`, **K20** goes first. On its own: `a7r5_apply.py xmlmeta` / `
 - A stock camera reads `3:2` as no aspect and plays the clip.
 - Not changed: the codec name in the clip XML (`HEVC_3840_2160_…`, a fixed list in `libmpr.so` with no 2560 entry), and `MEDIAPRO.XML`'s
   `aspectRatio` (fixed per recording mode; its `videoType` already says `3840_2560`).
-- **The HEVC level is not changed either.** The bitstream says Level 5.0, and the MP4's `hvcC` says 4.1 on open-gate clips (stock 4K clips
-  say 5.0 in both). 3840x2560 needs Level 6.0.
+- The MP4's codec level is not changed by this step (the `hvcC` says 4.1 on open-gate clips): that is `--codeclevel`, below.
 - Status: the same header, built with zig 0.17.1, ran on an A7R V 4.00 (2026-12-08, two sessions; stock playback after a cold boot).
   The libraries pinned here are the zig 0.13.0 builds of that header (this kit's toolchain) and have not run on a body yet.
 - Source: `windows/tools/modding/a7r5/xmlmeta/` (`gen_xmlmeta_a7r5.py` writes the header and the design; `emu_xmlmeta_a7r5.py` runs
   `libmpr.so`'s own code stock and patched, 24 checks); tests: `tests/test_xmlmeta_a7rv.py`.
+
+## MP4 codec level (optional, `--codeclevel`)
+
+The MP4 of an open-gate clip carries the wrong codec level. Its `hvcC` says Level 4.1 (an AVC clip's `avcC` says 4.0), while the
+bitstream's own SPS says 5.0 and stock 4K clips say 5.0 in both. The cause is `CalcCodecLevel` (`libmpr.so` 0x2225b8): it knows 1080,
+2160 and 4320 rows, and any other height gets its fallback. `--codeclevel` with `apply` adds one step, **Q19** (design
+`codeclevel_a7r5_v1`, in memory only). It sends a height above 2160 (other than 4320) to the 2160 path:
+
+- AVC: one word, 0x2225f4 `b.eq` -> `b.hs`. This is the same site as the other bodies' `L2-lvl-avc` and PR #3; the A7R V has no 8K AVC.
+- HEVC: the other bodies' one-word fix at the 2160 compare would also catch 8K here. Instead, a one-word hook on the default return
+  (0x222830) jumps to a 24-byte cave in `.rela.dyn`. The cave sends the 2160 path height > 2160, and otherwise returns the stock 4.1.
+
+A 3840x2560 clip then says HEVC 5.0 (5.1 at 50/59.94p, 5.2 at 100/119.88p), matching its SPS. Long-GOP AVC says 5.1 (5.2, 6.0).
+XAVC S-I and every stock size (480 through 4320) keep their levels. The level is a label only; the picture is not changed. Strictly,
+3840x2560 is above Level 5.x's picture-size limit, and the standard's answer would be 6.0. The step copies Sony's own 4K levels so that the
+MP4 header and the bitstream agree.
+
+- With `putback`, **Q20** goes first (after G38). On its own: `a7r5_apply.py codeclevel` / `codeclevel-putback`. It does not go with
+  `--no-meta`.
+- `apply --full-window --dsq --xmlmeta --codeclevel` = check, R5, C16, L16, L19, I19, S16, O37, K19, Q19.
+- Both words that change behaviour are single aligned words, and the cave is written before the hook. The emulation checks every state the
+  apply and the put back pass through: no stock size changes level at any point.
+- Status: emulated on `libmpr.so`'s own code (24 checks); **not run on an A7R V yet**.
+- Source: `windows/tools/modding/a7r5/codeclevel/` (`gen_codeclevel_a7r5.py`, `emu_codeclevel_a7r5.py`); tests:
+  `tests/test_codeclevel_a7rv.py`.
 
 ## What to send back
 

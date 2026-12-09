@@ -15,6 +15,9 @@
   apply and putback also take --xmlmeta (K19 after the other steps, K20 first in the put back): the clip XML of an open-gate recording
       says numOfVerticalLine 2560 and aspectRatio 3:2 (xmlmeta_a7r5_v1); not with --no-meta
   python a7r5_apply.py xmlmeta | xmlmeta-putback  [--dry-run]                     (the clip-XML step alone, on top of an applied open gate)
+  apply and putback also take --codeclevel (Q19 after the other steps, Q20 first in the put back): the MP4 avcC / hvcC level of an
+      open-gate recording is the 4K one (hvcC 5.0 instead of 4.1; codeclevel_a7r5_v1); not with --no-meta
+  python a7r5_apply.py codeclevel | codeclevel-putback  [--dry-run]               (the MP4 level step alone, on top of an applied open gate)
   python a7r5_apply.py dsq | dsq-putback | dsq-check  [--dry-run]                  (De-Squeeze Display: A37 / A38 / A36)
   python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
@@ -124,7 +127,9 @@ STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", 
          # the full-height fine window alone (on top of an applied open gate; it rides apply/putback as --full-window)
          "fullwin": ("C16",), "fullwin-putback": ("C17",),
          # the clip-XML step alone (on top of an applied open gate; it rides apply/putback as --xmlmeta)
-         "xmlmeta": ("K19",), "xmlmeta-putback": ("K20",)}
+         "xmlmeta": ("K19",), "xmlmeta-putback": ("K20",),
+         # the MP4 codec-level step alone (on top of an applied open gate; it rides apply/putback as --codeclevel)
+         "codeclevel": ("Q19",), "codeclevel-putback": ("Q20",)}
 BIG6 = ("big6", "big6-putback", "big6-check")
 DSQ = ("dsq", "dsq-putback", "dsq-check", "dsq-og", "dsq-og-putback", "dsq-og-check")
 PB_ALONE = BIG6 + DSQ                            # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
@@ -334,6 +339,8 @@ def plan(a):
         steps = steps + STEPS["dsq-og"] if a.what == "apply" else STEPS["dsq-og-putback"] + steps
     if getattr(a, "xmlmeta", False) and a.what in WHOLE:   # K19 after the other open-gate steps (its own sites, in libmpr.so); K20 first in the put back
         steps = steps + STEPS["xmlmeta"] if a.what == "apply" else STEPS["xmlmeta-putback"] + steps
+    if getattr(a, "codeclevel", False) and a.what in WHOLE:   # Q19 after K19 (its own sites, in libmpr.so); Q20 first in the put back
+        steps = steps + STEPS["codeclevel"] if a.what == "apply" else STEPS["codeclevel-putback"] + steps
     if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
         steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
     return steps
@@ -486,6 +493,8 @@ def main():
     ap.add_argument("--xmlmeta", action="store_true", help="with apply: one more step, the clip XML of an open-gate recording (Cxxxx M01.XML and its "
                                                            "copy in the MP4) says numOfVerticalLine 2560 and aspectRatio 3:2 (K19, xmlmeta_a7r5_v1); "
                                                            "with putback: its put back first (K20)")
+    ap.add_argument("--codeclevel", action="store_true", help="with apply: one more step, the MP4 avcC / hvcC level of an open-gate recording is the "
+                                                              "4K one (hvcC 5.0 instead of 4.1; Q19, codeclevel_a7r5_v1); with putback: its put back first (Q20)")
     ap.add_argument("--rate30", action="store_true", help="with apply: the encoder steps with 29.97p as well (M19 for L19, J19 for I19); the put back is the same either way")
     ap.add_argument("--big6", action="store_true", help="with apply: one more step at the end, Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
@@ -520,6 +529,10 @@ def main():
         raise SystemExit("--xmlmeta goes with apply or putback (the clip-XML step alone: xmlmeta / xmlmeta-putback). Nothing was sent.")
     if a.xmlmeta and a.no_meta:
         raise SystemExit("--xmlmeta and --no-meta do not go together (--no-meta keeps the MP4 headers at 3840x2160). Nothing was sent.")
+    if a.codeclevel and not whole:
+        raise SystemExit("--codeclevel goes with apply or putback (the MP4 level step alone: codeclevel / codeclevel-putback). Nothing was sent.")
+    if a.codeclevel and a.no_meta:
+        raise SystemExit("--codeclevel and --no-meta do not go together (--no-meta keeps the MP4 headers at 3840x2160). Nothing was sent.")
     if a.dsq and not whole:
         raise SystemExit("--dsq goes with apply or putback (the De-Squeeze step alone: dsq-og / dsq-og-putback, or dsq on a stock gate). Nothing was sent.")
     if a.no_real_rows and (a.real_rows or not a.full_window):
@@ -629,6 +642,10 @@ def main():
             say("  --xmlmeta: the clip XML of a new open-gate recording (Cxxxx M01.XML and its copy in the MP4) says numOfVerticalLine 2560 and")
             say("  aspectRatio 3:2 (stock: 2160 and 16:9). The codec name in that XML and MEDIAPRO.XML's aspect are not changed. A stock")
             say("  camera reads 3:2 as no aspect and plays the clip (run on an A7R V 4.00 with the same header, 2026-12-08).")
+        if a.codeclevel:
+            say("  --codeclevel: the MP4 codec level (hvcC / avcC) of a new open-gate recording is the 4K one: HEVC 5.0 (5.1 at 50/60p)")
+            say("  instead of 4.1, as the bitstream's own SPS says; AVC 5.1 (5.2) instead of 4.0. A label only: the picture is not changed.")
+            say("  Not run on an A7R V yet (emulated on libmpr.so's own code).")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
     elif a.what not in PB_ALONE:
