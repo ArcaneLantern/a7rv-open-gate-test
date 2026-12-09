@@ -79,6 +79,16 @@ WRITE_STEPS = {
     # words (modding/a7r5/gen_vwin_a7r5.py). RUN ON AN A7R V 4.00: with R5, the whole 3:2 sensor at 3840x2560, no band.
     "C16": ("libJit_a7r5_C16.so", "74b33bf605cf3520d6e488f3b8d07eb320684d26e1d5e3a968d303ff63b0b098", "apply vwin_a7r5_v2 on top of L5/R5: the full-height fine vertical window (column 11 start 73, size 1595; 5 words)"),
     "C17": ("libJit_a7r5_C17.so", "beb98619441547455f280a2897aa4d73702ee7bcebcf4fc1fea746a1a0e22d93", "put back vwin_a7r5_v2 (column 11 back to L5's)"),
+    # The clip XML of an open-gate recording (apply/putback --xmlmeta, 2026-12-08): xmlmeta_a7r5_v1, libmpr.so (the MP engine, levels
+    # 19/20): a 152-byte cave in .rela.dyn and two hooks, NrtMetaWrapper::Init (0x252e40: an open-gate recording, i.e. the wrapper says
+    # 3840x2160 while L19's combo row says 2560, gets the live size and aspect marker 5) and the clip-XML aspect writer (0x247638: 5 -> "3:2").
+    # Cxxxx M01.XML and the copy inside the MP4 then say <VideoLayout pixel="3840" numOfVerticalLine="2560" aspectRatio="3:2"/>; nothing
+    # changes for any other size or without L19. A stock camera reads "3:2" as no aspect. Source: modding/a7r5/xmlmeta/ (emulated 24/24 on
+    # libmpr.so's own code). The same header built with zig 0.17.1 ran on an A7R V 4.00 (2026-12-08, two sessions, stock playback after).
+    "K19": ("libJit_a7r5_K19.so", "56f85b023baa598e59e82f4987e2953024c69e742a2253a7ab957d52c2da6e51",
+            "apply xmlmeta_a7r5_v1: the clip XML of an open-gate recording says 3840 x 2560 and 3:2 (libmpr.so: 152-byte cave + 2 hooks; acts only while L19 is applied)"),
+    "K20": ("libJit_a7r5_K20.so", "dceb181359f3d30841dda5811e734d4507b0d0969c09aa80334e64ac1f456305",
+            "put back xmlmeta_a7r5_v1 (the two hooks first, then the cave)"),
     # L19: the encoder side with the MP4 header heights (ogfile2560_hs_s_a7r5_v2: tkhd, stsd and Sony's PROF say 3840x2560), 23.98p and 25p.
     # N19 = the same without the heights (apply --no-meta). M19 = the same with 29.97p as well (apply --rate30), in L19's place: L19's
     # sites are M19's with the same bytes, and N19's are L19's. M20 therefore puts back any of the three, and it is the put back the kit
@@ -141,7 +151,7 @@ PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 # G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138: the A7 IV runner has level-specific code for 36-38,
 # this runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "A": 2900, "C": 3000, "O": 3100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "A": 2900, "C": 3000, "O": 3100, "K": 3300}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")

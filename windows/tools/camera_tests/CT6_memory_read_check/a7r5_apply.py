@@ -12,6 +12,9 @@
   apply and putback also take --big6 (the Big 6 step last in the apply, first in the put back)
   apply and putback also take --dsq (the open-gate De-Squeeze Display step O37 after the screen step, O38 first in the put back):
       apply --full-window --dsq is the whole package in ONE session (open_gate_full_apply)
+  apply and putback also take --xmlmeta (K19 after the other steps, K20 first in the put back): the clip XML of an open-gate recording
+      says numOfVerticalLine 2560 and aspectRatio 3:2 (xmlmeta_a7r5_v1); not with --no-meta
+  python a7r5_apply.py xmlmeta | xmlmeta-putback  [--dry-run]                     (the clip-XML step alone, on top of an applied open gate)
   python a7r5_apply.py dsq | dsq-putback | dsq-check  [--dry-run]                  (De-Squeeze Display: A37 / A38 / A36)
   python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
@@ -119,7 +122,9 @@ STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", 
          "dsq": ("A37",), "dsq-putback": ("A38",), "dsq-check": ("A36",),
          "dsq-og": ("O37",), "dsq-og-putback": ("O38",), "dsq-og-check": ("O36",),
          # the full-height fine window alone (on top of an applied open gate; it rides apply/putback as --full-window)
-         "fullwin": ("C16",), "fullwin-putback": ("C17",)}
+         "fullwin": ("C16",), "fullwin-putback": ("C17",),
+         # the clip-XML step alone (on top of an applied open gate; it rides apply/putback as --xmlmeta)
+         "xmlmeta": ("K19",), "xmlmeta-putback": ("K20",)}
 BIG6 = ("big6", "big6-putback", "big6-check")
 DSQ = ("dsq", "dsq-putback", "dsq-check", "dsq-og", "dsq-og-putback", "dsq-og-check")
 PB_ALONE = BIG6 + DSQ                            # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
@@ -327,6 +332,8 @@ def plan(a):
         steps = steps + STEPS["screen"] if a.what == "apply" else STEPS["screen-putback"] + steps
     if getattr(a, "dsq", False) and a.what in WHOLE:    # O37 after S16; O38 first in the put back
         steps = steps + STEPS["dsq-og"] if a.what == "apply" else STEPS["dsq-og-putback"] + steps
+    if getattr(a, "xmlmeta", False) and a.what in WHOLE:   # K19 after the other open-gate steps (its own sites, in libmpr.so); K20 first in the put back
+        steps = steps + STEPS["xmlmeta"] if a.what == "apply" else STEPS["xmlmeta-putback"] + steps
     if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
         steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
     return steps
@@ -476,6 +483,9 @@ def main():
     ap.add_argument("--no-real-rows", action="store_true", help="with --full-window: L5 / L6 instead of the default R5 / R6")
     ap.add_argument("--dsq", action="store_true", help="with apply: one more step after the screen step, the open-gate De-Squeeze Display "
                                                        "(O37, dsqmenu_v7_a7r5_v3og); with putback: its put back first (O38)")
+    ap.add_argument("--xmlmeta", action="store_true", help="with apply: one more step, the clip XML of an open-gate recording (Cxxxx M01.XML and its "
+                                                           "copy in the MP4) says numOfVerticalLine 2560 and aspectRatio 3:2 (K19, xmlmeta_a7r5_v1); "
+                                                           "with putback: its put back first (K20)")
     ap.add_argument("--rate30", action="store_true", help="with apply: the encoder steps with 29.97p as well (M19 for L19, J19 for I19); the put back is the same either way")
     ap.add_argument("--big6", action="store_true", help="with apply: one more step at the end, Sony's HOME function on the movie custom keys (MENU > Setup > "
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
@@ -506,6 +516,10 @@ def main():
         raise SystemExit("--real-rows goes with apply or putback (test2 is the real-rows test). Nothing was sent.")
     if a.full_window and not whole:
         raise SystemExit("--full-window goes with apply or putback (the window step alone: fullwin / fullwin-putback). Nothing was sent.")
+    if a.xmlmeta and not whole:
+        raise SystemExit("--xmlmeta goes with apply or putback (the clip-XML step alone: xmlmeta / xmlmeta-putback). Nothing was sent.")
+    if a.xmlmeta and a.no_meta:
+        raise SystemExit("--xmlmeta and --no-meta do not go together (--no-meta keeps the MP4 headers at 3840x2160). Nothing was sent.")
     if a.dsq and not whole:
         raise SystemExit("--dsq goes with apply or putback (the De-Squeeze step alone: dsq-og / dsq-og-putback, or dsq on a stock gate). Nothing was sent.")
     if a.no_real_rows and (a.real_rows or not a.full_window):
@@ -611,6 +625,10 @@ def main():
             say("  sensor and no band. A later read-only check says NOT READY (the sensor tables are not the plain open gate's): expected.")
         elif a.real_rows:
             say("  --real-rows: the first scaler makes a 4336x2560 picture. Try it only after the default (squeezed) apply has worked on your camera.")
+        if a.xmlmeta:
+            say("  --xmlmeta: the clip XML of a new open-gate recording (Cxxxx M01.XML and its copy in the MP4) says numOfVerticalLine 2560 and")
+            say("  aspectRatio 3:2 (stock: 2160 and 16:9). The codec name in that XML and MEDIAPRO.XML's aspect are not changed. A stock")
+            say("  camera reads 3:2 as no aspect and plays the clip (run on an A7R V 4.00 with the same header, 2026-12-08).")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
     elif a.what not in PB_ALONE:

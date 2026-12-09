@@ -185,9 +185,30 @@ Launchers:
 Tested on the body: XAVC HS 4K (HEVC 4:2:2 10-bit) at 23.98p, full frame; De-Squeeze applied, used and put back in both builds, and
 every put back checked back to READY. **XAVC S 4K and XAVC S-I 4K with the full window are not tested yet.** Never switch between `dsq`
 and `dsq-og` in one power-on (put one back, or cold boot, first), and put back with the same `--no-real-rows` choice as the apply.
-Sony's XML metadata of these clips still says 3840x2160 / 16:9 (a fix is planned as a separate step). Sources:
+Sony's XML metadata of these clips still says 3840x2160 / 16:9 unless `--xmlmeta` is added ([below](#clip-xml-metadata-optional---xmlmeta)). Sources:
 `windows/tools/modding/a7r5/dsqmenu/` (README there) and `windows/tools/modding/a7r5/gen_vwin_a7r5.py`; offline tests in `tests/`
 (`test_dsqmenu_a7rv.py`, `test_vwin_a7rv.py`; they run the real libraries in Unicorn when the firmware files are given).
+
+## Clip XML metadata (optional, `--xmlmeta`)
+
+With the open gate, Sony's clip XML (`CLIP/Cxxxx M01.XML` and the copy inside the MP4) still says `numOfVerticalLine="2160"
+aspectRatio="16:9"`. `--xmlmeta` with `apply` adds one step, **K19** (design `xmlmeta_a7r5_v1`): a 152-byte cave and two hooks in
+`libmpr.so`, in memory only. A new open-gate recording's XML then says
+`<VideoLayout pixel="3840" numOfVerticalLine="2560" aspectRatio="3:2"/>`. Nothing changes for other sizes, or without the encoder step
+L19. With `putback`, **K20** goes first. On its own: `a7r5_apply.py xmlmeta` / `xmlmeta-putback` (on top of an applied open gate).
+`--xmlmeta` does not go with `--no-meta`.
+
+- `apply --full-window --dsq --xmlmeta` = check, R5, C16, L16, L19, I19, S16, O37, K19; `putback --full-window --dsq --xmlmeta` = K20, O38, S17,
+  J20, M20, L17, C17, R6.
+- A stock camera reads `3:2` as no aspect and plays the clip.
+- Not changed: the codec name in the clip XML (`HEVC_3840_2160_…`, a fixed list in `libmpr.so` with no 2560 entry), and `MEDIAPRO.XML`'s
+  `aspectRatio` (fixed per recording mode; its `videoType` already says `3840_2560`).
+- **The HEVC level is not changed either.** The bitstream says Level 5.0, and the MP4's `hvcC` says 4.1 on open-gate clips (stock 4K clips
+  say 5.0 in both). 3840x2560 needs Level 6.0.
+- Status: the same header, built with zig 0.17.1, ran on an A7R V 4.00 (2026-12-08, two sessions; stock playback after a cold boot).
+  The libraries pinned here are the zig 0.13.0 builds of that header (this kit's toolchain) and have not run on a body yet.
+- Source: `windows/tools/modding/a7r5/xmlmeta/` (`gen_xmlmeta_a7r5.py` writes the header and the design; `emu_xmlmeta_a7r5.py` runs
+  `libmpr.so`'s own code stock and patched, 24 checks); tests: `tests/test_xmlmeta_a7rv.py`.
 
 ## What to send back
 

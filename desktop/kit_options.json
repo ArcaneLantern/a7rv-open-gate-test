@@ -44,6 +44,14 @@
    ],
    "default": false,
    "text": "With apply: one more step at the end, G37: Sony's HOME function on the movie custom keys (MENU > Setup > Custom Key, movie, any key > HOME; C3 is free on this kit). In movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. With putback: its put back first (G38). Three bytes of the custom-key table; not with screen or the tests. Ran on an A7R V: works. A key set to HOME keeps that setting after a cold boot and still opens the Big 6 screen, even before the step is applied again; the Custom Key menu may then show that key as blank. To stop it, set the key to another function."
+  },
+  {
+   "name": "Clip XML 3840x2560 3:2",
+   "args": [
+    "--xmlmeta"
+   ],
+   "default": false,
+   "text": "With apply: one more step, K19 (xmlmeta_a7r5_v1, libmpr.so): the clip XML of a new open-gate recording (Cxxxx M01.XML and its copy in the MP4) says numOfVerticalLine 2560 and aspectRatio 3:2 instead of 2160 and 16:9. With putback: its put back first (K20). Not with --no-meta. A stock camera reads 3:2 as no aspect and plays the clip. The same design ran on an A7R V 4.00 (2026-12-08); this build of it (zig 0.13.0) has not yet."
   }
  ],
  "extra": [
@@ -55,7 +63,8 @@
   "--big6",
   "--full-window",
   "--no-real-rows",
-  "--dsq"
+  "--dsq",
+  "--xmlmeta"
  ],
  "modes": [
   {

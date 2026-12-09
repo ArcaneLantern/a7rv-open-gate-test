@@ -92,6 +92,8 @@ additional terms above cover Arcane Lantern's material. Thank you to:
                           modding/a7r5/dsqmenu/) and the full-height fine
                           sensor window (vwin_a7r5_v2, C16/C17), both run
                           on an A7R V 4.00
+                          and the clip-XML step (xmlmeta_a7r5_v1, K19/K20,
+                          modding/a7r5/xmlmeta/)
 
 Their work is credited in the git history and in the files they wrote.
 
