@@ -44,6 +44,46 @@
    ],
    "default": false,
    "text": "With apply: one more step at the end, G37: Sony's HOME function on the movie custom keys (MENU > Setup > Custom Key, movie, any key > HOME; C3 is free on this kit). In movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. With putback: its put back first (G38). Three bytes of the custom-key table; not with screen or the tests. Ran on an A7R V: works. A key set to HOME keeps that setting after a cold boot and still opens the Big 6 screen, even before the step is applied again; the Custom Key menu may then show that key as blank. To stop it, set the key to another function."
+  },
+  {
+   "name": "Third-party battery % display",
+   "args": [
+    "--batt-pct"
+   ],
+   "default": false,
+   "text": "With apply: add P37 (battpct_a7r5_v1), showing battery percentage and skipping repeated caution #0x462 for non-InfoLITHIUM batteries (16 sites in appFw.so). With putback: put back P38 first. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Focus Magnifier during Bright Monitoring",
+   "args": [
+    "--bright-mag"
+   ],
+   "default": false,
+   "text": "With apply: add F37 (brightmag_a7r5_v1), unlocking Focus Magnifier during Bright Monitoring (0x37273a0 in appFw.so). With putback: put back F38 first. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Temporal NR off (3DNR)",
+   "args": [
+    "--nrv-off"
+   ],
+   "default": false,
+   "text": "Combine temporal 3DNR bypass (W16/W17, nrvoff_a7r5_v1) with apply/putback or nr-off/nr-putback. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "Spatial NR off (CamNrs)",
+   "args": [
+    "--nrs-off"
+   ],
+   "default": false,
+   "text": "Combine spatial NR bypass (Y16/Y17 nrsoff_a7r5_v1, or Z16/Z17 with --lim28-off) with apply/putback or nr-off/nr-putback. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
+  },
+  {
+   "name": "High-ISO limiter off (LIM28)",
+   "args": [
+    "--lim28-off"
+   ],
+   "default": false,
+   "text": "Combine high-ISO LIM28 spatial clamping bypass (U16/U17 lim28off_a7r5_v1, or Z16/Z17 with --nrs-off) with apply/putback or nr-off/nr-putback. OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE."
   }
  ],
  "extra": [
@@ -55,7 +95,13 @@
   "--big6",
   "--full-window",
   "--no-real-rows",
-  "--dsq"
+  "--dsq",
+  "--batt-pct",
+  "--bright-mag",
+  "--nr-off",
+  "--nrv-off",
+  "--nrs-off",
+  "--lim28-off"
  ],
  "modes": [
   {
@@ -280,6 +326,80 @@
     "dsq-og-putback"
    ],
    "text": "Put back the open-gate De-Squeeze step (O38). A cold boot does the same."
+  },
+  {
+   "name": "Third-party battery % (offline-emulated)",
+   "args": [
+    "battpct"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Standalone RAM-only step P37 (battpct_a7r5_v1): unlocks percentage display and skips repeated caution #0x462 for non-InfoLITHIUM batteries (16 sites + 8 guards in appFw.so). Cold boot (battery out 10s) restores stock."
+  },
+  {
+   "name": "Put back third-party battery %",
+   "args": [
+    "battpct-putback"
+   ],
+   "text": "Put back battpct_a7r5_v1 (P38): restores stock battery % suppression and #0x462 caution reads in appFw.so."
+  },
+  {
+   "name": "Third-party battery % check",
+   "args": [
+    "battpct-check"
+   ],
+   "text": "Read-only (P36, battpct_a7r5_v1): report whether the 16 battpct sites and 8 guards in appFw.so hold stock or applied bytes."
+  },
+  {
+   "name": "Bright Monitoring Focus Magnifier (offline-emulated)",
+   "args": [
+    "brightmag"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Standalone RAM-only step F37 (brightmag_a7r5_v1): unlocks Focus Magnifier during Bright Monitoring by clearing 0x37273a0 in appFw.so (6 guards). Cold boot (battery out 10s) restores stock."
+  },
+  {
+   "name": "Put back Bright Monitoring Focus Magnifier",
+   "args": [
+    "brightmag-putback"
+   ],
+   "text": "Put back brightmag_a7r5_v1 (F38): restores stock Bright Monitoring focus-magnifier exclusion at 0x37273a0 in appFw.so."
+  },
+  {
+   "name": "Bright Monitoring Focus Magnifier check",
+   "args": [
+    "brightmag-check"
+   ],
+   "text": "Read-only (F36, brightmag_a7r5_v1): report whether 0x37273a0 and 6 guards in appFw.so hold stock or applied bytes."
+  },
+  {
+   "name": "Noise reduction off (temporal + spatial)",
+   "args": [
+    "nr-off"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Disable temporal 3DNR (W16) and spatial NR (Y16) in cpapp-b.bin (< 0xbf0000). Standalone or with apply."
+  },
+  {
+   "name": "Put back noise reduction (temporal + spatial)",
+   "args": [
+    "nr-putback"
+   ],
+   "text": "Put temporal 3DNR and spatial NR back to stock (Y17, W17)."
+  },
+  {
+   "name": "Noise reduction off (temporal + spatial + LIM28)",
+   "args": [
+    "nr-off",
+    "--nr-off",
+    "--lim28-off"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Disable temporal 3DNR (W16), spatial NR and high-ISO LIM28 limiter (Z16) in cpapp-b.bin (< 0xbf0000)."
+  },
+  {
+   "name": "Put back noise reduction (temporal + spatial + LIM28)",
+   "args": [
+    "nr-putback",
+    "--nr-off",
+    "--lim28-off"
+   ],
+   "text": "Put temporal 3DNR, spatial NR and high-ISO LIM28 limiter back to stock (Z17, W17)."
   }
  ]
 }
