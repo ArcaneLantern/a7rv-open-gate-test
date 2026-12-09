@@ -16,7 +16,9 @@
   python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
-NOTHING OF THIS KIT HAS RUN ON AN A7R V. Every step was built from the 4.00 firmware files and checked in emulation only.
+RUN ON AN A7R V 4.00 (2026-12-08/09): open_gate_full (apply --full-window --dsq: R5, C16, L16, L19, I19, S16, O37) and its put back,
+De-Squeeze (A37/A38) and Big 6 (G37), recording XAVC HS 4K at 23.98p. Every other step and option (the plain apply L5, --no-meta, --rate30,
+the tests) was built from the 4.00 firmware files and checked in emulation only; the script names them before it writes.
 
 ONE USB SESSION: every step of a run goes to the camera in ONE service session (one_session.py): one wait for the camera as a USB drive,
 no unplugging between steps. A run that writes (apply, screen, the tests) starts that session with the kit's READ-ONLY check
@@ -72,8 +74,8 @@ shown at 3:2 on the rear screen. How it is built (modding/A7R5_PORT.md and its p
            start with the open-gate read-only check (which says NOT READY while an open-gate state is applied): the library checks its
            own sites and guards and refuses, writing nothing, unless every guard holds the firmware file's bytes. big6-check runs G36,
            the same check without writing.
-           Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV
-           (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte.
+           Ran on an A7R V: works (as on an A7 IV). A key set to HOME keeps that setting after a cold boot and still opens the Big 6
+           screen; the Custom Key menu may show it as blank. To stop it, set the key to another function.
 
 The closing session (--movie-check: apply, screen and the tests): the script asks for Movie and an unplug and replug and runs the read-only
 dump itself, which reads whether the camera restarted (kernel log, coprocessor log), what the two stored records program (the window), the
@@ -125,15 +127,23 @@ PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check")
 PB_APPLY = ("big6", "dsq", "dsq-og")
 DSQ_STATUS = ("Run on an A7R V 4.00 (2026-12-09): applied, used (menu, all nine ratios, preview) and put back; dsq-og the same inside "
               "apply/putback --full-window --dsq.")
-BIG6_STATUS = ("Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV "
-               "(confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte.")
+BIG6_STATUS = ("Ran on an A7R V: works (as on an A7 IV).")
+# Steps that have run on a physical A7R V 4.00 (README.md): the open_gate_full package and its put back (PR 6, 2026-12-08/09),
+# De-Squeeze on the stock gate, and the Big 6 key. Every other step was checked in emulation only.
+RAN_ON_BODY = frozenset(("R5", "C16", "L16", "L19", "I19", "S16", "O37",
+                         "O38", "S17", "J20", "M20", "L17", "C17", "R6",
+                         "A37", "A38", "G37"))
+# The runs that ran as a whole (each step in context matters: R5 has only run together with C16). G37/G38 ride on any of them.
+RAN_ON_BODY_RUNS = frozenset((("R5", "C16", "L16", "L19", "I19", "S16", "O37"),
+                              ("O38", "S17", "J20", "M20", "L17", "C17", "R6"),
+                              ("A37",), ("A38",), ("G37",)))
 BIG6_NOTES = ["MENU > Setup > Custom Key (movie): set a key to HOME. Any movie custom key will do, C3 as well: this kit has no C-key",
               "  routine (on the A7 IV the kit's de-squeeze cycle keeps C3, so its users take another key).",
               "In movie, that key opens Sony's Big 6 Home Screen (the FX2's): frame rate, shutter, ISO, white balance, iris and the picture look.",
               "The same key, or the dial on stills, leaves it. Sony shows a caution where it is not allowed (stills, Direct Rec).",
               "Three bytes of the camera's custom-key table in main-processor memory; independent of every other step of this kit.",
-              "Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV",
-              "  (confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte."]
+              "Ran on an A7R V: works (as on an A7 IV).",
+              "A key set to HOME keeps that setting after a cold boot and still opens the Big 6 screen; set it to another function to stop it."]
 WHOLE = ("apply", "putback")
 APPLYING = ("apply", "screen", "test0", "test1", "test2", "test5")
 RUNNER = HERE / "a7r5_run.py"
@@ -566,7 +576,7 @@ def main():
             % ("G37" if a.what == "big6" else "G38"))
         say("  writing nothing, unless every guard holds the firmware file's bytes. " + BIG6_STATUS)
         if a.what == "big6-putback":
-            say("  Before putting it back, set the key back to another function: a key left on HOME does nothing afterwards.")
+            say("  A key already set to HOME keeps that setting and still opens the Big 6 screen; set it to another function to stop it.")
     if a.what in ("dsq", "dsq-putback", "dsq-og", "dsq-og-putback"):
         say("The De-Squeeze step alone (%s): no open-gate read-only check first, so dsq-og also goes on top of an applied open gate; the"
             % steps[0])
@@ -574,12 +584,27 @@ def main():
         say("  put back, the design's). " + DSQ_STATUS)
         say("  Never switch between dsq and dsq-og in one power-on: put one back, or cold boot, before the other.")
     if applying:
-        say("NOTHING OF THIS KIT HAS RUN ON AN A7R V YET. The same method works on the A7 IV, A7S III and FX3; on the A7R V every step was")
-        say("  checked against the A7R V's own firmware code and tables in emulation only. Possible outcomes are listed in README.md.")
-        if a.what in ("apply", "test1", "test2", "test5"):
+        own = tuple(k for k in steps if k not in ("check", "G37", "G38"))
+        untested = [k for k in steps if k != "check" and k not in RAN_ON_BODY]
+        if not own or own in RAN_ON_BODY_RUNS:
+            say("This run (%s) has run on an A7R V 4.00 as it is (2026-12-08/09: the open_gate_full package, applied, recorded"
+                % ", ".join(k for k in steps if k != "check"))
+            say("  with and put back). Tested there: XAVC HS 4K at 23.98p. Other formats and frame rates have not run yet.")
+        else:
+            if untested:
+                say("NOT YET RUN ON AN A7R V: %s. These were checked against the A7R V's own firmware code and tables in emulation only."
+                    % ", ".join(untested))
+            else:
+                say("NOT YET RUN ON AN A7R V IN THIS COMBINATION (%s): each of these steps has run, but only inside open_gate_full"
+                    % ", ".join(own))
+                say("  (R5 only together with C16). This combination was checked in emulation only.")
+            say("  What has run on an A7R V 4.00: open_gate_full (R5, C16, L16, L19, I19, S16, O37 and its put back), De-Squeeze and Big 6.")
+            say("  The same method works on the A7 IV, A7S III and FX3. Possible outcomes are listed in README.md.")
+        if a.what in ("apply", "test1", "test2", "test5") and not a.full_window:
             say("  No stock mode of this sensor reads its 2x2-binned movie mode at full height. On the A1 and A1 II (a different sensor) the")
-            say("  same kind of change made the camera core restart itself in Movie. The A7R V may or may not do the same: run test0, then")
-            say("  test5, first if you have not, and report them. A restart is harmless (memory only: the camera comes back stock).")
+            say("  same kind of change made the camera core restart itself in Movie. The --full-window apply (R5 + C16) ran on an A7R V")
+            say("  without a restart; this one has not run: run test0, then test5, first if you have not, and report them. A restart is")
+            say("  harmless (memory only: the camera comes back stock).")
         if a.full_window:
             say("  --full-window: the sensor reads its whole height through the fine vertical window (C16, start 73, size 1595), with real rows")
             say("  (R5: the first scaler makes 4336x2560) unless --no-real-rows. Run on an A7R V 4.00: 3840x2560 files with the whole 3:2")
@@ -587,7 +612,7 @@ def main():
         elif a.real_rows:
             say("  --real-rows: the first scaler makes a 4336x2560 picture. Try it only after the default (squeezed) apply has worked on your camera.")
         if a.rate30:
-            say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Untested like everything else here.")
+            say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
     elif a.what not in PB_ALONE:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
         if a.full_window:
@@ -670,9 +695,9 @@ def main():
         say("  it was never shown on an A7R V: try ONE clip, and if the camera says it cannot display it, do not retry; check clips on a computer.")
     if "G37" in steps:
         say("The Big 6 step: MENU > Setup > Custom Key (movie), set a key (any; C3 is free on this kit) to HOME. In movie that key opens")
-        say("  Sony's Big 6 Home Screen; the same key, or the dial on stills, leaves it. It has NOT RUN ON AN A7R V yet: please report whether")
-        say("  the key list offers HOME, whether the screen opens, and whether each of its six tiles works.")
-        say("  To put it back: big6_putback (set the key to another function first), or a cold boot (battery out for 10 seconds).")
+        say("  Sony's Big 6 Home Screen; the same key, or the dial on stills, leaves it. Ran on an A7R V: works.")
+        say("  big6_putback, or a cold boot (battery out for 10 seconds), takes HOME off the key lists. A key already set to HOME keeps it")
+        say("  and still opens the Big 6 screen; set it to another function to stop that.")
     if "G38" in steps:
         say("The Big 6 step is put back: HOME has left the movie custom-key lists.")
     if a.what == "big6-check":

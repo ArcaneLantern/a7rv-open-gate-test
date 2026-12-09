@@ -1,7 +1,7 @@
 # Sony A7R V (ILCE-7RM5) open gate test kit — firmware 4.00
 
-**UNTESTED. Nothing in this kit has run on an A7R V.** Every step was built from the A7R V's own firmware 4.00 files and checked in
-emulation only. It is a test kit for people who accept that. This is kit 0.3; every launcher shows the kit version and build id when it starts.
+**PARTLY TESTED. What has run on an A7R V 4.00 (it works): `open_gate_full` (the open gate with the full-height window and De-Squeeze, and its put back; XAVC HS 4K at 23.98p), De-Squeeze on its own and the Big 6 Home Screen key. Everything else (the plain `open_gate_apply`, its other options and frame rates, XAVC S and S-I, the tests) has not run on an A7R V:** it was built from the A7R V's own firmware 4.00 files and checked in
+emulation only, and the script names those steps before it writes. It is a test kit for people who accept that. This is kit 0.3; every launcher shows the kit version and build id when it starts.
 
 **Tested on an A7R V body:** the full-height window and De-Squeeze Display additions ([below](#full-height-window-and-de-squeeze-display-optional-tested-on-an-a7r-v-400-body))
 were run on a physical A7R V 4.00, together with the open-gate steps they ride on (check, R5, L16, L19, I19, S16).
@@ -51,6 +51,8 @@ happened. After a restart the camera is stock again; nothing needs putting back.
 **App 0.2 (2026-11-29): USB fix.** The app now sends every USB write to the camera in pieces of 16 KB, as a PC does. Before, a phone often failed to send the larger programs (about 50 KB) in one go: the run stopped with "The write got no answer" and the camera dropped off USB (seen on an A7S III tester's phone). The camera receives exactly the same data, and the kit's files are unchanged. Not run on a phone yet.
 
 **App 0.3 (2026-12-06): kit 0.3.** The Big 6 Home Screen step (an option for the open gate, *Apply Big 6 only*, *Put back Big 6* and *Big 6 check*; see below) and an About section. Not run on a phone yet.
+
+**App 0.4 (2026-12-09): PR 6 on the phone.** *Open gate full apply* / *Open gate full put back* (the `open_gate_full` launchers: the run that has run on an A7R V), a *De-Squeeze Display* section (stock gate and open gate: apply, put back, check) and *Dry run (Open gate full)*. The plain apply stays under *Camera*. Same kit files as the PC; checked on a PC with the app's own payload (74/74). Not run on a phone yet.
 
 Every launcher accepts `--dry-run` (shows what would be sent; sends nothing) and `--selftest`.
 
@@ -131,7 +133,7 @@ then send the folder (see below). The dump copies the camera's own logs, which n
 - Playing the 3840x2560 clips in the camera is **expected** to work (the A7R V's playback code is the A7 IV's, which plays them), but it
   was never shown on an A7R V: try one clip, and if the camera says it cannot display it, check clips on a computer.
 
-## Big 6 Home Screen (optional, kit 0.3, not run on an A7R V yet)
+## Big 6 Home Screen (optional, kit 0.3, works on an A7R V)
 
 Sony's **Big 6 Home Screen** (the FX2's: frame rate, shutter, ISO, white balance, iris and the picture look on one screen) on a movie
 custom key. The step (G37, design `big6_a7r5_v1`) puts Sony's own HOME function on the A7R V's movie custom keys: three bytes of the
@@ -140,8 +142,8 @@ camera's custom-key table, in memory only, independent of every other step.
 - **`big6_apply`** (`--big6-only`): the step alone, from stock or on top of an applied open gate. It does not start with the open-gate
   check (which says NOT READY while the open gate is applied): the program checks its own three bytes and their neighbours and writes
   nothing unless they are as in the 4.00 firmware.
-- **`big6_putback`** (`--big6-putback`): HOME leaves the movie custom-key lists. Set the key back to another function first. A cold boot
-  does the same.
+- **`big6_putback`** (`--big6-putback`): HOME leaves the movie custom-key lists. A cold boot does the same. A key already set to HOME
+  keeps that setting (below).
 - `--big6` with `open_gate_apply` (or the window's *Big 6 Home Screen* box) adds it as the last step; with `open_gate_putback` it is put
   back first. `a7r5_apply.py big6-check` (the window's *Big 6 check*) only reads and reports READY, APPLIED or NOT READY.
 
@@ -149,9 +151,10 @@ Then **MENU > Setup > Custom Key (movie)**, pick a key and set it to **HOME**. A
 routine (the A7 IV kit keeps C3 for its de-squeeze cycle). In movie that key opens the Big 6 Home Screen; the same key, or the dial on
 stills, leaves it.
 
-Status: built and emulated (30/30 on the A7R V's own firmware); **not run on an A7R V yet**. The same three bytes work on an A7 IV
-(confirmed in full), and the A7R V's Home opener is the A7 IV's code byte for byte. Please report whether the key list offers HOME,
-whether the screen opens, and whether each of its six tiles works.
+Status: **works on an A7R V** (2026-12-09), as on the A7 IV. It was built and emulated first (30/30 on the A7R V's own firmware).
+
+A key set to HOME keeps that setting after a cold boot and still opens the Big 6 screen, even before the step is applied again. The
+Custom Key menu may then show that key as blank. To stop it, set the key to another function.
 
 ## Full-height window and De-Squeeze Display (optional; TESTED ON AN A7R V 4.00 BODY)
 
@@ -214,7 +217,9 @@ If you use this work, or anything taken from it (code, designs, patch sites and 
 
 - keep the copyright line and the link above, and the LICENSE and NOTICE files;
 - credit **Arcane Lantern** with a link to https://github.com/ArcaneLantern, in your source, your README and where your program shows its legal notices;
-- mark your changes, and don't present this work, or a work based on it, as your own original work or claim copyright in it.
+- mark your changes, and don't present this work, or a work based on it, as your own original work or claim copyright in it;
+- keep the licence: a work based on this one stays GPL-3.0-only with the NOTICE terms, so it can't be relicensed (MIT, Apache or closed source);
+- don't use the name Arcane Lantern, or our contributors' names, to promote your work or in its name: "based on Arcane Lantern's work" with the link is the credit to give.
 
 Contributors keep the copyright in their own contributions (see NOTICE). Not affiliated with Sony. This kit comes with ABSOLUTELY NO WARRANTY; patching a camera is at your own risk.
 
