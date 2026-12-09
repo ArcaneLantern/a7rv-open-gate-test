@@ -10,6 +10,8 @@
   python a7r5_apply.py --big6-only | --big6-putback  [--dry-run]                  (the Big 6 Home Screen step alone: G37 / G38)
   python a7r5_apply.py big6-check  [--dry-run]                                    (G36: the Big 6 step's own read-only check)
   apply and putback also take --big6 (the Big 6 step last in the apply, first in the put back)
+  python a7r5_apply.py dsq | dsq-putback | dsq-check  [--dry-run]                  (De-Squeeze Display: A37 / A38 / A36)
+  python a7r5_apply.py dsq-og | dsq-og-putback | dsq-og-check  [--dry-run]         (De-Squeeze Display for the open gate: O37 / O38 / O36)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
 NOTHING OF THIS KIT HAS RUN ON AN A7R V. Every step was built from the 4.00 firmware files and checked in emulation only.
@@ -108,8 +110,17 @@ STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", 
          # the diagnostics (README.md): the sensor window alone, the bottom band, the squeezed sensor step alone, the real-rows sensor step alone
          "test0": ("B5",), "putback-test0": ("B6",), "test5": ("T5",), "putback-test5": ("T6",), "test1": ("L5",), "test2": ("R5",),
          # the Big 6 Home Screen step (kit 0.3): --big6-only, --big6-putback, and its read-only check
-         "big6": ("G37",), "big6-putback": ("G38",), "big6-check": ("G36",)}
+         "big6": ("G37",), "big6-putback": ("G38",), "big6-check": ("G36",),
+         # the De-Squeeze Display step: stock gate (A) and open gate (O, the open-gate 3:2 preview rectangles)
+         "dsq": ("A37",), "dsq-putback": ("A38",), "dsq-check": ("A36",),
+         "dsq-og": ("O37",), "dsq-og-putback": ("O38",), "dsq-og-check": ("O36",)}
 BIG6 = ("big6", "big6-putback", "big6-check")
+DSQ = ("dsq", "dsq-putback", "dsq-check", "dsq-og", "dsq-og-putback", "dsq-og-check")
+PB_ALONE = BIG6 + DSQ                            # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
+PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check")
+PB_APPLY = ("big6", "dsq", "dsq-og")
+DSQ_STATUS = ("Run on an A7R V 4.00 (2026-12-09): applied, used (menu, all nine ratios, preview) and put back; dsq-og the same inside "
+              "apply/putback --full-window --dsq.")
 BIG6_STATUS = ("Built and emulated (30/30 on the A7R V's own firmware); NOT RUN ON AN A7R V yet. The same three bytes work on an A7 IV "
                "(confirmed in full). The A7R V's Home opener is the A7 IV's code byte for byte.")
 BIG6_NOTES = ["MENU > Setup > Custom Key (movie): set a key to HOME. Any movie custom key will do, C3 as well: this kit has no C-key",
@@ -405,13 +416,13 @@ def one_session_apply(what, plan, shown, applying):
         say("If it says NOT READY: start from a cold boot (battery out for 10 seconds) in %s, and run this again." % STILL)
         say("(If a state or test of this kit is applied in this power-on, the check says NOT READY: put it back, or pull the battery, first.)")
         say("If it says the rear panel is not type 3: run the same launcher's no-screen form (--no-screen), and report the panel line.")
-    elif what == "big6-check":
-        say("The Big 6 check (G36) did not say READY or APPLIED, or did not finish. It only reads: nothing was written. Its lines are above.")
+    elif what in PB_CHECKS:
+        say("The check (%s) did not say READY or APPLIED, or did not finish. It only reads: nothing was written. Its lines are above." % plan[0])
     elif written == 0:
-        say("No step of this run was %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying or what == "big6" else "put back"))
+        say("No step of this run was %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying or what in PB_APPLY else "put back"))
     else:
         say("Steps before it are %s, the rest are not. To be sure of the camera's state: cold boot it (battery out for 10 seconds)."
-            % ("applied" if applying or what == "big6" else "put back"))
+            % ("applied" if applying or what in PB_APPLY else "put back"))
         say("If the camera does not take a second library in one session, run this again after a cold boot with --replug.")
     ct6 = (rec.get("steps") or [{}])[-1].get("ct6") or {}
     if ct6.get("library_sent") and ct6.get("library_on_camera_after") is not False:
@@ -517,6 +528,8 @@ def main():
     say()
     if a.what == "big6-check":
         say("This only READS: G36 reports what the three Big 6 sites and their guards in appFw.so hold now. Nothing is written.")
+    elif a.what in PB_CHECKS:
+        say("This only READS: %s reports what the De-Squeeze sites, guards, pointers and menu-tree links in appFw.so hold now. Nothing is written." % steps[0])
     else:
         say("This WRITES into the running camera's memory (not its firmware, not its settings).")
     if a.what in ("big6", "big6-putback"):
@@ -525,6 +538,12 @@ def main():
         say("  writing nothing, unless every guard holds the firmware file's bytes. " + BIG6_STATUS)
         if a.what == "big6-putback":
             say("  Before putting it back, set the key back to another function: a key left on HOME does nothing afterwards.")
+    if a.what in ("dsq", "dsq-putback", "dsq-og", "dsq-og-putback"):
+        say("The De-Squeeze step alone (%s): no open-gate read-only check first, so dsq-og also goes on top of an applied open gate; the"
+            % steps[0])
+        say("  library checks its own guards and every site and refuses, writing nothing, unless each holds the firmware file's bytes (or, to")
+        say("  put back, the design's). " + DSQ_STATUS)
+        say("  Never switch between dsq and dsq-og in one power-on: put one back, or cold boot, before the other.")
     if applying:
         say("NOTHING OF THIS KIT HAS RUN ON AN A7R V YET. The same method works on the A7 IV, A7S III and FX3; on the A7R V every step was")
         say("  checked against the A7R V's own firmware code and tables in emulation only. Possible outcomes are listed in README.md.")
@@ -536,7 +555,7 @@ def main():
             say("  --real-rows: the first scaler makes a 4336x2560 picture. Try it only after the default (squeezed) apply has worked on your camera.")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Untested like everything else here.")
-    elif a.what not in BIG6:
+    elif a.what not in PB_ALONE:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
     say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does is not known on the A7R V:")
     say("so KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
@@ -550,7 +569,7 @@ def main():
         say("Before you go on: a charged battery, and %s." % STILL)
     if input("Firmware version in the camera's menu: ").strip() != FIRMWARE:
         raise SystemExit("Not %s. Nothing was sent." % FIRMWARE)
-    if input("Type YES to %s: " % ("run the read-only check" if a.what == "big6-check" else "write to the camera's memory")).strip() != "YES":
+    if input("Type YES to %s: " % ("run the read-only check" if a.what in PB_CHECKS else "write to the camera's memory")).strip() != "YES":
         raise SystemExit("Not confirmed. Nothing was sent.")
     if not a.replug:
         one_session_apply(a.what, oplan, FIRMWARE, applying)
@@ -623,6 +642,17 @@ def main():
     if a.what == "big6-check":
         f = step_outcome()[1] or {}
         say("The Big 6 sites: %s." % (f.get("outcome_line") or "see the lines above"))
+    if "A37" in steps or "O37" in steps:
+        say("The De-Squeeze step: MENU > Setup > Display Option > De-Squeeze Display, then pick the lens ratio (nine ratios).")
+        say("  THE PREVIEW: in Movie, cover the eye sensor (by the viewfinder) for a moment after picking a ratio: the rear screen is set up")
+        say("  again and then shows the picture unsqueezed. Display only: the recording is NOT changed (desqueeze in post).")
+        say("  To put it back: %s, or a cold boot (battery out for 10 seconds)."
+            % ("desqueeze_putback" if "A37" in steps else "open_gate_full_putback (or dsq-og-putback)"))
+    if "A38" in steps or "O38" in steps:
+        say("The De-Squeeze step is put back: De-Squeeze Display has left the menu.")
+    if a.what in ("dsq-check", "dsq-og-check"):
+        f = step_outcome()[1] or {}
+        say("The De-Squeeze sites: %s." % (f.get("outcome_line") or "see the lines above"))
     if a.what in ("apply", "screen") and "S16" in steps:
         say("The screen step: in Movie the rear screen should now show the whole picture over the 3:2 panel, with the focus frames in the")
         say("  right places. A circle should look round. The viewfinder is NOT changed: it shows the picture squeezed into 16:9.")

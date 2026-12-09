@@ -1,0 +1,863 @@
+{
+ "design": "dsqmenu_v7_a7r5_v2og",
+ "build": "a7r5_400",
+ "camera": "ILCE-7RM5 (A7R V), firmware 4.00",
+ "title": "A7R V: faithful dsqmenu_v7 (9 De-Squeeze ratios, 6 runtime-minted labels) via the LEVEL 36/37/38 PB block/pointer/tree engine",
+ "ported_from": "dsqmenu_v7 (A7 IV 6.02) -- A7 IV-shaped; translate from the A7 IV baseline",
+ "library": "appFw.so",
+ "artifact_sha256": {
+  "appFw.so": "41bd8f4cda1f44c7038912837737e1ce6a650065f2108061ada30e5c7f9ce7c7",
+  "libObj.so": "0d0be8f1e48b3c74330f9afab698ac352b3c2a922f7231ffc836591529a9fdf9",
+  "cpapp-b.bin": "3269bf62426339791fcfbe8529698cd4accbe6c3d2ea61cd7c368a90ab7ee7c8"
+ },
+ "menu_class_column": 16,
+ "row_bytes": 128,
+ "rw_delta": "0x10000",
+ "leaf": {
+  "number": 1085,
+  "number_hex": "0x43d",
+  "descriptor": "0x5848fb4",
+  "menu_id": 1066,
+  "note": "De-Squeeze Display descriptor; node key 0x43d (== the custom-key data index); menu/group id 1066. The +4-shifted leaf layout vs the A7 IV (extra param 0xca4 at +0x18)."
+ },
+ "rows": {
+  "0xcc9": "0x3f56080",
+  "0xcca": "0x3f56100",
+  "0xccb": "0x3f56180",
+  "0xdc4": "0x3f3d480",
+  "0xdc5": "0x3f3d500",
+  "0xdc6": "0x3f3d580",
+  "0xdc7": "0x3f3d600",
+  "0xdc8": "0x3f3d680",
+  "0xdc9": "0x3f3d700"
+ },
+ "aliases": [
+  3273,
+  3274,
+  3275,
+  3524,
+  3525,
+  3526,
+  3527,
+  3528,
+  3529
+ ],
+ "labels": [
+  {
+   "option": 3275,
+   "text_slot": "0x3f56188",
+   "string": "2.25:1"
+  },
+  {
+   "option": 3525,
+   "text_slot": "0x3f3d508",
+   "string": "2.55:1"
+  },
+  {
+   "option": 3526,
+   "text_slot": "0x3f3d588",
+   "string": "1.33V"
+  },
+  {
+   "option": 3527,
+   "text_slot": "0x3f3d608",
+   "string": "1.5V"
+  },
+  {
+   "option": 3528,
+   "text_slot": "0x3f3d688",
+   "string": "1.6V"
+  },
+  {
+   "option": 3529,
+   "text_slot": "0x3f3d708",
+   "string": "1.7V"
+  }
+ ],
+ "native_desqueeze": {
+  "setting": "0x815",
+  "getter": "0x1c0f6c4",
+  "commit": "0x1c96dc8",
+  "off_alias": 3273,
+  "how": "the block's commit first brings Sony's De-Squeeze Display to Off (getter 0x1c0f6c4, commit 0x1c96dc8 with alias 3273) before writing the state"
+ },
+ "coprocessor_layout": {
+  "base": "0x108000",
+  "fit": "0x1f0e54",
+  "ratio": "0x1f107c",
+  "layout": "0x3502bcc",
+  "note": "A7 IV plain-moveq variant; geometry baked into pool_a7r5.h -> the block (see LABEL_ENGINE_PLAN.md M2)"
+ },
+ "apply_order": [
+  "1. seg0 code/data sites (M-row, M-ckey, M-desc) and the label slots -- all but the two counts",
+  "2. the 5 leaf-callback pointers, the leaf condition, and the 3 native per-option inhibits -> the block",
+  "3. the 8 std::map trees (option->group, event->menu-id)",
+  "4. the two counts last: custom-key group count 5->6, leaf row count 3->9"
+ ],
+ "put_back_order": "reverse: the two counts first, then trees, pointers, then the seg0/data sites (label slots back to the file's stock ids); the block cave is freed last",
+ "patches": [
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f560e4",
+   "va": "0x3f560e4",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f560b4",
+   "va": "0x3f560b4",
+   "old": "00000000",
+   "new": "09000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 0 -> 9 (out of Sony native range {0,1,2})"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f56164",
+   "va": "0x3f56164",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f56134",
+   "va": "0x3f56134",
+   "old": "01000000",
+   "new": "0a000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 1 -> 10 (out of Sony native range {0,1,2})"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f561e4",
+   "va": "0x3f561e4",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f561b4",
+   "va": "0x3f561b4",
+   "old": "02000000",
+   "new": "0b000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 2 -> 11 (out of Sony native range {0,1,2})"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d4e4",
+   "va": "0x3f3d4e4",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d4b4",
+   "va": "0x3f3d4b4",
+   "old": "00000000",
+   "new": "03000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 0 -> 3"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d4b8",
+   "va": "0x3f3d4b8",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d564",
+   "va": "0x3f3d564",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d534",
+   "va": "0x3f3d534",
+   "old": "01000000",
+   "new": "04000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 1 -> 4"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d538",
+   "va": "0x3f3d538",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d5e4",
+   "va": "0x3f3d5e4",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d5b4",
+   "va": "0x3f3d5b4",
+   "old": "02000000",
+   "new": "05000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 2 -> 5"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d5b8",
+   "va": "0x3f3d5b8",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d664",
+   "va": "0x3f3d664",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d634",
+   "va": "0x3f3d634",
+   "old": "03000000",
+   "new": "06000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 3 -> 6"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d638",
+   "va": "0x3f3d638",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d6e4",
+   "va": "0x3f3d6e4",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d6b4",
+   "va": "0x3f3d6b4",
+   "old": "04000000",
+   "new": "07000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 4 -> 7"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d6b8",
+   "va": "0x3f3d6b8",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d764",
+   "va": "0x3f3d764",
+   "old": "0000",
+   "new": "0100",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d734",
+   "va": "0x3f3d734",
+   "old": "05000000",
+   "new": "08000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "selector value 5 -> 8"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d738",
+   "va": "0x3f3d738",
+   "old": "40080000",
+   "new": "15080000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "setting 0x840 -> 0x815 (De-Squeeze)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f56088",
+   "va": "0x3f56088",
+   "old": "1a6e1c02",
+   "new": "94a00002",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "text 'Off' -> '3:2'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f56108",
+   "va": "0x3f56108",
+   "old": "1c6e1c02",
+   "new": "93611c02",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "text '1.3x' -> '2:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d488",
+   "va": "0x3f3d488",
+   "old": "24a00002",
+   "new": "95611c02",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "text -> '2.39:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-row",
+   "file_off": "0x3f3d490",
+   "va": "0x3f3d490",
+   "old": "2f850002",
+   "new": "95611c02",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "help -> '2.39:1'"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a6e8",
+   "va": "0x3f0a6e8",
+   "old": "00000000",
+   "new": "3d040000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: slot 5 = data index 0x43d (De-Squeeze Display)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a7cc",
+   "va": "0x3f0a7cc",
+   "old": "0000",
+   "new": "0101",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: col-16 stills key types 8 & 9 (Gamma Disp. Assist Typ.'s)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a7d1",
+   "va": "0x3f0a7d1",
+   "old": "00",
+   "new": "01",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: col-16 stills key type 0xd"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a7d2",
+   "va": "0x3f0a7d2",
+   "old": "0000",
+   "new": "0101",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: col-16 movie key types 0xe & 0xf"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a7d7",
+   "va": "0x3f0a7d7",
+   "old": "00",
+   "new": "01",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: col-16 movie key type 0x13"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-ckey",
+   "file_off": "0x3f0a158",
+   "va": "0x3f0a158",
+   "old": "05000000",
+   "new": "06000000",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "custom-key table Display-Option group: the group's item count 5 -> 6 (written last)",
+   "apply_last": true
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x5838fd0",
+   "va": "0x5848fd0",
+   "old": "0100002001000020",
+   "new": "ac001602ad001602",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf +0x1c/+0x20 press/release events: none -> Finder-Magnification's (0x021600ac/ad)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x5838fdc",
+   "va": "0x5848fdc",
+   "old": "cf040000",
+   "new": "d4000000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf +0x28 the screen a key opens: 0x4cf submenu -> 0xd4 key selector"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x5839004",
+   "va": "0x5849004",
+   "old": "0000",
+   "new": "0100",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "parent De-Squeeze Display row column-16 flag 0 -> 1 (shown in Setup->Display Option); carried by movie_selector v3 and v7_v1, dropped by the earlier v2 which made the parent row disappear on body"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-desc",
+   "file_off": "0x583900a",
+   "va": "0x584900a",
+   "old": "0000",
+   "new": "0100",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf +0x56 its column-16 flag 0 -> 1 (shown)"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-leaf-data",
+   "file_off": "0x583900c",
+   "va": "0x584900c",
+   "old": "03000000",
+   "new": "09000000",
+   "segment": "RW (RELRO), VA = file offset + 0x10000",
+   "code": false,
+   "note": "leaf +0x58 the row count 3 -> 9 = the block's 9 rows (written last). NOT 12: the leaf reads `count` 0x80-byte rows from the block's row array, which holds 9; count 12 made the menu read 3 phantom rows past the block (0xff filler today; real firmware bytes once the block grew -> the claim-probe's spurious record-format option, aliases 0xe5/0xee, and the reset). The 'value < count' window it was raised for does not exist (see OPTION_INHIBIT below).",
+   "apply_last": true
+  }
+ ],
+ "label_slots": [
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f56188",
+   "va": "0x3f56188",
+   "old": "1b6e1c02",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xccb +0x8 (text) -> runtime label '2.25:1'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f56190",
+   "va": "0x3f56190",
+   "old": "096e1c02",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xccb +0x10 (help) -> runtime label '2.25:1'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d508",
+   "va": "0x3f3d508",
+   "old": "0fa00002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc5 +0x8 (text) -> runtime label '2.55:1'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d510",
+   "va": "0x3f3d510",
+   "old": "2d850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc5 +0x10 (help) -> runtime label '2.55:1'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d588",
+   "va": "0x3f3d588",
+   "old": "34850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc6 +0x8 (text) -> runtime label '1.33V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d590",
+   "va": "0x3f3d590",
+   "old": "2b850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc6 +0x10 (help) -> runtime label '1.33V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d608",
+   "va": "0x3f3d608",
+   "old": "36850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc7 +0x8 (text) -> runtime label '1.5V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d610",
+   "va": "0x3f3d610",
+   "old": "2c850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc7 +0x10 (help) -> runtime label '1.5V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d688",
+   "va": "0x3f3d688",
+   "old": "37850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc8 +0x8 (text) -> runtime label '1.6V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d690",
+   "va": "0x3f3d690",
+   "old": "2e850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc8 +0x10 (help) -> runtime label '1.6V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d708",
+   "va": "0x3f3d708",
+   "old": "32850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc9 +0x8 (text) -> runtime label '1.7V'; helper checks & restores"
+  },
+  {
+   "binary": "appFw.so",
+   "kind": "M-label",
+   "file_off": "0x3f3d710",
+   "va": "0x3f3d710",
+   "old": "2a850002",
+   "new": "runtime text id 0x01xxxxxx (minted by the block)",
+   "segment": "R-X (first PT_LOAD), VA == file offset",
+   "code": false,
+   "note": "option 0xdc9 +0x10 (help) -> runtime label '1.7V'; helper checks & restores"
+  }
+ ],
+ "pointers": [
+  {
+   "va": "0x5849010",
+   "file_off": "0x5839010",
+   "old_target": "0x3f56080",
+   "new": {
+    "block": 3392
+   },
+   "role": "rows",
+   "relative": true,
+   "note": "leaf +0x5c rows -> the block's 9-row array"
+  },
+  {
+   "va": "0x5849030",
+   "file_off": "0x5839030",
+   "old_target": "0x1c0f6c4",
+   "new": {
+    "block": 1168
+   },
+   "role": "getter",
+   "relative": true,
+   "note": "leaf +0x7c getter -> dsq_get"
+  },
+  {
+   "va": "0x5849038",
+   "file_off": "0x5839038",
+   "old_target": "0x1c821a8",
+   "new": {
+    "block": 1380
+   },
+   "role": "setter",
+   "relative": true,
+   "note": "leaf +0x84 setter -> dsq_set"
+  },
+  {
+   "va": "0x5849040",
+   "file_off": "0x5839040",
+   "old_target": "0x1c96dc8",
+   "new": {
+    "block": 1548
+   },
+   "role": "commit",
+   "relative": true,
+   "note": "leaf +0x8c commit -> dsq_commit"
+  },
+  {
+   "va": "0x5849060",
+   "file_off": "0x5839060",
+   "old_target": "0x1c0f5e4",
+   "new": {
+    "block": 1004
+   },
+   "role": "availability",
+   "relative": true,
+   "note": "leaf +0xac availability -> dsq_avail (neutralizes the parent-flag inhibit)"
+  },
+  {
+   "va": "0x5848fa8",
+   "file_off": "0x5838fa8",
+   "old_target": "0x1c5e004",
+   "new": {
+    "va": "0x1c5fe6c"
+   },
+   "role": "condition",
+   "relative": true,
+   "note": "leaf-node availability condition -> always-1 stub 0x1c5fe6c (D2: removes the Log-gated 'currently disabled' on the 3 native rows; 6 donors untouched)"
+  },
+  {
+   "va": "0x5066400",
+   "file_off": "0x5056400",
+   "old_target": "0x1c0f68c",
+   "new": {
+    "block": 1004
+   },
+   "role": "option-inhibit",
+   "relative": true,
+   "note": "native option 0xcc9 (3:2) per-option inhibit table[0xabf] -> dsq_avail (was Sony's per-choice De-Squeeze inhibit byte: the 'currently disabled' gate)"
+  },
+  {
+   "va": "0x5066408",
+   "file_off": "0x5056408",
+   "old_target": "0x1c0f654",
+   "new": {
+    "block": 1004
+   },
+   "role": "option-inhibit",
+   "relative": true,
+   "note": "native option 0xcca (2:1) per-option inhibit table[0xac0] -> dsq_avail (was Sony's per-choice De-Squeeze inhibit byte: the 'currently disabled' gate)"
+  },
+  {
+   "va": "0x5066410",
+   "file_off": "0x5056410",
+   "old_target": "0x1c0f61c",
+   "new": {
+    "block": 1004
+   },
+   "role": "option-inhibit",
+   "relative": true,
+   "note": "native option 0xccb (2.25:1) per-option inhibit table[0xac1] -> dsq_avail (was Sony's per-choice De-Squeeze inhibit byte: the 'currently disabled' gate)"
+  }
+ ],
+ "trees": [
+  {
+   "container": "0x75460a0",
+   "key": 34996396,
+   "old": 1051,
+   "new": 1066,
+   "note": "event -> menu id: Finder-Mag press -> De-Squeeze"
+  },
+  {
+   "container": "0x75460a0",
+   "key": 34996397,
+   "old": 1051,
+   "new": 1066,
+   "note": "event -> menu id: Finder-Mag release -> De-Squeeze"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3524,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC4)->group: donor into De-Squeeze"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3525,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC5)->group"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3526,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC6)->group"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3527,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC7)->group"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3528,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC8)->group"
+  },
+  {
+   "container": "0x7545fe0",
+   "key": 3529,
+   "old": 1121,
+   "new": 1066,
+   "note": "option(0xDC9)->group"
+  }
+ ],
+ "block": {
+  "source": "menu_a7r5.c + pool_a7r5.h (assemble_block_a7r5.py; ziglang clang22+LLD)",
+  "bytes": 4544,
+  "code_bytes": 3388,
+  "rows_off": 3392,
+  "row_bytes": 128,
+  "magic": "0x43515344",
+  "cave_va": "0x3755b18",
+  "data_va": "0x8e83300",
+  "header": {
+   "e_avail": "0x3ec",
+   "e_get": "0x490",
+   "e_set": "0x564",
+   "e_commit": "0x60c",
+   "rows_off": "0xd40",
+   "nrows": 9,
+   "e_cond": 0,
+   "e_opt": "0x40",
+   "e_res": "0x84"
+  },
+  "symbols": {
+   "dsq_avail": "0x3ec",
+   "dsq_commit": "0x60c",
+   "dsq_commit_log": "0x5ac",
+   "dsq_cond": "0x488",
+   "dsq_get": "0x490",
+   "dsq_hook_c": "0xc8",
+   "dsq_opt": "0x40",
+   "dsq_reparent": "0xa70",
+   "dsq_res_log": "0x2f4",
+   "dsq_res_thunk": "0x84",
+   "dsq_set": "0x564"
+  },
+  "sha256": "ceee097e253569f1b98c203d1927762e13cc9ee8649d11593f4bf6452a740ac0",
+  "image": "445351430100000000000000000000000000000000000000ec03000090040000640500000c060000400d0000090000000000000040000000840000004f473332e007bda9e20f01a9e47b02a9e00301aa1e000094e47b42a9e20f41a9e007c3a81f2003d5f0fcff1011638bd2b16ea0f2100211cb916b82d2516aa0f21002118b00021fd6e007bda9e20f01a9e47b02a999000094e47b42a9e20f41a9e007c3a8017c40b91f2003d5d0faff1011638bd2b16ea0f2100211cb116082d2d137a0f21002118b00021fd6fd7bbda9f50b00f9f44f02a9fd03009108f79a520900009029512d9148aea072346968b8350140b9e8e988526846a6729f0200f1a402487ae8179f1a9f2200710499407ac00e00541f2003d568f7ff10f30300aa08c57ad108c13bd100013fd6e00d00b4080040b91f0d0071810d0054680640791f1d0571210d0054e8031faaeb02809269810091ea0308aa2801138b0c0140399f050071410500546c020b8b8d854039bf050071c10400548c8d40399f050071610400546c020b8b8d4940790d0400358c4d4079cc0300356c020b8b8d514079bf010a71410300548c5540799f810771e10200546c020b8b8d5940798d0200358c6140799f010a71210200546c020b8b8d5d4079bf990071810000548d654079bf510671000100548c5d40799ff10071e10000546b020b8b6b6540797fa10571610000542a0700b502000014e8030aaa3fa108f1eb0309aac3f9ff54680600b40b194079091d40798d1600510c2140790a254079bf15003128010054ede988526d46a672bf020d6ba1000054e9031f2aeb031f2a0a3c80520c508052d40300341f2003d50d4600100f0000b0ef291991ae7974789f160071ed797478a20100544b3d0012ca7d0b1b4a09cd1a4a0500114a791f124c0500519f010b6b620200546b010a4b29054b0b091d00790d0000148f3d0012cc7d0f1b8c09cd1a8c791f128d050051bf010f6b02010054ed010c4b6b054d0b0b190079091d00790c2100790a2500791f050039f44f42a9f50b40f9fd7bc3a8c0035fd6089d9b521f2003d529e8ff1048aea0721f4040f1286968b8e30600541f9d0071a80600540afc60d3c80100340b9e9b52ec0308aa4baea0722b010b8b6dc15fb8bf01006b810000546d0140b9bf010a6b200500548c0500f16b81009101ffff540b7c40b90c0082126c010c0b9f054031230400540cd840790df04079bffd0f71480100542e0d0d8b0fe486522f32a072ce696ff8df4140f1a3000054cf6540b9d00140b904000014ee031faaef031f2af0031f2a119d9b528c410d2a51aea0722901118b3115088b08050011200600b92a0a00b9cafd60d32c0e00b92b1200b92e1600b92a1a00b92f1e00b9302200b9280100b9c0035fd6fd7bbfa9fd0300910f0000941f2003d528e0ff1008c57ad108c13bd100013fd6c00000b4080040b908791f121f090071e0079f1a0200001420008052fd7bc1a8c0035fd609ff9a521f2003d548deff1049aea072096969b849000034c0035fd6fd7bbea9f30b00f9fd03009109fd9a5249aea0721301098b28018052681200b9ed000094601200b97f010094602600b9f30b40f9fd7bc2a8c0035fd620008052c0035fd6fd7bbea9f30b00f9fd030091e5ffff9708fd9a521f2003d5d3daff1048aea0726902088b280140b92a0540b94a0500112a0500b9c80000341f1100710901805229319f5a2001080b0b000014200c80520c0000941f24007188fe9a5209309f1a48aea0722a2500113f0d0071606a28b84031891af30b40f9fd7bc2a8c0035fd61f8401718101005489fe9a521f2003d508d7ff1049aea072096969b83f2100716801005489fe9a5249aea072006969b8c0035fd688fe9a521f2003d5a9d5ff1048aea072206928b8c0035fd6e0031f2ac0035fd6fd7bbea9f30b00f9fd030091f303002aafffff97680e00511f2100710801005409fd9a52682200711f2003d58ad3ff1049aea0720885931a486929b8f30b40f9fd7bc2a8c0035fd608459c521f2003d569d2ff1048aea072286968b81f2d0071280200540a459c520b0380520cfe9a524aaea0724caea0722a010a8b0b29ab9b08050011600500b9610900b9620d00b9631100b9641500b929696cb8691900b9480100b9c0035fd6fd7bbca9f70b00f9f65702a9f44f03a9fd030091f403002a83ffff97e8031faa730c805209000090297119912a7968b85f01146b1301931a080500911f2500f161ffff5408fd9a521f2003d557cdff1048aea0727f220071e802088b1f0100b9090940b929050011090900b988040054e8c67ad108c13bd100013fd6000400b4080040b908791f121f090071810300543400009408009b52f503002a1f04007148aea072e06a28b8c100005488009b5248aea072e96a68b829050011e96a28b8e003132a90ffff9788fe9a52f603002ae103132a48aea072e203152ae303162ae06a28b8e003142a24008052adffff97df02136be0179f1a1500001408009b52e9c67ad18a00805248aea072ea6a28b828c13bd100013fd6c00000b4080040b908791f121f090071e4179f1a02000014e4031f2ae003142ae103132a82008052630c805297ffff97e0031f2af44f43a9f70b40f9f65742a9fd7bc4a8c0035fd6fd7bbea9f44f01a9fd030091698a8c92eba99d92e8031faa1f2003d5d3c3ff1069c9bff20a0000904ad120918bcabff21f2003d5ec2900106d02088bae6969b84f6968b8df010f6be1020054ad696bb88e6968b8bf010e6b61020054081100911f8100f1a1feff54688a8c9268c9bff27402088b80023fd680010034e8a99d922099815288cabff26802088b00013fd680023fd6680080521f00007100159f1a0200001440008052f44f41a9fd7bc2a8c0035fd6ffc301d1fd7b01a9fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd430091e8d095921f2003d5d7bdff1008bfbff20100009021001a91e802088be0031faa00013fd6082c40921f312bf1410d0054e8031faa0900009029211b910a6868b82b6968b85f010b6b610c0054081100911f7100f141ffff54094041d1e8031faa38c129d109000090295120910a6b68b82b6968b85f010b6be10a0054081100911f8100f141ffff5488d28252c802a072086868f8480b00b4131140f9130b00b4ea628b920800009008b11b914a91bff2c9008052ea020a8b0b397f294b010b8b6c0940b96b1140b98d7d1853bf05007184114e7a810900546c7d18530d8541b89f05007164114d7ae1080054290500f141feff54600c80920100009021e01a910807805242008052010000d40008f8b708029b52e9618b929aff9a5248aea0724991bff2f40300aaf602088be8608b92190080924891bff215000090b5c21b915aaea072fb02098bfc02088be00313aae10315aae20316aa00033fd6087c18531f050071c10500543f0700b141000054e06a3ab8a0c31fb8e00314aaa11300d1a9425fb888088052820080526303098b010000d41f1000f1e1030054e00314aa8303098b8808805282008052010000d41f1000f10103005439070091d6420091b56200913f1700f123fcff54290080521400001449008052f44f46a9e003092af65745a9f85f44a9fa6743a9fc6f42a9fd7b41a9ffc30191c0035fd669008052f6ffff1789008052f4ffff17a9008052f2ffff17a90080520200001469008052e00314aa28078052010000d4ebffff17e9608b92e8031faae0031f2a4991bff20a0000904ad11d911f2003d5ababff104c8580520d0380520e0280524f11088bf00140b97001108b106a69f8100300b4f10540b9f2031f2a012240b93f00116b200100543f02016bc1b18d9a306870f8f00100b45ffe007152060011e3feff540b000014109200b120010054110240b9ef0940b93f020f6b410000540c0200b90f0240b9ffa910710014801a080500911f2100f141fcff54c0035fd600000000000010004000500040010300020005000a000000120051006c00cb010400030008001100c90c0000ca0c0000cb0c0000c40d0000c50d0000c60d0000c70d0000c80d0000c90d00005f5a4e327578367265736d677231355265736f757263654d616e6167657231357379735f676574496e7374616e63654576000000000000002f70726f632f73656c662f6d656d0000000b00d000b040f91f0000f1000b00d000a0059100109f9ac0035fd68061f5031b6e1c02096e1c02322e32353a3100000000000000d5f3030fa000022d850002322e35353a3100000000000080d5f303348500022b850002312e3333560000000000000000d6f303368500022c850002312e3556000000000000000080d6f303378500022e850002312e3656000000000000000000d7f303328500022a850002312e37560000000000000000a0605407ac0016021b0400002a040000a0605407ad0016021b0400002a040000e05f5407c40d0000610400002a040000e05f5407c50d0000610400002a040000e05f5407c60d0000610400002a040000e05f5407c70d0000610400002a040000e05f5407c80d0000610400002a040000e05f5407c90d0000610400002a040000fd7bbda9fd030091f35301a9b3a300911109fd97f403002ae00313aa13af2294fd7bbba9fd030091f35301a9f40300aae00301aaf55b02a9f50301aaf60302aafd7bbda9fd030091f35301a9b3a30091e00313aaccb649940c893294140040b900000000c90c0000c90c000094a00002ffffffff0f6e1c02ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000900000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000000000000003600360029005500bf0a12004f00000000000000ca0c0000ca0c000093611c02ffffffff186e1c02ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000a00000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000000000000003600360029005500c00a12004f00000000000000cb0c0000cb0c00001b6e1c02ffffffff096e1c02ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000b00000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000000000000003600360029005500c10a12004f00000000000000c40d0000c40d000095611c02ffffffff95611c02ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000300000015080000854c0000854c00000100000000000000000001000000000001000000000000000100000001000100010000000000000036003600290055007f0b12004f00000000000000c50d0000c50d00000fa00002ffffffff2d850002ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000400000015080000854c0000854c0000010000000000000000000100000000000100000000000000010000000100010001000000000000003600360029005500800b12004f00000000000000c60d0000c60d000034850002ffffffff2b850002ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000500000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000100010000003600360029005500810b12004f00000000000000c70d0000c70d000036850002ffffffff2c850002ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000600000015080000854c0000854c0000000000000000000000000000000000000000000000000000000000000000000001000000000000003600360029005500820b12004f00000000000000c80d0000c80d000037850002ffffffff2e850002ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000700000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000100010000003600360029005500830b12004f00000000000000c90d0000c90d000032850002ffffffff2a850002ffffffffcf04000001010000ffffffffffffffffffffffffffffffff000000000800000015080000854c0000854c0000000001000000000000000000000000000000000000000000000000000000000001000100010000003600360029005500840b12004f00000000000000"
+ },
+ "rows_array_note": "the 9 rows in the block are the stock A7R V records with the M-row sites applied (identical bytes); the leaf's rows pointer is rebound to the block's array.",
+ "inhibit_note": "Two inhibit layers. Parent: leaf+0xac (Sony model byte +0x14) -> dsq_avail (pointers[4]). Per option: the 0x80 R-X rows carry no pointers but an INDEX at +0x74 into the function table 0x5060e08 (0x1086 = none); the 3 native rows' entries read Sony's per-choice bytes +0x15/+0x16/+0x17 (nonzero = 'currently disabled') and are rebound to dsq_avail (role option-inhibit). The 6 donors' entries read setting 0x840's bytes (0) and are left stock.",
+ "status": "RUN ON AN A7R V 4.00 (2026-12-07/09): first as an MP-engine build, then (the same sites, with the block delivered by readcheck.c levels 36/37/38) as dsqmenu_v7_a7r5_v3og; gen_pb_v3_a7r5.py makes the v3 header from this file."
+}
