@@ -133,6 +133,18 @@ then send the folder (see below). The dump copies the camera's own logs, which n
 - Playing the 3840x2560 clips in the camera is **expected** to work (the A7R V's playback code is the A7 IV's, which plays them), but it
   was never shown on an A7R V: try one clip, and if the camera says it cannot display it, check clips on a computer.
 
+## Optional: `ddxbase_a7r5_v1` (open-gate BASE defect-map redirect)
+
+**Status: OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.**
+
+`ddxbase_apply` / `ddxbase_putback` (steps `D16`/`E16` apply, `E17`/`D17` putback) apply a two-step atomic Thumb-2 patch in `cpapp-b.bin` RAM (cave `0xbeff40..0xbeffdc` strictly `< 0xbf0000`, commit word `0x89d30c`) so open-gate `0x880`/`0x8c0` (`rect_h > 2692`) looks up Sony's full-sensor `0x8000` BASE defect map instead of the cropped 16:9 entry. Stock modes pass through untouched. Works standalone or on top of an open-gate state; a cold boot returns it to stock.
+
+## Optional: `xml3x2_a7r5_v1` (scoped 3:2 NRT XML sidecar & AVC level fix)
+
+**Status: OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.**
+
+`xml3x2_apply` / `xml3x2_putback` (steps `X19` apply, `X20` putback) apply a scoped RAM-only patch in `libmpr.so` (`.rela.dyn` cave `0x69fb8..0x6a00c`, Long-GOP AVC level `0x2225f4`, and `NrtMetaWrapper::Init` hook `0x252e40`) so open-gate `3840x2560` NRT XML sidecars report real `ImageSize` (`3840x2560`) and clear `AspectRatio="16:9"`, while Long-GOP XAVC S clips write AVC level `5.1`/`5.2`/`6.0` instead of `4.0`. Stock `1080p`, `720p`, `4096x2160`, `8K`, and stock `3840x2160` remain untouched. A cold boot returns it to stock.
+
 ## Big 6 Home Screen (optional, kit 0.3, works on an A7R V)
 
 Sony's **Big 6 Home Screen** (the FX2's: frame rate, shutter, ISO, white balance, iris and the picture look on one screen) on a movie
@@ -206,6 +218,21 @@ them, and a pinned copy of Sony-PMCA-RE for the USB service login. `PORT_NOTES.m
 Safety rules the scripts keep: each library is checked against its pinned hash before it is sent; each step first compares the camera's
 bytes with the stock firmware's and writes nothing if anything differs; a step that fails half way puts back what it wrote; the camera's
 identity is checked by four code pages unique to A7R V 4.00 (another camera, or another firmware version, is refused).
+
+## Tiered card-speed cap (`cardspeed400_a7r5_v1`)
+
+**OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.**
+
+- `c36` (`cardspeed400-check`): read-only check of `libmpr.so` (`RateCheck::GetMediaTransferRateInh`, `Normal_AVC_Intra_4K`, `Normal_AVC_Intra_FHD`).
+- `c37` (`cardspeed400` / `--cardspeed400-only` / `cardspeed400_apply`): lowers `rateClass 3` threshold from `400 -> 120 Mbps` (V30, accepting UHS-I as well as UHS-II) and reclassifies single-slot `<= 400 Mbps` All-Intra modes (4K 24p/25p/30p 240M-300M, FHD 89M-222M) from `rateClass 4` to `rateClass 3`. `8K XAVC HS 260M/400M` are already `rateClass 3` in stock tables; `8K 520M`, `4K S-I 500M/600M`, `S&Q 120p (1000M-1200M)`, and all `dual=1` modes remain blocked on V30/V60.
+- `c38` (`cardspeed400-putback` / `cardspeed400_putback`): restores stock bytes.
+
+## 4-Axis Anamorphic IBIS Roll Lock (`ibisroll_a7r5_v1`)
+
+**OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.**
+
+- `V16` (`ibis-roll-lock` / `--ibis-roll-lock-only` / `ibis_roll_lock_apply`): writes 5 aligned words in `cpapp-b.bin` (with 7 surrounding guards) so the Roll IBIS filter (`0x00a8c08c`) always runs its reset path and `get_roll_xy` (`0x00a8cb7c`, `0x00a8cb88`) and `get_roll_angle_{1,2}` (`0x00a8cb94`, `0x00a8cba4`) return `0`, preserving Pitch/Yaw and X/Y stabilization.
+- `V17` (`ibis-roll-lock-putback` / `ibis_roll_lock_putback`): restores the 5 Roll IBIS words to stock.
 
 ## Licence and credit
 

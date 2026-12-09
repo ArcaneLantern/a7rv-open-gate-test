@@ -119,12 +119,31 @@ STEPS = {"apply": ("L5", "L16", "L19", "I19"), "putback": ("J20", "M20", "L17", 
          "dsq": ("A37",), "dsq-putback": ("A38",), "dsq-check": ("A36",),
          "dsq-og": ("O37",), "dsq-og-putback": ("O38",), "dsq-og-check": ("O36",),
          # the full-height fine window alone (on top of an applied open gate; it rides apply/putback as --full-window)
-         "fullwin": ("C16",), "fullwin-putback": ("C17",)}
+         "fullwin": ("C16",), "fullwin-putback": ("C17",),
+         # Open-gate BASE defect-map redirect (ddxbase_a7r5_v1; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)
+         "ddxbase": ("D16", "E16"), "ddxbase-putback": ("E17", "D17"),
+         # Scoped 3:2 NRT XML sidecar + Long-GOP AVC level fix (xml3x2_a7r5_v1; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)
+         "xml3x2": ("X19",), "xml3x2-putback": ("X20",),
+         # V30/V60 <= 400 Mbps card-speed step (cardspeed400_a7r5_v1)
+         "cardspeed400": ("c37",), "cardspeed400-putback": ("c38",), "cardspeed400-check": ("c36",),
+         # 4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7r5_v1)
+         "ibis-roll-lock": ("V16",), "ibis-roll-lock-putback": ("V17",)}
 BIG6 = ("big6", "big6-putback", "big6-check")
 DSQ = ("dsq", "dsq-putback", "dsq-check", "dsq-og", "dsq-og-putback", "dsq-og-check")
-PB_ALONE = BIG6 + DSQ                            # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
-PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check")
-PB_APPLY = ("big6", "dsq", "dsq-og")
+DDXBASE = ("ddxbase", "ddxbase-putback")
+XML3X2 = ("xml3x2", "xml3x2-putback")
+CARDSPEED400 = ("cardspeed400", "cardspeed400-putback", "cardspeed400-check")
+CARDSPEED400_NOTES = ["Tiered safe V30/V60 card-speed cap (cardspeed400_a7r5_v1): allows <= 400 Mbps on V30/V60 cards.",
+                      "XAVC S-I 4K 24p/25p/30p (240M-300M), XAVC S-I HD (89M-222M), and 8K XAVC HS 260M/400M run on V30/V60;",
+                      "  >= 500M profiles (500M/600M S-I 4K, 520M 8K, 1000M-1200M S&Q 120p, dual-slot) stay blocked.",
+                      "OFFLINE-EMULATED ONLY - NOT YET RUN ON PHYSICAL HARDWARE."]
+IBIS_ROLL = ("ibis-roll-lock", "ibis-roll-lock-putback")
+IBIS_ROLL_NOTES = ["4-Axis Anamorphic IBIS Roll Lock (ibisroll_a7r5_v1): locks Roll IBIS to 0 while keeping Pitch/Yaw & X/Y active.",
+                   "Intended for external anamorphic adapters / gimbal workflows where Roll stabilization distorts squeeze orientation.",
+                   "OFFLINE-EMULATED ONLY - NOT YET RUN ON PHYSICAL HARDWARE."]
+PB_ALONE = BIG6 + DSQ + CARDSPEED400              # level 36/37/38 steps alone: no open-gate read-only check first (the library guards itself)
+PB_CHECKS = ("big6-check", "dsq-check", "dsq-og-check", "cardspeed400-check")
+PB_APPLY = ("big6", "dsq", "dsq-og", "cardspeed400")
 DSQ_STATUS = ("Run on an A7R V 4.00 (2026-12-09): applied, used (menu, all nine ratios, preview) and put back; dsq-og the same inside "
               "apply/putback --full-window --dsq.")
 BIG6_STATUS = ("Ran on an A7R V: works (as on an A7 IV).")
@@ -329,6 +348,10 @@ def plan(a):
         steps = steps + STEPS["dsq-og"] if a.what == "apply" else STEPS["dsq-og-putback"] + steps
     if getattr(a, "big6", False) and a.what in WHOLE:   # last in the apply (nothing depends on it), first in the put back
         steps = steps + STEPS["big6"] if a.what == "apply" else STEPS["big6-putback"] + steps
+    if getattr(a, "cardspeed400", False) and a.what in WHOLE:
+        steps = steps + STEPS["cardspeed400"] if a.what == "apply" else STEPS["cardspeed400-putback"] + steps
+    if getattr(a, "ibis_roll_lock", False) and a.what in WHOLE:
+        steps = steps + STEPS["ibis-roll-lock"] if a.what == "apply" else STEPS["ibis-roll-lock-putback"] + steps
     return steps
 
 
@@ -481,22 +504,50 @@ def main():
                                                         "Custom Key, movie), which opens the FX2's Big 6 Home Screen (G37, big6_a7r5_v1); with putback: its put back first (G38)")
     ap.add_argument("--big6-only", action="store_true", help="apply only the Big 6 step (G37; standalone or on top of an open-gate state)")
     ap.add_argument("--big6-putback", action="store_true", help="put back only the Big 6 step (G38)")
+    ap.add_argument("--cardspeed400", action="store_true", help="with apply/putback: also apply/put back cardspeed400_a7r5_v1 (c37/c38)")
+    ap.add_argument("--cardspeed400-only", action="store_true", help="apply only cardspeed400_a7r5_v1 (c37; V30/V60 <=400 Mbps)")
+    ap.add_argument("--cardspeed400-putback", action="store_true", help="put back only cardspeed400_a7r5_v1 (c38)")
+    ap.add_argument("--ibis-roll-lock", action="store_true", help="with apply/putback: also apply/put back ibisroll_a7r5_v1 (V16/V17)")
+    ap.add_argument("--ibis-roll-lock-only", action="store_true", help="apply only ibisroll_a7r5_v1 (V16; 4-axis IBIS Roll Lock)")
+    ap.add_argument("--ibis-roll-lock-putback", action="store_true", help="put back only ibisroll_a7r5_v1 (V17)")
     a = ap.parse_args()
     say("A7R V open gate kit %s (firmware %s): a7r5_apply.py %s" % (KIT_VERSION, FIRMWARE, " ".join(sys.argv[1:])))
     for line in CREDIT:                                 # Appropriate Legal Notices (GPL-3.0 section 0; NOTICE term 1b)
         say(line)
     if a.big6_only and a.big6_putback:
         raise SystemExit("--big6-only and --big6-putback do not go together. Nothing was sent.")
+    if a.cardspeed400_only and a.cardspeed400_putback:
+        raise SystemExit("--cardspeed400-only and --cardspeed400-putback do not go together. Nothing was sent.")
+    if a.ibis_roll_lock_only and a.ibis_roll_lock_putback:
+        raise SystemExit("--ibis-roll-lock-only and --ibis-roll-lock-putback do not go together. Nothing was sent.")
+    if sum(bool(x) for x in (a.big6_only or a.big6_putback, a.cardspeed400_only or a.cardspeed400_putback, a.ibis_roll_lock_only or a.ibis_roll_lock_putback)) > 1:
+        raise SystemExit("--big6-*, --cardspeed400-*, and --ibis-roll-lock-* standalone flags do not go together. Nothing was sent.")
     if a.big6_only or a.big6_putback:
         alone = "big6" if a.big6_only else "big6-putback"
         if a.what not in (None, alone):
             raise SystemExit("--%s runs the Big 6 step alone: it does not go with %s (use --big6 with apply or putback). Nothing was sent."
                              % ("big6-only" if a.big6_only else "big6-putback", a.what))
         a.what = alone
+    if a.cardspeed400_only or a.cardspeed400_putback:
+        alone = "cardspeed400" if a.cardspeed400_only else "cardspeed400-putback"
+        if a.what not in (None, alone):
+            raise SystemExit("--%s runs cardspeed400 alone: it does not go with %s (use --cardspeed400 with apply or putback). Nothing was sent."
+                             % ("cardspeed400-only" if a.cardspeed400_only else "cardspeed400-putback", a.what))
+        a.what = alone
+    if a.ibis_roll_lock_only or a.ibis_roll_lock_putback:
+        alone = "ibis-roll-lock" if a.ibis_roll_lock_only else "ibis-roll-lock-putback"
+        if a.what not in (None, alone):
+            raise SystemExit("--%s runs ibis-roll-lock alone: it does not go with %s (use --ibis-roll-lock with apply or putback). Nothing was sent."
+                             % ("ibis-roll-lock-only" if a.ibis_roll_lock_only else "ibis-roll-lock-putback", a.what))
+        a.what = alone
     if a.what is None:
-        ap.error("say what to run: one of %s, or --big6-only / --big6-putback" % ", ".join(sorted(STEPS)))
+        ap.error("say what to run: one of %s, or --big6-only / --big6-putback / --cardspeed400-only / --cardspeed400-putback / --ibis-roll-lock-only / --ibis-roll-lock-putback" % ", ".join(sorted(STEPS)))
     if a.big6 and a.what not in WHOLE + ("big6", "big6-putback"):       # (with the Big 6 step alone the box changes nothing)
         raise SystemExit("--big6 goes with apply or putback (the Big 6 step alone: --big6-only or --big6-putback). Nothing was sent.")
+    if a.cardspeed400 and a.what not in WHOLE + ("cardspeed400", "cardspeed400-putback"):
+        raise SystemExit("--cardspeed400 goes with apply or putback (--cardspeed400-only or --cardspeed400-putback alone). Nothing was sent.")
+    if a.ibis_roll_lock and a.what not in WHOLE + IBIS_ROLL:
+        raise SystemExit("--ibis-roll-lock goes with apply or putback (--ibis-roll-lock-only or --ibis-roll-lock-putback alone). Nothing was sent.")
     if a.movie_check and a.no_movie_session:
         raise SystemExit("--movie-check and --no-movie-session say opposite things. Nothing was sent.")
     whole = a.what in WHOLE
@@ -535,6 +586,12 @@ def main():
     if a.what == "big6" or (a.big6 and a.what == "apply"):
         for line in BIG6_NOTES:
             say("     " + line)
+    if a.what == "cardspeed400" or (a.cardspeed400 and a.what == "apply"):
+        for line in CARDSPEED400_NOTES:
+            say("     " + line)
+    if a.what == "ibis-roll-lock" or (a.ibis_roll_lock and a.what == "apply"):
+        for line in IBIS_ROLL_NOTES:
+            say("     " + line)
     if movie:
         say("  then one read-only session (dump) in Movie: it records the state for the report. Nothing is written in it.")
     elif a.movie_check:
@@ -567,10 +624,16 @@ def main():
     say()
     if a.what == "big6-check":
         say("This only READS: G36 reports what the three Big 6 sites and their guards in appFw.so hold now. Nothing is written.")
+    elif a.what == "cardspeed400-check":
+        say("This only READS: c36 reports what the cardspeed400_a7r5_v1 sites and guards in libmpr.so hold now. Nothing is written.")
     elif a.what in PB_CHECKS:
         say("This only READS: %s reports what the De-Squeeze sites, guards, pointers and menu-tree links in appFw.so hold now. Nothing is written." % steps[0])
     else:
         say("This WRITES into the running camera's memory (not its firmware, not its settings).")
+    if a.what in ("cardspeed400", "cardspeed400-putback"):
+        say("The cardspeed400 step alone (%s): no open-gate check first; c37/c38 checks its own sites and guards in libmpr.so before writing."
+            % ("c37" if a.what == "cardspeed400" else "c38"))
+        say("  OFFLINE-EMULATED ONLY - NOT YET RUN ON PHYSICAL HARDWARE.")
     if a.what in ("big6", "big6-putback"):
         say("The Big 6 step alone (%s): no open-gate read-only check first; the library checks its own sites and guards and refuses,"
             % ("G37" if a.what == "big6" else "G38"))
@@ -613,7 +676,7 @@ def main():
             say("  --real-rows: the first scaler makes a 4336x2560 picture. Try it only after the default (squeezed) apply has worked on your camera.")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
-    elif a.what not in PB_ALONE:
+    elif a.what not in PB_ALONE + DDXBASE + XML3X2 + IBIS_ROLL:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
         if a.full_window:
             say("  With --full-window this puts back C17 and %s (an apply made with --no-real-rows needs --no-real-rows here too)."
@@ -693,6 +756,14 @@ def main():
         say("  back, or restart the camera from a cold boot, for 8K.")
         say("In-camera playback of the 3840x2560 clips is EXPECTED to work (the A7R V's playback code is the A7 IV's, which plays them), but")
         say("  it was never shown on an A7R V: try ONE clip, and if the camera says it cannot display it, do not retry; check clips on a computer.")
+    if a.what in DDXBASE:
+        say("Open-gate BASE defect-map redirect (ddxbase_a7r5_v1): OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.")
+        say("  2-step atomic RAM patch in cpapp-b.bin: cave D16 (0xbeff40..0xbeffdc < 0xbf0000) then commit E16 (0x89d30c).")
+        say("  Put back restores 0x89d30c FIRST (E17), then zeroes the cave (D17). A cold boot (battery out for 10 seconds) also restores stock.")
+    if a.what in XML3X2:
+        say("Scoped 3:2 NRT XML sidecar + Long-GOP AVC level fix (xml3x2_a7r5_v1): OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.")
+        say("  libmpr.so .rela.dyn cave at 0x69fb8..0x6a00c + Long-GOP AVC level at 0x2225f4 + NrtMetaWrapper::Init hook at 0x252e40.")
+        say("  Put back restores hook 0x252e40 FIRST (X20), then AVC level and cave. A cold boot (battery out for 10 seconds) also restores stock.")
     if "G37" in steps:
         say("The Big 6 step: MENU > Setup > Custom Key (movie), set a key (any; C3 is free on this kit) to HOME. In movie that key opens")
         say("  Sony's Big 6 Home Screen; the same key, or the dial on stills, leaves it. Ran on an A7R V: works.")
@@ -714,6 +785,19 @@ def main():
     if a.what in ("dsq-check", "dsq-og-check"):
         f = step_outcome()[1] or {}
         say("The De-Squeeze sites: %s." % (f.get("outcome_line") or "see the lines above"))
+    if "c37" in steps:
+        say("The cardspeed400 step is applied (c37): <= 400 Mbps single-slot recording is enabled on V30/V60; >= 500M profiles stay blocked.")
+        say("  OFFLINE-EMULATED ONLY - NOT YET RUN ON PHYSICAL HARDWARE.")
+    if "c38" in steps:
+        say("The cardspeed400 step is put back (c38): stock RateCheck::GetMediaTransferRateInh speed limits restored.")
+    if a.what == "cardspeed400-check":
+        f = step_outcome()[1] or {}
+        say("The cardspeed400 sites: %s." % (f.get("outcome_line") or "see the lines above"))
+    if "V16" in steps:
+        say("The IBIS Roll Lock step is applied (V16): Roll IBIS compensation is locked at 0 while Pitch/Yaw and X/Y stay active.")
+        say("  OFFLINE-EMULATED ONLY - NOT YET RUN ON PHYSICAL HARDWARE.")
+    if "V17" in steps:
+        say("The IBIS Roll Lock step is put back (V17): stock Roll IBIS compensation words restored.")
     if a.what in ("apply", "screen") and "S16" in steps:
         say("The screen step: in Movie the rear screen should now show the whole picture over the 3:2 panel, with the focus frames in the")
         say("  right places. A circle should look round. The viewfinder is NOT changed: it shows the picture squeezed into 16:9.")
