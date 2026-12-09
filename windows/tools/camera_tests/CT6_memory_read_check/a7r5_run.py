@@ -73,6 +73,12 @@ WRITE_STEPS = {
     "T6": ("libJit_a7r5_T6.so", "b9acb1b2804b4b1d74a2cfd1dee490b931bf1b8f5f60bd3e4e53210c74c2ed81", "put back the diagnostic sensor step ogbb_a7r5_v1"),
     "L16": ("libJit_a7r5_L16.so", "e22dfe6c2e4cddb019acde5b6d5af80b3c37878eed97392fce7c226167f84683", "apply the output size outsz2560_a7r5_v1 (one word: 3840x2160 -> 3840x2560)"),
     "L17": ("libJit_a7r5_L17.so", "0ba305d0fa4cc31ca27bb94482568ab94bf1c94e3098f38f7a9b605c45685558", "put back the output size outsz2560_a7r5_v1"),
+    # The full-height fine window (apply/putback --full-window, 2026-12-08): vwin_a7r5_v2, 5 words of the sensor's register matrix in
+    # cpapp-b.bin (column 11, read mode 0x45: fine vertical window on, start 73, size 1595, the window Sony's own placement rules give
+    # for L5's band row 0 and 3188-row stage). On top of L5 or R5 only (13 guards); C17 before L6/R6. The level 16/17 code with these
+    # words (modding/a7r5/gen_vwin_a7r5.py). RUN ON AN A7R V 4.00: with R5, the whole 3:2 sensor at 3840x2560, no band.
+    "C16": ("libJit_a7r5_C16.so", "74b33bf605cf3520d6e488f3b8d07eb320684d26e1d5e3a968d303ff63b0b098", "apply vwin_a7r5_v2 on top of L5/R5: the full-height fine vertical window (column 11 start 73, size 1595; 5 words)"),
+    "C17": ("libJit_a7r5_C17.so", "beb98619441547455f280a2897aa4d73702ee7bcebcf4fc1fea746a1a0e22d93", "put back vwin_a7r5_v2 (column 11 back to L5's)"),
     # L19: the encoder side with the MP4 header heights (ogfile2560_hs_s_a7r5_v2: tkhd, stsd and Sony's PROF say 3840x2560), 23.98p and 25p.
     # N19 = the same without the heights (apply --no-meta). M19 = the same with 29.97p as well (apply --rate30), in L19's place: L19's
     # sites are M19's with the same bytes, and N19's are L19's. M20 therefore puts back any of the three, and it is the put back the kit
@@ -135,7 +141,7 @@ PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 # G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138: the A7 IV runner has level-specific code for 36-38,
 # this runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "A": 2900, "O": 3100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "A": 2900, "C": 3000, "O": 3100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")

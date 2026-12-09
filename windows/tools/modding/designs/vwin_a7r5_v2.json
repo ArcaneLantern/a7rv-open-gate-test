@@ -1,0 +1,112 @@
+{
+ "name": "vwin_a7r5_v2",
+ "kind": "ram_words",
+ "build": "a7r5_400",
+ "artifact": "cpapp-b.bin",
+ "artifact_sha256": "3269bf62426339791fcfbe8529698cd4accbe6c3d2ea61cd7c368a90ab7ee7c8",
+ "on_top_of": "L5",
+ "note": "on L5: column 11 fine window on, start 73, size 1595 (band row 0 and the 3188-row stage of L5's tables, by Sony's rules)",
+ "cells_col11_from": {
+  "reg05": 0,
+  "reg06": 71,
+  "reg07": 0,
+  "reg08": 122,
+  "reg09": 12,
+  "reg0e": 0,
+  "reg10": 0
+ },
+ "cells_col11_to": {
+  "reg05": 5,
+  "reg06": 73,
+  "reg07": 0,
+  "reg08": 59,
+  "reg09": 6,
+  "reg0e": 0,
+  "reg10": 33
+ },
+ "steps": {
+  "apply": "C16",
+  "putback": "C17"
+ },
+ "sites": [
+  {
+   "ram_address": "0x11024f0",
+   "old": "05050500",
+   "new": "05050505"
+  },
+  {
+   "ram_address": "0x1102508",
+   "old": "dddb4547",
+   "new": "dddb4549"
+  },
+  {
+   "ram_address": "0x1102538",
+   "old": "4b613d7a",
+   "new": "4b613d3b"
+  },
+  {
+   "ram_address": "0x1102550",
+   "old": "0201040c",
+   "new": "02010406"
+  },
+  {
+   "ram_address": "0x1102580",
+   "old": "12121600",
+   "new": "12121621"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x11024c0",
+   "bytes": "474b4545"
+  },
+  {
+   "ram_address": "0x1102dc8",
+   "bytes": "0b0000000b000000"
+  },
+  {
+   "ram_address": "0xea5574",
+   "bytes": "69066906"
+  },
+  {
+   "ram_address": "0xea5586",
+   "bytes": "69066906"
+  },
+  {
+   "ram_address": "0x11024e4",
+   "bytes": "a44b1801"
+  },
+  {
+   "ram_address": "0x11024fc",
+   "bytes": "a84b1801"
+  },
+  {
+   "ram_address": "0x1102514",
+   "bytes": "ac4b1801"
+  },
+  {
+   "ram_address": "0x110252c",
+   "bytes": "b04b1801"
+  },
+  {
+   "ram_address": "0x1102544",
+   "bytes": "b44b1801"
+  },
+  {
+   "ram_address": "0x110255c",
+   "bytes": "c84b1801"
+  },
+  {
+   "ram_address": "0x1102574",
+   "bytes": "d04b1801"
+  },
+  {
+   "ram_address": "0x1102520",
+   "bytes": "05050400"
+  },
+  {
+   "ram_address": "0x1102568",
+   "bytes": "0f0f0b00"
+  }
+ ]
+}
