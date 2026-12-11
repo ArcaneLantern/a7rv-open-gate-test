@@ -44,6 +44,30 @@
    ],
    "default": false,
    "text": "With apply: one more step at the end, G37: Sony's HOME function on the movie custom keys (MENU > Setup > Custom Key, movie, any key > HOME; C3 is free on this kit). In movie that key opens Sony's Big 6 Home Screen, the FX2's (frame rate, shutter, ISO, white balance, iris, picture look); the same key, or the dial on stills, leaves it. With putback: its put back first (G38). Three bytes of the custom-key table; not with screen or the tests. Ran on an A7R V: works. A key set to HOME keeps that setting after a cold boot and still opens the Big 6 screen, even before the step is applied again; the Custom Key menu may then show that key as blank. To stop it, set the key to another function."
+  },
+  {
+   "name": "Clip XML 3840x2560 3:2",
+   "args": [
+    "--xmlmeta"
+   ],
+   "default": false,
+   "text": "With apply: one more step, K19 (xmlmeta_a7r5_v1, libmpr.so): the clip XML of a new open-gate recording (Cxxxx M01.XML and its copy in the MP4) says numOfVerticalLine 2560 and aspectRatio 3:2 instead of 2160 and 16:9. With putback: its put back first (K20). Not with --no-meta. A stock camera reads 3:2 as no aspect and plays the clip. The same design ran on an A7R V 4.00 (2026-12-08); this build of it (zig 0.13.0) has not yet."
+  },
+  {
+   "name": "MP4 codec level 4K",
+   "args": [
+    "--codeclevel"
+   ],
+   "default": false,
+   "text": "With apply: one more step, Q19 (codeclevel_a7r5_v1, libmpr.so): the codec level in the MP4 of a new open-gate recording (hvcC / avcC) is the 4K one, HEVC 5.0 (5.1 at 50/60p) instead of 4.1, as the bitstream itself says; AVC 5.1 instead of 4.0. With putback: its put back first (Q20). Not with --no-meta. A label only; every stock size keeps its level. Emulated on libmpr.so's own code; not yet run on an A7R V."
+  },
+  {
+   "name": "HEVC at 25p (XAVC S 4K)",
+   "args": [
+    "--hevc25p"
+   ],
+   "default": false,
+   "text": "With apply: one more step, H37 (hevc25p_a7r5_v1, appFw.so): XAVC S 4K 4:2:2 10-bit records HEVC (the XAVC HS stream) instead of AVC, at the menu's frame rate and bit rate. On a camera set to PAL, Sony's XAVC HS 4K is 50p only: this gives HEVC at 25p, and with the open gate 3840x2560 HEVC 25p. XAVC S 4K 4:2:0 and every other format are unchanged. With putback: its put back first (H38). Two code words of the camera application; a cold boot undoes them. Emulated on the A7R V's own appFw.so, libmpr.so and av-cam.bin (the same change records HEVC on an FX2 set to PAL); not yet run on an A7R V."
   }
  ],
  "extra": [
@@ -55,7 +79,10 @@
   "--big6",
   "--full-window",
   "--no-real-rows",
-  "--dsq"
+  "--dsq",
+  "--xmlmeta",
+  "--codeclevel",
+  "--hevc25p"
  ],
  "modes": [
   {
@@ -245,6 +272,27 @@
     "big6-check"
    ],
    "text": "Read-only (G36, big6_a7r5_v1): what the three Big 6 sites and their guards hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
+  },
+  {
+   "name": "HEVC 25p only",
+   "args": [
+    "hevc25p"
+   ],
+   "text": "Standalone RAM-only step H37 (hevc25p_a7r5_v1): XAVC S 4K 4:2:2 10-bit records HEVC (XAVC HS) instead of AVC, at the menu's frame rate and bit rate. For a camera set to PAL, where Sony's XAVC HS 4K is 50p only: XAVC S 4K 25p 4:2:2 then records HEVC 25p (140M). Works alone or on top of an open-gate state (then 3840x2560 HEVC 25p); no open-gate check first (the library checks its own two sites and nine guards). Not yet run on an A7R V."
+  },
+  {
+   "name": "Put back HEVC 25p",
+   "args": [
+    "hevc25p-putback"
+   ],
+   "text": "Put back the HEVC 25p step (H38): XAVC S 4K records AVC again. A cold boot does the same."
+  },
+  {
+   "name": "HEVC 25p check",
+   "args": [
+    "hevc25p-check"
+   ],
+   "text": "Read-only (H36, hevc25p_a7r5_v1): what the two HEVC 25p code words and their guards hold now: READY (stock), APPLIED, PARTLY APPLIED or NOT READY. Nothing is written."
   },
   {
    "name": "De-Squeeze only",
