@@ -143,8 +143,8 @@ PB_APPLY = ("big6", "dsq", "dsq-og", "hevc25p")
 DSQ_STATUS = ("Run on an A7R V 4.00 (2026-12-09): applied, used (menu, all nine ratios, preview) and put back; dsq-og the same inside "
               "apply/putback --full-window --dsq.")
 BIG6_STATUS = ("Ran on an A7R V: works (as on an A7 IV).")
-HEVC25P_STATUS = ("Not run on an A7R V yet: checked in emulation on the A7R V's own appFw.so, libmpr.so and av-cam.bin; the same change "
-                  "records HEVC on an FX2 set to PAL.")
+HEVC25P_STATUS = ("Ran on an A7R V 4.00 set to PAL (2026-12-09): XAVC S 4K 25p 4:2:2 recorded HEVC, on the stock gate (3840x2160) and "
+                  "the open gate (3840x2560); put back byte-clean. The same change records HEVC on an FX2 set to PAL.")
 HEVC25P_NOTES = ["File Format XAVC S 4K, 4:2:2 10-bit (the menu's 4:2:2 setting): the camera records an HEVC (XAVC HS) file instead of",
                  "  AVC, at the same frame rate and bit rate. On a camera set to PAL that is HEVC at 25p (140M), which Sony's XAVC HS 4K",
                  "  menu does not offer (50p only). XAVC S 4K 4:2:0 8-bit and every other format are not changed.",
@@ -156,11 +156,16 @@ HEVC25P_NOTES = ["File Format XAVC S 4K, 4:2:2 10-bit (the menu's 4:2:2 setting)
 # De-Squeeze on the stock gate, and the Big 6 key. Every other step was checked in emulation only.
 RAN_ON_BODY = frozenset(("R5", "C16", "L16", "L19", "I19", "S16", "O37",
                          "O38", "S17", "J20", "M20", "L17", "C17", "R6",
-                         "A37", "A38", "G37"))
+                         "A37", "A38", "G37",
+                         "K19", "K20", "Q19", "Q20", "H37", "H38"))
 # The runs that ran as a whole (each step in context matters: R5 has only run together with C16). G37/G38 ride on any of them.
 RAN_ON_BODY_RUNS = frozenset((("R5", "C16", "L16", "L19", "I19", "S16", "O37"),
                               ("O38", "S17", "J20", "M20", "L17", "C17", "R6"),
-                              ("A37",), ("A38",), ("G37",)))
+                              ("R5", "C16", "L16", "L19", "I19", "S16", "O37", "K19", "Q19"),
+                              ("Q20", "K20", "O38", "S17", "J20", "M20", "L17", "C17", "R6"),
+                              ("R5", "C16", "L16", "L19", "I19", "S16", "O37", "K19", "Q19", "H37"),
+                              ("H38", "Q20", "K20", "O38", "S17", "J20", "M20", "L17", "C17", "R6"),
+                              ("A37",), ("A38",), ("G37",), ("H37",), ("H38",)))
 BIG6_NOTES = ["MENU > Setup > Custom Key (movie): set a key to HOME. Any movie custom key will do, C3 as well: this kit has no C-key",
               "  routine (on the A7 IV the kit's de-squeeze cycle keeps C3, so its users take another key).",
               "In movie, that key opens Sony's Big 6 Home Screen (the FX2's): frame rate, shutter, ISO, white balance, iris and the picture look.",
@@ -646,7 +651,8 @@ def main():
         if not own or own in RAN_ON_BODY_RUNS:
             say("This run (%s) has run on an A7R V 4.00 as it is (2026-12-08/09: the open_gate_full package, applied, recorded"
                 % ", ".join(k for k in steps if k != "check"))
-            say("  with and put back). Tested there: XAVC HS 4K at 23.98p. Other formats and frame rates have not run yet.")
+            say("  with and put back). Tested there: %s. Other formats and frame rates have not run yet."
+                % ("XAVC S 4K at 25p on a camera set to PAL" if ("H37" in own or "H38" in own) else "XAVC HS 4K at 23.98p"))
         else:
             if untested:
                 say("NOT YET RUN ON AN A7R V: %s. These were checked against the A7R V's own firmware code and tables in emulation only."
@@ -655,7 +661,8 @@ def main():
                 say("NOT YET RUN ON AN A7R V IN THIS COMBINATION (%s): each of these steps has run, but only inside open_gate_full"
                     % ", ".join(own))
                 say("  (R5 only together with C16). This combination was checked in emulation only.")
-            say("  What has run on an A7R V 4.00: open_gate_full (R5, C16, L16, L19, I19, S16, O37 and its put back), De-Squeeze and Big 6.")
+            say("  What has run on an A7R V 4.00: open_gate_full (R5, C16, L16, L19, I19, S16, O37 and its put back), with --xmlmeta,")
+            say("  --codeclevel and --hevc25p, De-Squeeze, Big 6 and HEVC 25p on their own.")
             say("  The same method works on the A7 IV, A7S III and FX3. Possible outcomes are listed in README.md.")
         if a.what in ("apply", "test1", "test2", "test5") and not a.full_window:
             say("  No stock mode of this sensor reads its 2x2-binned movie mode at full height. On the A1 and A1 II (a different sensor) the")
@@ -675,12 +682,12 @@ def main():
         if a.codeclevel:
             say("  --codeclevel: the MP4 codec level (hvcC / avcC) of a new open-gate recording is the 4K one: HEVC 5.0 (5.1 at 50/60p)")
             say("  instead of 4.1, as the bitstream's own SPS says; AVC 5.1 (5.2) instead of 4.0. A label only: the picture is not changed.")
-            say("  Not run on an A7R V yet (emulated on libmpr.so's own code).")
+            say("  Ran on an A7R V 4.00 (2026-12-09): hvcC 5.0 / avcC 5.1 on open-gate clips; stock sizes checked in emulation only.")
         if a.rate30:
             say("  --rate30: the encoder steps cover 29.97p as well as 23.98p and 25p. Not run on an A7R V yet (only 23.98p has).")
         if a.hevc25p:
             say("  --hevc25p: XAVC S 4K 4:2:2 10-bit records HEVC (XAVC HS) instead of AVC: on a camera set to PAL, XAVC S 4K 25p 4:2:2 gives")
-            say("  3840x2560 HEVC 25p. Not run on an A7R V yet (emulated on its own appFw.so, libmpr.so and av-cam.bin).")
+            say("  3840x2560 HEVC 25p. Ran on an A7R V 4.00 set to PAL (2026-12-09).")
     elif a.what not in PB_ALONE:
         say("It has to follow an apply or a test of this kit (with the same --real-rows choice; the encoder and screen steps put back whatever was applied).")
         if a.full_window:

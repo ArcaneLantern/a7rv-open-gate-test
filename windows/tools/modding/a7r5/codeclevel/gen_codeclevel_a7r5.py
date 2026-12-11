@@ -146,7 +146,7 @@ def main(lm_path, av_path):
     (HELPER / ("expected_mp_%s.h" % NAME)).write_text("\n".join(h) + "\n", encoding="ascii")
 
     design = {
-        "design": NAME, "build": "a7r5_400", "camera": "A7R V (ILCE-7RM5), firmware 4.00", "status": "OFFLINE: built and emulated; not run on a camera",
+        "design": NAME, "build": "a7r5_400", "camera": "A7R V (ILCE-7RM5), firmware 4.00", "status": "Ran on an A7R V 4.00 (2026-12-09); built and emulated offline first",
         "title": "MP4 codec level (avcC / hvcC) of a 3840x2560 clip: the 4K (2160) levels instead of the fallback 4.1 / 4.0",
         "credit": "Based on Arcane Lantern's kit (https://github.com/ArcaneLantern, GPL-3.0-only); AVC site as the L2-lvl-avc sites of the FX30 / ZV-E1 "
                   "contributions and the third-party PR #3",

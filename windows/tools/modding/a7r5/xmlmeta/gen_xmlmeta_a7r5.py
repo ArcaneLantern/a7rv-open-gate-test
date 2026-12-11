@@ -200,7 +200,7 @@ def main(lm_path, av_path):
     (HELPER / ("expected_mp_%s.h" % NAME)).write_text("\n".join(h) + "\n", encoding="ascii")
 
     design = {
-        "design": NAME, "build": "a7r5_400", "camera": "A7R V (ILCE-7RM5), firmware 4.00", "status": "OFFLINE: built and emulated; not run on a camera",
+        "design": NAME, "build": "a7r5_400", "camera": "A7R V (ILCE-7RM5), firmware 4.00", "status": "Ran on an A7R V 4.00 (2026-12-09); built and emulated offline first",
         "title": "Clip XML says what an open-gate clip is: VideoLayout numOfVerticalLine 2560 and aspectRatio 3:2",
         "credit": "Based on Arcane Lantern's kit (https://github.com/ArcaneLantern, GPL-3.0-only) and the hook point of PR #3 xml3x2_a7r5_v1",
         "artifact_sha256": {"libmpr.so": LIBMPR_SHA, "av-cam.bin": hashlib.sha256(av).hexdigest()},

@@ -1,6 +1,6 @@
 # Sony A7R V (ILCE-7RM5) open gate test kit — firmware 4.00
 
-**PARTLY TESTED. What has run on an A7R V 4.00 (it works): `open_gate_full` (the open gate with the full-height window and De-Squeeze, and its put back; XAVC HS 4K at 23.98p), De-Squeeze on its own and the Big 6 Home Screen key. Everything else (the plain `open_gate_apply`, its other options and frame rates, XAVC S and S-I, the tests) has not run on an A7R V:** it was built from the A7R V's own firmware 4.00 files and checked in
+**PARTLY TESTED. What has run on an A7R V 4.00 (it works): `open_gate_full` (the open gate with the full-height window and De-Squeeze, and its put back; XAVC HS 4K at 23.98p), De-Squeeze on its own, the Big 6 Home Screen key, and with `open_gate_full` the clip-XML step (`--xmlmeta`), the MP4 codec-level step (`--codeclevel`) and HEVC at 25p (`--hevc25p`, also on its own; XAVC S 4K 25p on a camera set to PAL). Everything else (the plain `open_gate_apply`, its other options and frame rates, XAVC S-I, the tests) has not run on an A7R V:** it was built from the A7R V's own firmware 4.00 files and checked in
 emulation only, and the script names those steps before it writes. It is a test kit for people who accept that. This is kit 0.3; every launcher shows the kit version and build id when it starts.
 
 **Tested on an A7R V body:** the full-height window and De-Squeeze Display additions ([below](#full-height-window-and-de-squeeze-display-optional-tested-on-an-a7r-v-400-body))
@@ -204,8 +204,10 @@ L19. With `putback`, **K20** goes first. On its own: `a7r5_apply.py xmlmeta` / `
 - Not changed: the codec name in the clip XML (`HEVC_3840_2160_…`, a fixed list in `libmpr.so` with no 2560 entry), and `MEDIAPRO.XML`'s
   `aspectRatio` (fixed per recording mode; its `videoType` already says `3840_2560`).
 - The MP4's codec level is not changed by this step (the `hvcC` says 4.1 on open-gate clips): that is `--codeclevel`, below.
-- Status: the same header, built with zig 0.17.1, ran on an A7R V 4.00 (2026-12-08, two sessions; stock playback after a cold boot).
-  The libraries pinned here are the zig 0.13.0 builds of that header (this kit's toolchain) and have not run on a body yet.
+- Status: **ran on an A7R V 4.00** (2026-12-09, these exact libraries, inside `apply/putback --full-window --dsq --xmlmeta
+  --codeclevel`, with and without `--hevc25p`): open-gate clips in XAVC HS 4K 23.98p and XAVC S 4K 25p (HEVC 4:2:2 and AVC 4:2:0)
+  say `numOfVerticalLine="2560" aspectRatio="3:2"`; every put back byte-clean. (The same header built with zig 0.17.1 ran on
+  2026-12-08; stock playback after a cold boot.)
 - Source: `windows/tools/modding/a7r5/xmlmeta/` (`gen_xmlmeta_a7r5.py` writes the header and the design; `emu_xmlmeta_a7r5.py` runs
   `libmpr.so`'s own code stock and patched, 24 checks); tests: `tests/test_xmlmeta_a7rv.py`.
 
@@ -230,7 +232,10 @@ MP4 header and the bitstream agree.
 - `apply --full-window --dsq --xmlmeta --codeclevel` = check, R5, C16, L16, L19, I19, S16, O37, K19, Q19.
 - Both words that change behaviour are single aligned words, and the cave is written before the hook. The emulation checks every state the
   apply and the put back pass through: no stock size changes level at any point.
-- Status: emulated on `libmpr.so`'s own code (24 checks); **not run on an A7R V yet**.
+- Status: emulated on `libmpr.so`'s own code (24 checks), and **ran on an A7R V 4.00** (2026-12-09, inside the same runs as
+  `--xmlmeta`): an open-gate XAVC HS 4K 23.98p clip's `hvcC` says 5.0 (was 4.1; the only byte of the box that changed), an XAVC S 4K
+  25p 4:2:0 clip's `avcC` 5.1, an XAVC S 4K 25p 4:2:2 clip with `--hevc25p` `hvcC` 5.0; every put back byte-clean. That stock sizes
+  keep their levels is checked in emulation only.
 - Source: `windows/tools/modding/a7r5/codeclevel/` (`gen_codeclevel_a7r5.py`, `emu_codeclevel_a7r5.py`); tests:
   `tests/test_codeclevel_a7rv.py`.
 
@@ -251,13 +256,20 @@ kit's `s4khevc` ported to the A7R V), makes the **XAVC S 4K 4:2:2 10-bit** setti
   descriptor 428 is one of L19's, and L19 gives VideoParamComb 7 the same 2560 rows as 2. `--xmlmeta` and `--codeclevel` work on it
   as on XAVC HS (HEVC level 5.0).
 - XAVC S 4K 4:2:0 8-bit and every other format are not changed. A cold boot (battery out for 10 seconds) undoes it.
+- **Card speed:** the camera does not check the card's speed for this HEVC recording (Sony's HEVC 4K rate table,
+  `libmpr.so` 0x30d9f0, has no 25p rows), so it will not warn about a slow card. Use a card rated for 140 Mb/s (V60 or faster).
 - **`hevc25p_apply`** (`a7r5_apply.py hevc25p`): the step alone, from stock or on top of an applied open gate; no open-gate check
   first (the program checks its two words and nine guard runs around them and writes nothing unless they are as in the 4.00
   firmware). **`hevc25p_putback`** (`hevc25p-putback`): XAVC S 4K records AVC again. `hevc25p-check` only reads. `--hevc25p` with
   `apply` adds H37 after the other steps (before G37); with `putback` H38 goes first (after G38).
 - Status: emulated on the A7R V's own `appFw.so` (both switches, in every state the apply and the put back pass through),
-  `libmpr.so` (VideoParamComb 7 = 2 with HEVC for AVC) and `av-cam.bin` (the descriptor match), 23 checks. **Not run on an A7R V
-  yet.** The same change records HEVC on an FX2 set to PAL.
+  `libmpr.so` (VideoParamComb 7 = 2 with HEVC for AVC) and `av-cam.bin` (the descriptor match), 23 checks, and **ran on an A7R V
+  4.00 set to PAL** (2026-12-09): on its own (stock gate), XAVC S 4K 25p 4:2:2 recorded HEVC Rext 4:2:2 10-bit 3840x2160 25p
+  (~142 Mb/s); with `apply --full-window --dsq --xmlmeta --codeclevel --hevc25p`, 3840x2560 HEVC 25p (~152 Mb/s, every frame
+  decodes, `hvcC` 5.0, clip XML 2560 / 3:2). Check, apply, put back and check again: READY, DONE, DONE, READY; every put back
+  byte-clean. A 3-minute take with the same package (2026-12-11): 4572 of 4572 frames, 138-148 Mb/s in every second, a keyframe
+  every 24 frames throughout, no restart. Not run: NTSC (HEVC 29.97p), 23.98p, 50p / 59.94p. The same change records HEVC on an
+  FX2 set to PAL.
 - Source: `windows/tools/modding/a7r5/hevc25p/` (`gen_hevc25p_a7r5.py`, `emu_hevc25p_a7r5.py`); tests: `tests/test_hevc25p_a7rv.py`.
 
 ## What to send back

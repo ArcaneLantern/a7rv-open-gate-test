@@ -8,7 +8,7 @@
 Without firmware: the pins, the level numbers, the header and the steps a7r5_apply.py plans. With the stock 4.00 libmpr.so (A7RV_LIBMPR,
 or AL's work/extracted tree) and unicorn: modding/a7r5/codeclevel/emu_codeclevel_a7r5.py runs libmpr.so's own CalcCodecLevel stock and
 with the header's sites applied (every stock size keeps its level, 3840x2560 gets the 2160 levels, every intermediate state of the apply
-and the put back keeps the stock levels): 24 checks. Not run on a camera yet.
+and the put back keeps the stock levels): 24 checks. Ran on an A7R V 4.00 (2026-12-09).
 """
 import hashlib
 import importlib.util

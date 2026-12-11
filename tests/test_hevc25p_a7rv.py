@@ -7,9 +7,9 @@
   python -I tests/test_hevc25p_a7rv.py -v
 
 Without firmware: the pins, the build ids, the level numbers, the header, the launchers and the steps a7r5_apply.py plans. With the stock
-4.00 appFw.so, libmpr.so and av-cam.bin (A7RV_FW = the folder holding firmware.tar_unpacked, or AL's work/extracted tree) and unicorn:
+4.00 appFw.so, libmpr.so and av-cam.bin (A7RV_FW = the firmware.tar_unpacked folder, or AL's work/extracted tree) and unicorn:
 modding/a7r5/hevc25p/emu_hevc25p_a7r5.py runs the two appFw.so switches in every state of the apply and the put back, libmpr.so's
-VideoParamComb getters and av-cam.bin's descriptor match: 23 checks. Not run on a camera yet.
+VideoParamComb getters and av-cam.bin's descriptor match: 23 checks. Ran on an A7R V 4.00 set to PAL (2026-12-09).
 """
 import hashlib
 import importlib.util

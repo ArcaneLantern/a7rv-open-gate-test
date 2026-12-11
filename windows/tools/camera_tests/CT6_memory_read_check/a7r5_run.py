@@ -94,7 +94,7 @@ WRITE_STEPS = {
     # levels 19/20). CalcCodecLevel (0x2225b8) knows 1080 / 2160 / 4320 rows; 2560 got its fallback, hvcC 4.1 (avcC 4.0). One word in the
     # AVC branch (0x2225f4 b.eq -> b.hs) and a one-word hook on the HEVC default return (0x222830 -> a 24-byte cave in .rela.dyn: height
     # > 2160 and not 4320 -> the 2160 path) give a 3840x2560 clip the 2160 levels: hvcC 5.0/5.1/5.2 (the SPS's), avcC 5.1/5.2/6.0. Every
-    # stock size keeps its level. Source: modding/a7r5/codeclevel/ (emulated 24/24 on libmpr.so's own code). Not run on a camera yet.
+    # stock size keeps its level. Source: modding/a7r5/codeclevel/ (emulated 24/24 on libmpr.so's own code). Ran on an A7R V 4.00 (2026-12-09).
     "Q19": ("libJit_a7r5_Q19.so", "c4f22bd57e8c443cf5fbff11ecc9b2cb387a67040447f77232b02ce16dad237a",
             "apply codeclevel_a7r5_v1: the MP4 avcC / hvcC level of a 3840 x 2560 clip is the 4K one (libmpr.so: 24-byte cave + AVC word + HEVC hook)"),
     "Q20": ("libJit_a7r5_Q20.so", "acede564c7e81f685a980fd8fd831f12b96c1502472e04cfa16ad888067e2d77",
@@ -153,7 +153,7 @@ WRITE_STEPS = {
     # XAVC HS 4K 4:2:2 stream) instead of AVC (VPC 2): for PAL, where Sony offers XAVC HS 4K at 50p only, this gives HEVC at 25p (and with
     # the open gate 3840x2560 HEVC 25p: descriptor 428 is one of L19's). Two code words of appFw.so (mov w0,#2 -> #7: the record path
     # 0x358a880 and the status path 0x3584d50), 9 guards. helper/readcheck.c levels 36/37/38 with -DPB_H="expected_pb_hevc25p_a7r5_v1.h"
-    # exactly as the Big 6 (source: modding/a7r5/hevc25p/). Emulated (emu_hevc25p_a7r5.py, 23/23); NOT RUN ON AN A7R V. Main-processor
+    # exactly as the Big 6 (source: modding/a7r5/hevc25p/). Emulated (emu_hevc25p_a7r5.py, 23/23); ran on an A7R V 4.00 set to PAL (2026-12-09). Main-processor
     # memory only; independent of every other step.
     "H36": ("libJit_a7r5_H36.so", "b7f66610055b28d5b9e915e3c5a86de3870a48179740f21f908f15e75ee3a08b",
             "check (read-only) the HEVC 25p step hevc25p_a7r5_v1: its 2 code words and 9 guards in appFw.so; nothing is written"),

@@ -123,5 +123,5 @@
   "the encoder needs an HEVC 4:2:2 3840x2160 descriptor at that frame rate and bit rate: the menu's XAVC S 4K 4:2:2 rates are covered (23.98p 100M, 25p 140M, 29.97p 140M, 50p / 59.94p 200M); a bit rate without one is refused when recording starts (emu_hevc25p_a7r5.py lists them)",
   "with the open gate (L19) 25p 140M records 3840x2560 HEVC (descriptor 428 is one of L19's)"
  ],
- "status": "Built and emulated offline (emu_hevc25p_a7r5.py); NOT RUN ON AN A7R V."
+ "status": "Ran on an A7R V 4.00 set to PAL (2026-12-09); built and emulated offline first (emu_hevc25p_a7r5.py)."
 }
