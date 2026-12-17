@@ -44,13 +44,13 @@ done
 "${CC[@]}" -DLEVEL=19 '-DMP_H="expected_mp_ogfile2560_hs_s_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_N19.so"
 # G = the Big 6 Home Screen step (kit 0.3): big6_a7r5_v1, three key-type bytes of appFw.so's custom-key table. Levels 36 (check, read-only),
 # 37 (apply), 38 (put back) of readcheck.c with -DPB_H; the libraries print the design's build id (a7r5_run.py DESIGN_BUILD).
-# F = xmlmeta_a7r5_v1: the clip XML of an open-gate recording says 3840 x 2560 and 3:2 (libmpr.so; header: modding/a7r5/xmlmeta/)
+# K = xmlmeta_a7r5_v1: the clip XML of an open-gate recording says 3840 x 2560 and 3:2 (libmpr.so; header: modding/a7r5/xmlmeta/)
 for L in 19 20; do
-  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_xmlmeta_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_F$L.so"
+  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_xmlmeta_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_K$L.so"
 done
-# Y = codeclevel_a7r5_v1: the MP4 avcC / hvcC level of an open-gate recording is the 4K one (libmpr.so; header: modding/a7r5/codeclevel/)
+# Q = codeclevel_a7r5_v1: the MP4 avcC / hvcC level of an open-gate recording is the 4K one (libmpr.so; header: modding/a7r5/codeclevel/)
 for L in 19 20; do
-  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_codeclevel_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_Y$L.so"
+  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_codeclevel_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_Q$L.so"
 done
 for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_big6_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_G$L.so"

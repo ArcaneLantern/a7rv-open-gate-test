@@ -95,7 +95,7 @@ class CodecLevelWiringTests(unittest.TestCase):
 
     def test_build_recipe(self):
         t = (LIBS / "build_a7r5_write.sh").read_text()
-        self.assertIn("'-DMP_H=\"expected_mp_codeclevel_a7r5_v1.h\"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o \"$H/libJit_a7r5_Y$L.so\"", t)
+        self.assertIn("'-DMP_H=\"expected_mp_codeclevel_a7r5_v1.h\"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o \"$H/libJit_a7r5_Q$L.so\"", t)
 
     def test_plans(self):
         rc, steps, out = _plan("apply", "--full-window", "--dsq", "--codeclevel")
