@@ -161,6 +161,35 @@ WRITE_STEPS = {
             "apply the HEVC 25p step hevc25p_a7r5_v1 (XAVC S 4K 4:2:2 10-bit records HEVC: 2 code words of appFw.so)"),
     "H38": ("libJit_a7r5_H38.so", "4c1557de93497ce5aaaaed7529b19209b4dbc5f34d2fef051935c4f183b4f669",
             "put back the HEVC 25p step hevc25p_a7r5_v1 (XAVC S 4K records AVC again)"),
+    # The 4K 59.94p / 50p open gate (og60, 2026-12-16; apply/putback --og60, or og60 / og60-putback on top of an applied open gate).
+    # m5/m6: og60_a7r5_v6, levels 5/6 with MULTI_REC (one mode): mode 0x820 (4K 59.94p / 50p) moved from its 2x2 16:9 band (column 10) to
+    # column 6 (sensor mode 0x47, the 3x3 movie read of FF HD) opened to the full sensor height by the sensor's fine vertical window (six
+    # register-matrix words), 3168x2112; index 21's table rows as 0xb20's at the full height, its two sensor-class rows set to the 3x3 class,
+    # its 60 Hz timing row 513 1/3 x 2340 (FF HD's frame time with more rows: the full-height picture records need 2,302); picture records
+    # 2/3 (the 4K pipe's left / right halves) made for 3168x2112 -> 3840x2560 (1.21x up, both axes) with every stage size as stock records
+    # have them; 0x820's two phase-detect (ZPD) records for the 3x3 read; and the stored record of 0x820 from the camera's own calculator
+    # (60 Hz and 50 Hz). 21 table spans + 1 stored record; no byte shared with R5/L5/C16 (it changes neither 0x880 nor 0x8c0). Records 2/3
+    # are also the picture records of modes 0x2c2 / 0x282: do not use those while m5 is applied. o19/o20: ogfile2560_60p_a7r5_v1, levels
+    # 19/20: the 26 XAVC HS 4K / XAVC S 4K descriptors at 59.94p and 50p and their profiles, height 2160 -> 2560 (AL's build_ogfile at rate
+    # codes 0 and 1); it needs an encoder step's per-format bytes (N19 / L19 / M19), which its header lists as guards: o19 refuses unless
+    # one is applied, and o20 runs before M20 in a put back. Source: modding/a7r5/og60/gen_og60_a7r5.py (headers from the designs).
+    # RAN ON AN A7R V (2026-12-16 / 17, NTSC 59.94p, with h19): 3840x2560 XAVC HS 4K 4:2:2 10-bit 200M, a 6 min 20 s take, no restart.
+    "m5": ("libJit_a7r5_m5.so", "459eb1b80effb5ca42d42ddfa622bb0c87c45fc6088a11d0ea35dd8788c6c767",
+           "apply the 59.94p / 50p sensor step og60_a7r5_v6 (mode 0x820 on the 3x3 full-height read, 3168x2112 -> 3840x2560: 21 table spans and the stored record of 0x820)"),
+    "m6": ("libJit_a7r5_m6.so", "6debd7ed5d128c4680addc2d5fd254b7b88d381cc408d98e9d3e2285ce212053", "put back the 59.94p / 50p sensor step og60_a7r5_v6"),
+    "o19": ("libJit_a7r5_o19.so", "a2d0f2db05ffb807262a40244d2aac776134fcc64a4d13f42fbab0c6c3b07918",
+            "apply the 59.94p / 50p file step ogfile2560_60p_a7r5_v1 (26 XAVC HS 4K / XAVC S 4K descriptors and their profiles: 90 sites; "
+            "needs an encoder step: L19, N19 or M19)"),
+    "o20": ("libJit_a7r5_o20.so", "5e7843ce57ee8b2b60f3f2adf22224388ee0912294212dbde9c0ac3e86ce8775", "put back the 59.94p / 50p file step ogfile2560_60p_a7r5_v1"),
+    # The encoder memory of XAVC HS 4K 4:2:2 10-bit at 59.94p / 50p (--hs422): at 3840x2560 the stream needs 59.0 MB of one block (LD), the
+    # block is 50.8 MB, the encoder refuses the channel and the main processor restarts on REC. h19/h20 = encmem_a7r5_v1, levels 19/20: one
+    # word of av-cam.bin, unit-type row 3's LD block id 0x474 -> 0x486 (100.8 MB; no long-GOP 3840x2560 format uses it otherwise). On top
+    # of an encoder step (L19 / N19 / M19: guards); after o19, put back before o20 and M20 (they list the row). hs422 / hs422-putback or
+    # apply/putback --og60 --hs422. Source: gen_og60_a7r5.py. RAN ON AN A7R V (2026-12-16 / 17, with m5 / o19): see above.
+    "h19": ("libJit_a7r5_h19.so", "561a44798f93fad5a97ededfa11235113066a484872b38ccab51b667e3490248",
+            "apply encmem_a7r5_v1: the larger encoder block for XAVC HS 4K 4:2:2 10-bit at 59.94p / 50p (one word of av-cam.bin; needs an "
+            "encoder step: L19, N19 or M19)"),
+    "h20": ("libJit_a7r5_h20.so", "d93953b90e17abe57292cd0f130990fdf010b46e91fc57fdf367e97f9c8201fd", "put back encmem_a7r5_v1 (the encoder step's own block)"),
 }
 # The build id each level 36/37/38 library prints after its first lines. A library that ran and printed another id, or none, is not the one
 # this kit pins: its result counts as not done (ct6_level1_run.DESIGN_BUILD has the same id under the design's name).
@@ -174,7 +203,8 @@ PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 # G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138, H (HEVC 25p) as 3236-3238: the A7 IV runner has level-specific code for 36-38,
 # this runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "A": 2900, "C": 3000, "O": 3100, "H": 3200, "K": 3300, "Q": 3400}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "A": 2900, "C": 3000, "O": 3100, "H": 3200, "K": 3300, "Q": 3400,
+                     "o": 4200, "m": 5500, "h": 5600}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")

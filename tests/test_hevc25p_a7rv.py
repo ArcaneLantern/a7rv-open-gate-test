@@ -101,7 +101,8 @@ class Hevc25pWiringTests(unittest.TestCase):
     def test_build_recipe(self):
         t = (LIBS / "build_a7r5_write.sh").read_text()
         self.assertIn("'-DPB_H=\"expected_pb_hevc25p_a7r5_v1.h\"' readcheck.c -o \"$H/libJit_a7r5_H$L.so\"", t)
-        self.assertIn("O36 O37 O38 H36 H37 H38; do", t)
+        names = re.search(r"^for N in ([^;]*); do", t, re.M).group(1).split()
+        self.assertEqual(names[names.index("O38") + 1:names.index("O38") + 4], ["H36", "H37", "H38"])
 
     def test_plans(self):
         self.assertEqual(_plan("hevc25p")[1], ["H37"])

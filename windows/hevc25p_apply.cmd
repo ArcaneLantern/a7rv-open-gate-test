@@ -7,7 +7,7 @@ rem For a camera set to PAL, where Sony's XAVC HS 4K is 50p only: XAVC S 4K 25p 
 rem Ran on an A7R V 4.00 set to PAL (2026-12-09); emulated 23/23 first. The same change works on an FX2 set to PAL.
 rem Writes TEMPORARY bytes into the camera's main-processor memory (one step). A cold boot (battery out for 10 seconds) returns it to stock.
 cd /d "%~dp0"
-echo ==== A7R V HEVC 25p, kit %VERSION%: a7r5_apply.py hevc25p (96917541e5e1); H37 a5b620f3 ====
+echo ==== A7R V HEVC 25p, kit %VERSION%: a7r5_apply.py hevc25p (6303fbdd5320); H37 a5b620f3 ====
 echo A7R V open gate test kit %VERSION% (build 66325139acca2235db994f40a9a5ba96) - Copyright (C) 2026 Arcane Lantern, https://github.com/ArcaneLantern
 echo GPL-3.0-only with additional terms (see NOTICE). No warranty: patching a camera is at your own risk.
 if not exist ".venv\Scripts\python.exe" (

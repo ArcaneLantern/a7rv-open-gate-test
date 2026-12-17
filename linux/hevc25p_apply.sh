@@ -6,7 +6,7 @@
 # Writes TEMPORARY bytes into the camera's main-processor memory (one step). A cold boot (battery out for 10 seconds) returns it to stock.
 VERSION="0.3"
 printf '\033]0;%s\007' "A7R V HEVC 25p - kit $VERSION"
-echo "==== A7R V HEVC 25p, kit $VERSION: a7r5_apply.py hevc25p (96917541e5e1); H37 a5b620f3 ===="
+echo "==== A7R V HEVC 25p, kit $VERSION: a7r5_apply.py hevc25p (6303fbdd5320); H37 a5b620f3 ===="
 echo "A7R V open gate test kit $VERSION (build 66325139acca2235db994f40a9a5ba96) - Copyright (C) 2026 Arcane Lantern, https://github.com/ArcaneLantern"
 echo "GPL-3.0-only with additional terms (see NOTICE). No warranty: patching a camera is at your own risk."
 cd "$(dirname "$0")" || exit 1

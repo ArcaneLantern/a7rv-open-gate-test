@@ -66,5 +66,15 @@ done
 for L in 36 37 38; do
   "${CC[@]}" -DLEVEL=$L '-DPB_H="expected_pb_hevc25p_a7r5_v1.h"' readcheck.c -o "$H/libJit_a7r5_H$L.so"
 done
+# m = the 4K 59.94p / 50p sensor step og60_a7r5_v6 (levels 5/6, MULTI_REC with one mode, 0x820), o = its file step ogfile2560_60p_a7r5_v1
+# (levels 19/20; its header lists an encoder step's per-format bytes as guards), h = encmem_a7r5_v1 (levels 19/20: the larger encoder
+# block for XAVC HS 4K 4:2:2 10-bit at 59.94p / 50p, one word of av-cam.bin). Headers: modding/a7r5/og60/gen_og60_a7r5.py. ziglang 0.13.0.
+for L in 5 6; do
+  "${CC[@]}" -DLEVEL=$L '-DSITES_H="expected_sites_og60_a7r5_v6.h"' '-DDESIGN_LABEL="og60_a7r5_v6"' "${SENSOR[@]}" readcheck.c "$SEN" -o "$H/libJit_a7r5_m$L.so"
+done
+for L in 19 20; do
+  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfile2560_60p_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_o$L.so"
+  "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_encmem_a7r5_v1.h"' -DAVCAM_PHYS=0x401000000UL readcheck.c -o "$H/libJit_a7r5_h$L.so"
+done
 cd "$H"
-for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 Q19 Q20 G36 G37 G38 A36 A37 A38 O36 O37 O38 H36 H37 H38; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
+for N in L5 L6 R5 R6 B5 B6 T5 T6 L16 L17 S16 S17 C16 C17 L19 L20 N19 I19 I20 M19 M20 J19 J20 K19 K20 Q19 Q20 G36 G37 G38 A36 A37 A38 O36 O37 O38 H36 H37 H38 m5 m6 o19 o20 h19 h20; do echo "$(sha256sum libJit_a7r5_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a7r5_$N.so) $N"; done
