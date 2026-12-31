@@ -133,14 +133,51 @@ WRITE_STEPS = {
             "apply De-Squeeze dsqmenu_v7_a7r5_v3og (the same menu with the open-gate 3:2 preview rectangles)"),
     "O38": ("libJit_a7r5_O38.so", "0e3100a1196c967e4db83125bec3f95df1f8acc055a9876dc0043e409ee86179",
             "put back De-Squeeze dsqmenu_v7_a7r5_v3og"),
+    # Open-gate BASE defect-map redirect (ddxbase_a7r5_v1): OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+    # Step 1 (D16/D17): Thumb-2 cave in dead-zero .text tail 0xbeff40..0xbeffdc (< 0xbf0000 .rodata);
+    # Step 2 (E16/E17): single atomic commit word at 0x89d30c redirecting open-gate 0x880/0x8c0 (> 2692 rows) to 0x8000 BASE DDX table.
+    "D16": ("libJit_a7r5_ddx16.so", "b800fb4a5424e73215f0c0b6b51d4e7bb16b651727ad683ed1b08b90378a6db4",
+            "apply ddxbase_a7r5_v1 step 1 (Thumb-2 cave 0xbeff40..0xbeffdc < 0xbf0000; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "D17": ("libJit_a7r5_ddx17.so", "80fc1d1af50643296fc68315f4f0c361e51fba4b60464a7801e64dcbc8d83494",
+            "put back ddxbase_a7r5_v1 step 2 (zero Thumb-2 cave at 0xbeff40..0xbeffdc)"),
+    "E16": ("libJit_a7r5_ddxc16.so", "a27673d5ac3863c5765d52fc129739326810891d1fb6e0f08ea1049fba2ce183",
+            "apply ddxbase_a7r5_v1 step 2 (atomic commit word at 0x89d30c -> 0xbeff40; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "E17": ("libJit_a7r5_ddxc17.so", "60e0aadf3ebb468ff7fea899191c876f230104ebed5e0d24b63adf576068a0a5",
+            "put back ddxbase_a7r5_v1 step 1 (restore 0x89d30c FIRST)"),
+    "Y16": ("libJit_a7r5_ddxcopy16.so", "b8df910a7cb1f40c76c1e52ab3df41e9120a42ef311aeddaadd8db5386e01b45",
+            "apply ddxcopy_a7r5_v1 step 1 (Thumb-2 shifter cave 0xbefd00..0xbeff04 < 0xbf0000; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "Y17": ("libJit_a7r5_ddxcopy17.so", "d3afe9cc240113db7d3ad5158871a5b0230afd199070755ccae4bae219b33acc",
+            "put back ddxcopy_a7r5_v1 step 2 (zero Thumb-2 shifter cave at 0xbefd00..0xbeff04)"),
+    "Z16": ("libJit_a7r5_ddxcopyc16.so", "ef980d4adb17ff6d38db830b649907332f5f531e17222f1be93459b509942c4f",
+            "apply ddxcopy_a7r5_v1 step 2 (atomic commit word at 0x89ca08 -> 0xbefd00; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "Z17": ("libJit_a7r5_ddxcopyc17.so", "51bc4ce5caf804dd2c0475bdd9c86b3a22d2a5bb4a4924316d2ce873b14c987e",
+            "put back ddxcopy_a7r5_v1 step 1 (restore 0x89ca08 FIRST)"),
+    # Scoped 3:2 NRT XML sidecar + Long-GOP AVC level fix (xml3x2_a7r5_v1): OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE.
+    # libmpr.so .rela.dyn ABS64 cave at 0x69fb8..0x6a00c + Long-GOP AVC level at 0x2225f4 + NrtMetaWrapper::Init hook at 0x252e40 (MP_LM_ORDERED=1).
+    "X19": ("libJit_a7r5_xml19.so", "f27fa48e58c98b0da268e7709c98ee8fde8cfb346866699851f16f5e77e6226a",
+            "apply xml3x2_a7r5_v1 (3:2 NRT XML AspectRatio/ImageSize + AVC level in libmpr.so; OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)"),
+    "X20": ("libJit_a7r5_xml20.so", "da505ae037b0421273ea1c72d5540f805fef2dcf3fb16b3bd070ce8235171892",
+            "put back xml3x2_a7r5_v1 (hook 0x252e40 FIRST, AVC level 0x2225f4 SECOND, cave 0x69fb8 LAST)"),
+    "c36": ("libJit_a7r5_cs400_36.so", "60fcf0774957ed4d7d527cc04bdcbb91750008d53adeb8a0df798fb2187824ef",
+            "check (read-only) the <=400 Mbps card-speed step cardspeed400_a7r5_v1 in libmpr.so; nothing is written"),
+    "c37": ("libJit_a7r5_cs400_37.so", "10286bfff2b7b6c7decde01d1e3a711429d348d40bdc4bb75a424486f2003c29",
+            "apply the <=400 Mbps V30/V60 card-speed cap cardspeed400_a7r5_v1 in libmpr.so (<=400M allowed on V30/V60; >=500M stay blocked)"),
+    "c38": ("libJit_a7r5_cs400_38.so", "0eb885afe8adcb9548664cbec961e4742d8ab35a1ee3e21bc7c6e5d00ed46b40",
+            "put back the <=400 Mbps V30/V60 card-speed cap cardspeed400_a7r5_v1 in libmpr.so"),
+    "V16": ("libJit_a7r5_ibis16.so", "39038eb7fedafea36e23e0297e067d67702097f739a979cd1733400664820f50",
+            "apply 4-Axis Anamorphic IBIS Roll Lock ibisroll_a7r5_v1 (5 words in cpapp-b.bin; disables Roll, preserves Pitch/Yaw/X/Y)"),
+    "V17": ("libJit_a7r5_ibis17.so", "1335e3b0613942f346b49174b82ab23b0a72c705dd7a84b33b4fb26ebd15a156",
+            "put back 4-Axis Anamorphic IBIS Roll Lock ibisroll_a7r5_v1 (restores Roll IBIS words in cpapp-b.bin)"),
 }
 # The build id each level 36/37/38 library prints after its first lines. A library that ran and printed another id, or none, is not the one
 # this kit pins: its result counts as not done (ct6_level1_run.DESIGN_BUILD has the same id under the design's name).
-DESIGN_BUILD = {"G36": "85df5c95d7bd6633f4fa3a799930af76", "G37": "85df5c95d7bd6633f4fa3a799930af76", "G38": "85df5c95d7bd6633f4fa3a799930af76"}
+DESIGN_BUILD = {"G36": "85df5c95d7bd6633f4fa3a799930af76", "G37": "85df5c95d7bd6633f4fa3a799930af76", "G38": "85df5c95d7bd6633f4fa3a799930af76",
+                "c36": "7934c5ec4245d4744aaf08e01e9a1f21", "c37": "7934c5ec4245d4744aaf08e01e9a1f21", "c38": "7934c5ec4245d4744aaf08e01e9a1f21"}
 DESIGN_BUILD.update({"A%d" % n: "07f637c2699cae139986aab817b05265" for n in (36, 37, 38)})    # dsqmenu_v7_a7r5_v3
 DESIGN_BUILD.update({"O%d" % n: "136a316df8588a1ae3a1d97bd1019c4d" for n in (36, 37, 38)})    # dsqmenu_v7_a7r5_v3og
-DESIGN_NAME = {"G": "big6_a7r5_v1", "A": "dsqmenu_v7_a7r5_v3", "O": "dsqmenu_v7_a7r5_v3og"}    # the level 36/37/38 designs (by step letter)
-READ_ONLY_STEPS = ("G36", "A36", "O36")         # in WRITE_STEPS for the pins and the session flow, but they write nothing
+DESIGN_NAME = {"G": "big6_a7r5_v1", "A": "dsqmenu_v7_a7r5_v3", "O": "dsqmenu_v7_a7r5_v3og", "c": "cardspeed400_a7r5_v1"}    # the level 36/37/38 designs (by step letter)
+DESIGN_LIB = {"c": "libmpr.so"}
+READ_ONLY_STEPS = ("G36", "A36", "O36", "c36")  # in WRITE_STEPS for the pins and the session flow, but they write nothing
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 # This body's facts for WHAT THIS SAYS, the last lines of a check and a dump (what_it_says.py). The camera's own stop ("FW: S-Ele Refresh ng force
 # exception") is the function at 0x4a2238 of this firmware's cpapp-b.bin: read from the file only, no A7R V's crash record has been seen yet.
@@ -150,8 +187,11 @@ SAYS = what_it_says.camera(
     own_stop=(0x4a22be, 0x4a22b1), own_stop_from=0x4a249f, frames="r10", stamp=4)
 # G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138: the A7 IV runner has level-specific code for 36-38,
 # this runner reads the result itself
+# G (Big 6) runs as 1236/1237/1238, A and O (De-Squeeze) as 2936-2938 and 3136-3138, c (cardspeed400) as 3836-3838:
+# G (Big 6) runs as 1236/1237/1238, V (IBIS Roll Lock) as 2416/2417, A/O (De-Squeeze) as 2936-2938 and 3136-3138, c (cardspeed400) as 3836-3838:
+# the A7 IV runner has level-specific code for 36-38, this runner reads the result itself
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "M": 600, "I": 700, "R": 800, "J": 900, "B": 1000, "T": 1100,
-                     "G": 1200, "A": 2900, "C": 3000, "O": 3100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+                     "G": 1200, "D": 2100, "E": 2200, "X": 2300, "V": 2400, "Y": 2500, "Z": 2600, "A": 2900, "C": 3000, "O": 3100, "c": 3800}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x880", "0x8c0")
 TABLE_SITES = ("crop", "window", "pdaf", "lc", "readout", "geometry", "matrix_flags", "matrix_start", "matrix_half")
@@ -562,8 +602,8 @@ def run_helper(data):
     """What loading the uploaded bytes gives on a model A7R V: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a7r5/emu_a7r5_write.py; here only the session flow is simulated
         if WHICH in DESIGN_BUILD:                   # the real libraries' first lines (the map's emu_pb.py runs their code)
-            head = "readcheck 1 level %s\neuid 0\n== level %s: %s the sites of %s in appFw.so\nbuild %s\n" % (
-                WHICH[1:], WHICH[1:], {"36": "check (read-only)", "37": "apply", "38": "put back"}[WHICH[1:]], DESIGN_NAME[WHICH[0]], DESIGN_BUILD[WHICH])
+            head = "readcheck 1 level %s\neuid 0\n== level %s: %s the sites of %s in %s\nbuild %s\n" % (
+                WHICH[1:], WHICH[1:], {"36": "check (read-only)", "37": "apply", "38": "put back"}[WHICH[1:]], DESIGN_NAME[WHICH[0]], DESIGN_LIB.get(WHICH[0], "appFw.so"), DESIGN_BUILD[WHICH])
             tail = ("== level 36 verdict: READY: every guard is as in the file and every site holds the stock bytes (canned)\n" if WHICH in READ_ONLY_STEPS
                     else "DONE: every site holds the target bytes (%s) (canned)\n" % ("apply" if WHICH[1:] == "37" else "put back"))
             return (head + tail + "== done, bytes written before this line: 0\n").encode(), "canned"
